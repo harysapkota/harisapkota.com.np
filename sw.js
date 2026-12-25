@@ -1,5 +1,5 @@
 /* harisapkota.com.np service worker — cache-first static, offline core tools. */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = 'harisapkota-tools-' + VERSION;
 const CDN = [
   'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js',
