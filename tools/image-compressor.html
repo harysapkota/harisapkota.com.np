@@ -13,6 +13,7 @@
 <div class="stat"><span class="small">Saved</span><b id="saved">—</b></div></div>
 <img class="preview hidden" id="preview" alt="Compressed preview">
 <div class="row"><button class="btn" id="dl" disabled>Download Compressed Image</button></div></div>
+<script src="../app.js"></script>
 <script>
 let img=null,file=null,blob=null;const q=document.getElementById('quality'),fmt=document.getElementById('format');
 function process(){if(!img)return;document.getElementById('qval').textContent=q.value+'%';
@@ -27,4 +28,4 @@ setupDrop(document.getElementById('drop'),document.getElementById('input'),fs=>{
 q.addEventListener('input',process);fmt.addEventListener('change',process);
 document.getElementById('dl').onclick=()=>{const ext=fmt.value.split('/')[1].replace('jpeg','jpg');downloadBlob(blob,'compressed.'+ext);};
 </script></main><footer>© 2026 Hari Sapkota · 100% Client-Side · Your files never leave your browser.</footer>
-<script src="../app.js"></script></body></html>
+</body></html>

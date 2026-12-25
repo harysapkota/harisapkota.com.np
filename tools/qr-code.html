@@ -15,6 +15,7 @@
 <label>Size <select id="size" style="width:auto"><option>256</option><option selected>512</option><option>1024</option></select></label></div>
 <div id="qr" style="margin:20px 0"></div>
 <button class="btn" id="dl">Download PNG</button></div>
+<script src="../app.js"></script>
 <script>
 let mode='url';const esc=s=>s.replace(/([\\;,:"])/g,'\\$1');
 function value(){return mode==='url'?document.getElementById('text').value:
@@ -32,4 +33,4 @@ document.getElementById('tab-url').onclick=()=>tab('url');document.getElementByI
 document.getElementById('dl').onclick=()=>{const c=document.querySelector('#qr canvas');if(c)c.toBlob(b=>downloadBlob(b,'qr-code.png'));};
 draw();
 </script></main><footer>© 2026 Hari Sapkota · 100% Client-Side · Your files never leave your browser.</footer>
-<script src="../app.js"></script></body></html>
+</body></html>

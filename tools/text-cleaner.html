@@ -7,6 +7,7 @@
 <div class="panel"><label for="text">Text</label><textarea id="text" placeholder="Paste your text here..."></textarea>
 <div class="row" id="actions"></div>
 <button class="btn" id="copy">Copy Output</button></div>
+<script src="../app.js"></script>
 <script>
 const t=document.getElementById('text');
 const ops={'UPPERCASE':v=>v.toUpperCase(),'lowercase':v=>v.toLowerCase(),
@@ -21,4 +22,4 @@ Object.entries(ops).forEach(([name,fn])=>{const b=document.createElement('button
 b.onclick=()=>{t.value=fn(t.value);};box.appendChild(b);});
 document.getElementById('copy').onclick=e=>copyText(t.value,e.target);
 </script></main><footer>© 2026 Hari Sapkota · 100% Client-Side · Your files never leave your browser.</footer>
-<script src="../app.js"></script></body></html>
+</body></html>

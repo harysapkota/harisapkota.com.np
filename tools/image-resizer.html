@@ -15,6 +15,7 @@
 <button class="btn secondary" id="half">50% scale</button></div>
 <img class="preview hidden" id="preview" alt="Resized preview">
 <div class="row"><button class="btn" id="dl" disabled>Download Resized Image</button></div></div>
+<script src="../app.js"></script>
 <script>
 let img=null,ratio=1;const W=document.getElementById('w'),H=document.getElementById('h'),lock=document.getElementById('lock');
 function preview(){if(!img||!W.value||!H.value)return;const c=document.createElement('canvas');c.width=+W.value;c.height=+H.value;
@@ -27,4 +28,4 @@ H.addEventListener('input',()=>{if(lock.checked&&H.value)W.value=Math.round(H.va
 document.querySelectorAll('.preset').forEach(b=>b.onclick=()=>{W.value=b.dataset.w;H.value=b.dataset.h;preview();});
 document.getElementById('half').onclick=()=>{if(img){W.value=Math.round(img.naturalWidth/2);H.value=Math.round(img.naturalHeight/2);preview();}};
 </script></main><footer>© 2026 Hari Sapkota · 100% Client-Side · Your files never leave your browser.</footer>
-<script src="../app.js"></script></body></html>
+</body></html>

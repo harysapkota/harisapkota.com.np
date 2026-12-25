@@ -13,6 +13,7 @@
 <div class="stat"><span class="small">Paragraphs</span><b id="para">0</b></div>
 <div class="stat"><span class="small">Reading time</span><b id="read">0 min</b></div></div>
 <div class="row"><button class="btn" id="copy">Copy Text</button><button class="btn secondary" id="clear">Clear</button></div></div>
+<script src="../app.js"></script>
 <script>
 const t=document.getElementById('text');
 function upd(){const v=t.value;const words=v.trim()?v.trim().split(/\s+/).length:0;
@@ -25,4 +26,4 @@ t.addEventListener('input',upd);upd();
 document.getElementById('copy').onclick=e=>copyText(t.value,e.target);
 document.getElementById('clear').onclick=()=>{t.value='';upd();t.focus();};
 </script></main><footer>© 2026 Hari Sapkota · 100% Client-Side · Your files never leave your browser.</footer>
-<script src="../app.js"></script></body></html>
+</body></html>

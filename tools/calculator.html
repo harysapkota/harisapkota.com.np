@@ -22,6 +22,7 @@
 <div class="panel" style="margin:0"><h3>% increase / decrease from X to Y</h3><div class="row">
 <input id="p3x" type="number" placeholder="From X" style="width:140px"><span>to</span>
 <input id="p3y" type="number" placeholder="To Y" style="width:140px"><strong class="mono" id="p3r"></strong></div></div></div></div>
+<script src="../app.js"></script>
 <script>
 const UNITS={length:{m:1,km:1000,cm:.01,ft:.3048,mi:1609.344,in:.0254},
 weight:{kg:1,g:.001,lb:.45359237,oz:.028349523125},temp:{'°C':'c','°F':'f','K':'k'}};
@@ -48,4 +49,4 @@ document.getElementById('tab-unit').setAttribute('aria-selected',m==='unit');
 document.getElementById('tab-pct').setAttribute('aria-selected',m==='pct');}
 document.getElementById('tab-unit').onclick=()=>tab('unit');document.getElementById('tab-pct').onclick=()=>tab('pct');
 </script></main><footer>© 2026 Hari Sapkota · 100% Client-Side · Your files never leave your browser.</footer>
-<script src="../app.js"></script></body></html>
+</body></html>

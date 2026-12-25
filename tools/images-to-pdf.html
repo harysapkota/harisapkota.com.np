@@ -9,6 +9,7 @@
 <div class="thumbs" id="thumbs" style="margin-top:18px"></div>
 <div class="row"><label for="size">Page size</label><select id="size" style="width:auto"><option value="a4">A4</option><option value="letter">Letter</option><option value="fit">Fit to Image</option></select></div>
 <p class="small" id="status"></p><button class="btn" id="create" disabled>Create &amp; Download PDF</button></div>
+<script src="../app.js"></script>
 <script>
 let items=[];const thumbs=document.getElementById('thumbs'),create=document.getElementById('create'),status=document.getElementById('status');
 function render(){thumbs.innerHTML=items.map((it,i)=>`<figure><img src="${it.url}" alt=""><figcaption class="small">${it.file.name}<br>
@@ -26,4 +27,4 @@ page.drawImage(img,{x:(w-dw)/2,y:(h-dh)/2,width:dw,height:dh});}
 downloadBlob(new Blob([await doc.save()],{type:'application/pdf'}),'images.pdf');status.textContent='Done — images.pdf downloaded.';}
 catch(e){status.textContent='Could not create PDF: '+e.message;}};
 </script></main><footer>© 2026 Hari Sapkota · 100% Client-Side · Your files never leave your browser.</footer>
-<script src="../app.js"></script></body></html>
+</body></html>

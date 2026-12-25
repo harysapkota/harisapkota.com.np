@@ -12,6 +12,7 @@
 <button class="btn secondary" id="sample">Sample JSON</button>
 <button class="btn secondary" id="copy">Copy Output</button></div>
 <p id="status" aria-live="polite"></p></div>
+<script src="../app.js"></script>
 <script>
 const t=document.getElementById('json'),st=document.getElementById('status');
 function parse(){try{const v=JSON.parse(t.value);st.className='ok';st.textContent='✓ Valid JSON';return v;}
@@ -23,4 +24,4 @@ document.getElementById('validate').onclick=parse;
 document.getElementById('sample').onclick=()=>{t.value=JSON.stringify({name:"Hari",site:"harisapkota.com.np",tools:10,private:true,tags:["pdf","qr","json"]},null,2);parse();};
 document.getElementById('copy').onclick=e=>copyText(t.value,e.target);
 </script></main><footer>© 2026 Hari Sapkota · 100% Client-Side · Your files never leave your browser.</footer>
-<script src="../app.js"></script></body></html>
+</body></html>

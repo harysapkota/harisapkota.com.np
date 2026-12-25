@@ -8,6 +8,7 @@
 <input class="hidden" id="input" type="file" accept="application/pdf" multiple>
 <ul class="filelist" id="list"></ul><p class="small" id="status"></p>
 <button class="btn" id="merge" disabled>Merge &amp; Download PDF</button></div>
+<script src="../app.js"></script>
 <script>
 let files=[];const list=document.getElementById('list'),merge=document.getElementById('merge'),status=document.getElementById('status');
 function render(){list.innerHTML=files.map((f,i)=>`<li><span><strong>${f.name}</strong> <span class="small">${fmtBytes(f.size)}</span></span><span>
@@ -22,4 +23,4 @@ for(const f of files){const src=await PDFLib.PDFDocument.load(await f.arrayBuffe
 downloadBlob(new Blob([await out.save()],{type:'application/pdf'}),'merged.pdf');status.textContent='Done — merged.pdf downloaded.';}
 catch(e){status.textContent='Could not merge: '+e.message;}};
 </script></main><footer>© 2026 Hari Sapkota · 100% Client-Side · Your files never leave your browser.</footer>
-<script src="../app.js"></script></body></html>
+</body></html>
