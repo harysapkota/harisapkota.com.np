@@ -1,3 +1,4 @@
+const __swUrl=(function(){try{return new URL('sw.js',document.currentScript.src).href;}catch(e){return '/sw.js';}})();
 
 (function(){const s=localStorage.getItem('theme');if(s)document.documentElement.dataset.theme=s;
 document.addEventListener('DOMContentLoaded',()=>{const b=document.querySelector('[data-theme-toggle]');
@@ -19,3 +20,9 @@ document.addEventListener('DOMContentLoaded',()=>{
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
  document.querySelectorAll('.reveal,.panel').forEach(el=>{el.classList.add('reveal');io.observe(el);});
 });
+
+if ('serviceWorker' in navigator && window.isSecureContext) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register(__swUrl).catch(() => {});
+  });
+}

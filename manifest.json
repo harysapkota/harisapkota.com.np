@@ -1,0 +1,38 @@
+{
+  "name": "harisapkota.com.np \u2014 Private Browser Tools",
+  "short_name": "Hari Tools",
+  "description": "Fast, private browser tools. Zero ads. Zero uploads. PDF, image, text, QR, password, JSON and calculator tools that run 100% on your device.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "en-AU",
+  "dir": "ltr",
+  "categories": [
+    "utilities",
+    "productivity"
+  ],
+  "theme_color": "#6c3cff",
+  "background_color": "#f6f8ff",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
