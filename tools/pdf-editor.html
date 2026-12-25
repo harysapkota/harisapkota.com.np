@@ -1,0 +1,156 @@
+<!DOCTYPE html><html lang="en-AU"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Online PDF Editor — Add Text, Sign &amp; Annotate | harisapkota.com.np</title>
+<link rel="canonical" href="https://harisapkota.com.np/tools/pdf-editor">
+<meta property="og:title" content="Free Online PDF Editor — Add Text, Sign &amp; Annotate | harisapkota.com.np">
+<meta property="og:description" content="Edit PDF pages, add text, draw, highlight and sign PDFs privately in your browser. No uploads, no ads, free.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://harisapkota.com.np/tools/pdf-editor">
+<meta name="twitter:card" content="summary_large_image"><meta name="description" content="Edit PDF pages, add text, draw, highlight and sign PDFs privately in your browser. No uploads, no ads, free.">
+<meta property="og:image" content="https://harisapkota.com.np/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="harisapkota.com.np — Fast, free browser tools. Your files stay on your device."><meta name="twitter:image" content="https://harisapkota.com.np/og-image.png"><meta name="theme-color" content="#6c3cff"><link rel="manifest" href="../manifest.json"><link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png"><link rel="apple-touch-icon" href="../icon-192.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Online PDF Editor", "description": "Edit PDF pages, add text, draw, highlight and sign PDFs privately in your browser. No uploads, no ads, free.", "url": "https://harisapkota.com.np/tools/pdf-editor", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web browser", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}}</script><link rel="stylesheet" href="../style.css"><script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-JVYJJ8S8N4"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-JVYJJ8S8N4")</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I add text to a PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Choose Text mode, set size and colour, then click anywhere on the page and type. Download when finished."}}, {"@type": "Question", "name": "Can I sign a PDF here?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Draw your signature on the signature pad, click Add Signature, then click on the page where it should go."}}, {"@type": "Question", "name": "Is my PDF uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Editing happens locally in your browser with pdf.js and pdf-lib; your file never leaves your device."}}, {"@type": "Question", "name": "Can I rotate, delete or reorder pages?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Use the page thumbnails and buttons to rotate, delete, or move pages left and right before downloading."}}]}</script><style>
+.editor-stage{position:relative;margin:1rem auto;max-width:820px;background:#fff;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+.editor-stage canvas{display:block;width:100%;height:auto}
+#overlay{position:absolute;inset:0;touch-action:none;cursor:crosshair}
+.thumbs{display:flex;gap:.6rem;overflow-x:auto;padding:.6rem 0}
+.thumb{flex:0 0 92px;border:3px solid transparent;border-radius:10px;padding:4px;background:var(--surface,#fff);cursor:pointer;text-align:center;font-size:.8rem}
+.thumb.active{border-color:#6c3cff}.thumb canvas{width:100%;height:auto;display:block}
+.mode-btn[aria-pressed="true"]{background:#6c3cff;color:#fff}
+#sigpad{width:100%;max-width:420px;height:140px;background:#fff;border:2px dashed #999;border-radius:10px;touch-action:none}
+</style></head><body><header class="top"><a class="logo" href="../index.html">harisapkota<span>.com.np</span></a>
+<nav aria-label="Main"><a href="../index.html">All Tools</a><a href="../index.html#pdf-image">PDF &amp; Image</a><a href="../index.html#text">Text</a><a href="../index.html#generators">Generators</a><a href="../privacy.html">Privacy</a>
+<button class="toggle" data-theme-toggle type="button" aria-label="Toggle dark mode">☾ Dark</button></nav></header>
+<main class="wrap">
+<p class="eyebrow">PDF &amp; Image <span class="new-badge">NEW</span></p><h1>PDF Editor</h1><p class="sub" style="margin:0">Add text, draw, highlight, sign, rotate, delete and reorder pages — privately on your device.</p><figure class="tool-hero"><img class="tool-hero-picture" src="../assets/pdf-editor.svg" alt="Illustration of a PDF page being edited with text, pen and signature" width="800" height="520"></figure>
+<div class="panel"><div class="drop" id="drop" tabindex="0" role="button" aria-label="Add a PDF file"><strong>Drag &amp; drop a PDF here</strong><p class="small">or click to choose a file — you can also drop it anywhere on this site</p></div>
+<input class="hidden" id="input" type="file" accept="application/pdf">
+<p class="small" id="status" role="status"></p>
+<div id="editor" hidden>
+<div class="row" role="group" aria-label="Editing mode">
+<button class="btn secondary mode-btn" data-mode="text" aria-pressed="true" type="button">✏️ Text</button>
+<button class="btn secondary mode-btn" data-mode="draw" aria-pressed="false" type="button">🖊 Draw</button>
+<button class="btn secondary mode-btn" data-mode="highlight" aria-pressed="false" type="button">🖍 Highlight</button>
+<button class="btn secondary mode-btn" data-mode="image" aria-pressed="false" type="button">🖼 Image</button>
+<button class="btn secondary mode-btn" data-mode="signature" aria-pressed="false" type="button">✍️ Signature</button></div>
+<div class="row"><label>Text <input id="textvalue" type="text" placeholder="Type, then click page" size="22"></label>
+<label>Size <input id="fontsize" type="number" value="16" min="8" max="72" style="width:4.5rem"></label>
+<label>Colour <input id="colour" type="color" value="#111111"></label>
+<label>Pen <input id="penwidth" type="range" min="1" max="12" value="3"></label></div>
+<div class="row"><label>Add image <input id="imageinput" type="file" accept="image/png,image/jpeg"></label></div>
+<p class="small">Signature pad — draw, then choose Signature mode and click the page to place it:</p>
+<canvas id="sigpad" width="840" height="280" aria-label="Signature drawing pad"></canvas>
+<div class="row"><button class="btn secondary" id="sigclear" type="button">Clear Signature</button>
+<button class="btn secondary" id="undo" type="button">↩ Undo</button></div>
+<div class="thumbs" id="thumbs" aria-label="Page thumbnails"></div>
+<div class="row"><button class="btn secondary" id="prev" type="button">← Prev</button><span id="pagelabel"></span><button class="btn secondary" id="next" type="button">Next →</button>
+<button class="btn secondary" id="rotate" type="button">⟳ Rotate</button>
+<button class="btn secondary" id="moveleft" type="button">⇤ Move Left</button>
+<button class="btn secondary" id="moveright" type="button">Move Right ⇥</button>
+<button class="btn secondary" id="deletepage" type="button">🗑 Delete Page</button></div>
+<div class="editor-stage" id="stage"><canvas id="pagecanvas"></canvas><canvas id="overlay"></canvas></div>
+<div class="row"><button class="btn" id="download" type="button">⬇ Download Edited PDF</button></div>
+</div></div>
+<section class="panel guide" aria-label="How to use PDF Editor"><h2>How to use the free PDF Editor</h2><p>Add text, draw, highlight, sign, rotate, delete and reorder PDF pages — without uploading your document. Fast, free browser tools. Your files stay on your device.</p><ol class="steps"><li>Drop your PDF onto the tool or click to choose it.</li><li>Pick a page thumbnail, then choose Text, Draw, Highlight, Image or Signature mode.</li><li>Click or draw on the page; use Undo if you make a mistake, and rotate/delete/reorder pages as needed.</li><li>Click Download Edited PDF — the new file is created on your device, no watermark.</li></ol><h2>PDF Editor — frequently asked questions</h2><details class="faq-item"><summary>How do I add text to a PDF?</summary><p>Choose Text mode, set size and colour, then click anywhere on the page and type. Download when finished.</p></details><details class="faq-item"><summary>Can I sign a PDF here?</summary><p>Yes. Draw your signature on the signature pad, click Add Signature, then click on the page where it should go.</p></details><details class="faq-item"><summary>Is my PDF uploaded?</summary><p>No. Editing happens locally in your browser with pdf.js and pdf-lib; your file never leaves your device.</p></details><details class="faq-item"><summary>Can I rotate, delete or reorder pages?</summary><p>Yes. Use the page thumbnails and buttons to rotate, delete, or move pages left and right before downloading.</p></details></section>
+<section class="panel share-panel" aria-label="Share this tool"><h2>Share this tool</h2><p class="small">Know someone who needs a free PDF Editor? Send them this page — no sign-up, files stay on their device.</p><div class="share-row"><button class="btn secondary" type="button" data-copy-link="https://harisapkota.com.np/tools/pdf-editor">🔗 Copy link</button><a class="btn secondary" target="_blank" rel="noopener" href="https://wa.me/?text=Free%20PDF%20Editor%20%E2%80%94%20Fast%2C%20free%20browser%20tools.%20Your%20files%20stay%20on%20your%20device.%20https%3A%2F%2Fharisapkota.com.np%2Ftools%2Fpdf-editor">WhatsApp</a><a class="btn secondary" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fharisapkota.com.np%2Ftools%2Fpdf-editor">Facebook</a><a class="btn secondary" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=Free%20PDF%20Editor%20%E2%80%94%20Fast%2C%20free%20browser%20tools.%20Your%20files%20stay%20on%20your%20device.&amp;url=https%3A%2F%2Fharisapkota.com.np%2Ftools%2Fpdf-editor">X</a></div></section>
+</main><footer>© 2026 Hari Sapkota · 100% Client-Side · Your files never leave your browser.</footer>
+<script src="../app.js"></script>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const $=id=>document.getElementById(id);
+let pdfDoc=null,pdfBytes=null,fileName='edited.pdf',order=[],rot={},ann={},cur=0,mode='text',undoStack=[],pendingImage=null,drawing=null;
+const status=$('status');
+function snapshot(){undoStack.push(JSON.stringify({order,rot,ann,cur}));if(undoStack.length>50)undoStack.shift();}
+function pageAnn(i){return ann[i]||(ann[i]={texts:[],strokes:[],images:[]});}
+setupDrop($('drop'),$('input'),async fs=>{
+ const f=fs.find(x=>x.type==='application/pdf'||/\.pdf$/i.test(x.name));
+ if(!f){status.textContent='That was not a PDF file.';return;}
+ try{pdfBytes=new Uint8Array(await f.arrayBuffer());fileName=f.name.replace(/\.pdf$/i,'')+'-edited.pdf';
+  pdfDoc=await pdfjsLib.getDocument({data:pdfBytes.slice()}).promise;
+  order=[...Array(pdfDoc.numPages).keys()];rot={};ann={};cur=0;undoStack=[];
+  $('editor').hidden=false;status.textContent=f.name+' · '+pdfDoc.numPages+' page(s) — pick a mode and click the page.';
+  await renderThumbs();await renderPage();
+ }catch(e){status.textContent='Could not open that PDF: '+e.message;}
+});
+document.querySelectorAll('.mode-btn').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;
+ document.querySelectorAll('.mode-btn').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));});
+async function renderThumbs(){$('thumbs').innerHTML='';
+ for(let pos=0;pos<order.length;pos++){const idx=order[pos];
+  const pg=await pdfDoc.getPage(idx+1),vp=pg.getViewport({scale:.22,rotation:(pg.rotate+(rot[idx]||0))%360});
+  const btn=document.createElement('button');btn.type='button';btn.className='thumb'+(pos===cur?' active':'');
+  const cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;
+  await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
+  const lab=document.createElement('span');lab.textContent='Page '+(pos+1);
+  btn.append(cv,lab);btn.onclick=async()=>{cur=pos;await renderThumbs();await renderPage();};
+  $('thumbs').appendChild(btn);}}
+async function renderPage(){if(!pdfDoc||!order.length)return;const idx=order[cur];
+ const pg=await pdfDoc.getPage(idx+1),rotation=(pg.rotate+(rot[idx]||0))%360;
+ const vp=pg.getViewport({scale:1.6,rotation});
+ const cv=$('pagecanvas'),ov=$('overlay');cv.width=ov.width=vp.width;cv.height=ov.height=vp.height;
+ await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
+ $('pagelabel').textContent='Page '+(cur+1)+' of '+order.length;drawOverlay();}
+function drawOverlay(){const ov=$('overlay'),ctx=ov.getContext('2d');ctx.clearRect(0,0,ov.width,ov.height);
+ const a=pageAnn(order[cur]);
+ for(const s of a.strokes){ctx.strokeStyle=s.colour;ctx.lineWidth=s.width*(s.highlight?5:1)*ov.width/800;
+  ctx.globalAlpha=s.highlight?.35:1;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();
+  s.points.forEach((p,i)=>i?ctx.lineTo(p[0]*ov.width,p[1]*ov.height):ctx.moveTo(p[0]*ov.width,p[1]*ov.height));ctx.stroke();}
+ ctx.globalAlpha=1;
+ for(const t of a.texts){ctx.fillStyle=t.colour;ctx.font='bold '+(t.size*ov.width/612)+'px Helvetica,Arial,sans-serif';
+  ctx.fillText(t.text,t.x*ov.width,t.y*ov.height);}
+ for(const im of a.images){const img=new Image();img.onload=()=>ctx.drawImage(img,im.x*ov.width,im.y*ov.height,im.w*ov.width,im.w*ov.width*img.height/img.width);img.src=im.data;}}
+function frac(e){const r=$('overlay').getBoundingClientRect();
+ return [Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))];}
+$('overlay').addEventListener('pointerdown',e=>{if(!pdfDoc)return;const [x,y]=frac(e);const a=pageAnn(order[cur]);
+ if(mode==='text'){const text=$('textvalue').value.trim()||prompt('Text to add:');if(!text)return;snapshot();
+  a.texts.push({x,y,text,size:+$('fontsize').value||16,colour:$('colour').value});drawOverlay();}
+ else if(mode==='draw'||mode==='highlight'){snapshot();
+  drawing={colour:mode==='highlight'?'#ffe600':$('colour').value,width:+$('penwidth').value,highlight:mode==='highlight',points:[[x,y]]};
+  a.strokes.push(drawing);$('overlay').setPointerCapture(e.pointerId);drawOverlay();}
+ else if(mode==='image'||mode==='signature'){const data=mode==='signature'?$('sigpad').toDataURL('image/png'):pendingImage;
+  if(!data){status.textContent=mode==='image'?'Choose an image file first, then click the page.':'Draw your signature first.';return;}
+  snapshot();a.images.push({x,y,w:mode==='signature'?.32:.35,data});drawOverlay();}});
+$('overlay').addEventListener('pointermove',e=>{if(!drawing)return;drawing.points.push(frac(e));drawOverlay();});
+$('overlay').addEventListener('pointerup',()=>drawing=null);
+$('imageinput').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{pendingImage=r.result;status.textContent='Image ready — click the page to place it.';};r.readAsDataURL(f);};
+// signature pad
+(()=>{const cv=$('sigpad'),ctx=cv.getContext('2d');ctx.lineWidth=4;ctx.lineCap='round';let on=false;
+ const pos=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height];};
+ cv.addEventListener('pointerdown',e=>{on=true;const [x,y]=pos(e);ctx.beginPath();ctx.moveTo(x,y);cv.setPointerCapture(e.pointerId);});
+ cv.addEventListener('pointermove',e=>{if(!on)return;const [x,y]=pos(e);ctx.lineTo(x,y);ctx.stroke();});
+ cv.addEventListener('pointerup',()=>on=false);
+ $('sigclear').onclick=()=>ctx.clearRect(0,0,cv.width,cv.height);})();
+$('undo').onclick=async()=>{const s=undoStack.pop();if(!s){status.textContent='Nothing to undo.';return;}
+ const o=JSON.parse(s);order=o.order;rot=o.rot;ann=o.ann;cur=Math.min(o.cur,order.length-1);
+ await renderThumbs();await renderPage();};
+$('prev').onclick=async()=>{if(cur>0){cur--;await renderThumbs();await renderPage();}};
+$('next').onclick=async()=>{if(cur<order.length-1){cur++;await renderThumbs();await renderPage();}};
+$('rotate').onclick=async()=>{snapshot();const i=order[cur];rot[i]=((rot[i]||0)+90)%360;await renderThumbs();await renderPage();};
+$('deletepage').onclick=async()=>{if(order.length<=1){status.textContent='A PDF needs at least one page.';return;}
+ snapshot();order.splice(cur,1);cur=Math.min(cur,order.length-1);await renderThumbs();await renderPage();};
+$('moveleft').onclick=async()=>{if(cur===0)return;snapshot();[order[cur-1],order[cur]]=[order[cur],order[cur-1]];cur--;await renderThumbs();await renderPage();};
+$('moveright').onclick=async()=>{if(cur>=order.length-1)return;snapshot();[order[cur+1],order[cur]]=[order[cur],order[cur+1]];cur++;await renderThumbs();await renderPage();};
+function hexRgb(h){const n=parseInt(h.slice(1),16);return PDFLib.rgb(((n>>16)&255)/255,((n>>8)&255)/255,(n&255)/255);}
+function toPdf(fx,fy,W,H,r){ // display fraction -> unrotated PDF point (y up)
+ if(r===90)return [fy*W,fx*H]; if(r===180)return [(1-fx)*W,fy*H];
+ if(r===270)return [(1-fy)*W,(1-fx)*H]; return [fx*W,(1-fy)*H];}
+$('download').onclick=async()=>{if(!pdfDoc)return;$('download').disabled=true;status.textContent='Building edited PDF…';
+ try{const src=await PDFLib.PDFDocument.load(pdfBytes),out=await PDFLib.PDFDocument.create();
+  const font=await out.embedFont(PDFLib.StandardFonts.HelveticaBold);
+  const copied=await out.copyPages(src,order);
+  for(let pos=0;pos<order.length;pos++){const idx=order[pos],page=copied[pos];out.addPage(page);
+   const base=((page.getRotation().angle||0)+(rot[idx]||0))%360;page.setRotation(PDFLib.degrees(base));
+   const {width:W,height:H}=page.getSize(),a=pageAnn(idx);
+   for(const s of a.strokes)for(let i=1;i<s.points.length;i++){
+    const [x1,y1]=toPdf(s.points[i-1][0],s.points[i-1][1],W,H,base);
+    const [x2,y2]=toPdf(s.points[i][0],s.points[i][1],W,H,base);
+    page.drawLine({start:{x:x1,y:y1},end:{x:x2,y:y2},thickness:s.width*(s.highlight?5:1),
+     color:hexRgb(s.colour),opacity:s.highlight?.35:1});}
+   for(const t of a.texts){const [x,y]=toPdf(t.x,t.y,W,H,base);
+    page.drawText(t.text,{x,y:y-t.size*.35,size:t.size,font,color:hexRgb(t.colour),rotate:PDFLib.degrees(base)});}
+   for(const im of a.images){const bytes=Uint8Array.from(atob(im.data.split(',')[1]),c=>c.charCodeAt(0));
+    const emb=im.data.startsWith('data:image/png')?await out.embedPng(bytes):await out.embedJpg(bytes);
+    const dispW=(base%180?H:W),w=im.w*dispW,h=w*emb.height/emb.width;
+    const [x,y]=toPdf(im.x,im.y,W,H,base);
+    page.drawImage(emb,{x,y:y-h,width:w,height:h,rotate:PDFLib.degrees(base)});}}
+  downloadBlob(new Blob([await out.save()],{type:'application/pdf'}),fileName);
+  status.textContent='Done — edited PDF downloaded.';
+ }catch(e){status.textContent='Could not save: '+e.message;}
+ $('download').disabled=false;};
+</script></body></html>
