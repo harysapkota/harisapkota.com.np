@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="en-AU"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Unit &amp; Percentage Calculator — Private &amp; Ad-Free | harisapkota.com.np</title><meta name="description" content="Convert length, weight and temperature, and solve percentages instantly.">
+<link rel="stylesheet" href="../style.css"></head><body><header class="top"><a class="logo" href="../index.html">harisapkota<span>.com.np</span></a>
+<nav aria-label="Main"><a href="../index.html">All Tools</a><a href="../index.html#pdf-image">PDF &amp; Image</a><a href="../index.html#text">Text</a><a href="../index.html#generators">Generators</a><a href="../privacy.html">Privacy</a>
+<button class="toggle" data-theme-toggle type="button" aria-label="Toggle dark mode">☾ Dark</button></nav></header><main class="wrap">
+<p class="eyebrow">Calculators</p><h1>Unit &amp; Percentage Calculator</h1><p class="sub" style="margin:0">Instant answers, no ads.</p>
+<div class="panel"><div class="tabs"><button class="tab" id="tab-unit" aria-selected="true">Unit Converter</button>
+<button class="tab" id="tab-pct" aria-selected="false">Percentage Calculator</button></div>
+<div id="pane-unit">
+<div class="row"><label>Type <select id="type" style="width:auto"><option value="length">Length</option><option value="weight">Weight</option><option value="temp">Temperature</option></select></label></div>
+<div class="cols"><div><label for="fromv">From</label><input id="fromv" type="number" value="1">
+<select id="fromu" aria-label="From unit"></select></div>
+<div><label for="tov">To</label><input id="tov" type="number">
+<select id="tou" aria-label="To unit"></select></div></div></div>
+<div id="pane-pct" class="hidden">
+<div class="panel" style="margin:0 0 16px"><h3>What is X% of Y?</h3><div class="row">
+<input id="p1x" type="number" placeholder="X %" style="width:140px"><span>of</span>
+<input id="p1y" type="number" placeholder="Y" style="width:140px"><strong class="mono" id="p1r"></strong></div></div>
+<div class="panel" style="margin:0 0 16px"><h3>X is what % of Y?</h3><div class="row">
+<input id="p2x" type="number" placeholder="X" style="width:140px"><span>is what % of</span>
+<input id="p2y" type="number" placeholder="Y" style="width:140px"><strong class="mono" id="p2r"></strong></div></div>
+<div class="panel" style="margin:0"><h3>% increase / decrease from X to Y</h3><div class="row">
+<input id="p3x" type="number" placeholder="From X" style="width:140px"><span>to</span>
+<input id="p3y" type="number" placeholder="To Y" style="width:140px"><strong class="mono" id="p3r"></strong></div></div></div></div>
+<script>
+const UNITS={length:{m:1,km:1000,cm:.01,ft:.3048,mi:1609.344,in:.0254},
+weight:{kg:1,g:.001,lb:.45359237,oz:.028349523125},temp:{'°C':'c','°F':'f','K':'k'}};
+const type=document.getElementById('type'),fu=document.getElementById('fromu'),tu=document.getElementById('tou'),
+fv=document.getElementById('fromv'),tv=document.getElementById('tov');
+function fill(){const keys=Object.keys(UNITS[type.value]);
+fu.innerHTML=tu.innerHTML=keys.map(k=>`<option>${k}</option>`).join('');tu.selectedIndex=1;convert('from');}
+function toBase(v,u){if(type.value!=='temp')return v*UNITS[type.value][u];
+return u==='°C'?v:u==='°F'?(v-32)*5/9:v-273.15;}
+function fromBase(v,u){if(type.value!=='temp')return v/UNITS[type.value][u];
+return u==='°C'?v:u==='°F'?v*9/5+32:v+273.15;}
+function convert(dir){if(dir==='from'){const v=parseFloat(fv.value);tv.value=isNaN(v)?'':+fromBase(toBase(v,fu.value),tu.value).toPrecision(10);}
+else{const v=parseFloat(tv.value);fv.value=isNaN(v)?'':+fromBase(toBase(v,tu.value),fu.value).toPrecision(10);}}
+type.addEventListener('change',fill);fu.addEventListener('change',()=>convert('from'));tu.addEventListener('change',()=>convert('from'));
+fv.addEventListener('input',()=>convert('from'));tv.addEventListener('input',()=>convert('to'));fill();
+function pct(){const g=id=>parseFloat(document.getElementById(id).value);
+const a=g('p1x'),b=g('p1y');document.getElementById('p1r').textContent=isNaN(a)||isNaN(b)?'':'= '+(a/100*b);
+const c=g('p2x'),d=g('p2y');document.getElementById('p2r').textContent=isNaN(c)||isNaN(d)||!d?'':'= '+(c/d*100).toFixed(2)+'%';
+const e=g('p3x'),f=g('p3y');document.getElementById('p3r').textContent=isNaN(e)||isNaN(f)||!e?'':'= '+((f-e)/Math.abs(e)*100).toFixed(2)+'%';}
+['p1x','p1y','p2x','p2y','p3x','p3y'].forEach(id=>document.getElementById(id).addEventListener('input',pct));
+function tab(m){document.getElementById('pane-unit').classList.toggle('hidden',m!=='unit');
+document.getElementById('pane-pct').classList.toggle('hidden',m!=='pct');
+document.getElementById('tab-unit').setAttribute('aria-selected',m==='unit');
+document.getElementById('tab-pct').setAttribute('aria-selected',m==='pct');}
+document.getElementById('tab-unit').onclick=()=>tab('unit');document.getElementById('tab-pct').onclick=()=>tab('pct');
+</script></main><footer>© 2026 Hari Sapkota · 100% Client-Side · Your files never leave your browser.</footer>
+<script src="../app.js"></script></body></html>

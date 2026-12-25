@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="en-AU"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Image Compressor &amp; Converter — Private &amp; Ad-Free | harisapkota.com.np</title><meta name="description" content="Compress images and convert to WebP, JPEG or PNG in your browser. No uploads.">
+<link rel="stylesheet" href="../style.css"></head><body><header class="top"><a class="logo" href="../index.html">harisapkota<span>.com.np</span></a>
+<nav aria-label="Main"><a href="../index.html">All Tools</a><a href="../index.html#pdf-image">PDF &amp; Image</a><a href="../index.html#text">Text</a><a href="../index.html#generators">Generators</a><a href="../privacy.html">Privacy</a>
+<button class="toggle" data-theme-toggle type="button" aria-label="Toggle dark mode">☾ Dark</button></nav></header><main class="wrap">
+<p class="eyebrow">PDF &amp; Image</p><h1>Image Compressor</h1><p class="sub" style="margin:0">Shrink and convert images with HTML5 Canvas — no uploads.</p>
+<div class="panel"><div class="drop" id="drop" tabindex="0" role="button"><strong>Drag &amp; drop an image here</strong><p class="small">or click to choose</p></div>
+<input class="hidden" id="input" type="file" accept="image/*">
+<div class="row"><label for="quality">Quality <span id="qval">80%</span></label><input id="quality" type="range" min="10" max="100" value="80">
+<label for="format">Format</label><select id="format" style="width:auto"><option value="image/webp">WebP</option><option value="image/jpeg">JPEG</option><option value="image/png">PNG</option></select></div>
+<div class="stats"><div class="stat"><span class="small">Original</span><b id="orig">—</b></div>
+<div class="stat"><span class="small">Compressed</span><b id="comp">—</b></div>
+<div class="stat"><span class="small">Saved</span><b id="saved">—</b></div></div>
+<img class="preview hidden" id="preview" alt="Compressed preview">
+<div class="row"><button class="btn" id="dl" disabled>Download Compressed Image</button></div></div>
+<script>
+let img=null,file=null,blob=null;const q=document.getElementById('quality'),fmt=document.getElementById('format');
+function process(){if(!img)return;document.getElementById('qval').textContent=q.value+'%';
+const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;
+const ctx=c.getContext('2d');if(fmt.value==='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);}
+ctx.drawImage(img,0,0);c.toBlob(b=>{blob=b;document.getElementById('orig').textContent=fmtBytes(file.size);
+document.getElementById('comp').textContent=fmtBytes(b.size);
+document.getElementById('saved').textContent=Math.max(0,Math.round((1-b.size/file.size)*100))+'%';
+const p=document.getElementById('preview');p.src=URL.createObjectURL(b);p.classList.remove('hidden');
+document.getElementById('dl').disabled=false;},fmt.value,q.value/100);}
+setupDrop(document.getElementById('drop'),document.getElementById('input'),fs=>{file=fs[0];if(!file)return;img=new Image();img.onload=process;img.src=URL.createObjectURL(file);});
+q.addEventListener('input',process);fmt.addEventListener('change',process);
+document.getElementById('dl').onclick=()=>{const ext=fmt.value.split('/')[1].replace('jpeg','jpg');downloadBlob(blob,'compressed.'+ext);};
+</script></main><footer>© 2026 Hari Sapkota · 100% Client-Side · Your files never leave your browser.</footer>
+<script src="../app.js"></script></body></html>

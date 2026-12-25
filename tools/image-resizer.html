@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="en-AU"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Image Resizer — Private &amp; Ad-Free | harisapkota.com.np</title><meta name="description" content="Resize images to exact pixels in your browser. No uploads, no ads.">
+<link rel="stylesheet" href="../style.css"></head><body><header class="top"><a class="logo" href="../index.html">harisapkota<span>.com.np</span></a>
+<nav aria-label="Main"><a href="../index.html">All Tools</a><a href="../index.html#pdf-image">PDF &amp; Image</a><a href="../index.html#text">Text</a><a href="../index.html#generators">Generators</a><a href="../privacy.html">Privacy</a>
+<button class="toggle" data-theme-toggle type="button" aria-label="Toggle dark mode">☾ Dark</button></nav></header><main class="wrap">
+<p class="eyebrow">PDF &amp; Image</p><h1>Image Resizer</h1><p class="sub" style="margin:0">Exact pixels, locked ratio or one-tap presets — locally.</p>
+<div class="panel"><div class="drop" id="drop" tabindex="0" role="button"><strong>Drag &amp; drop an image here</strong><p class="small">or click to choose</p></div>
+<input class="hidden" id="input" type="file" accept="image/*">
+<div class="row"><label>Width <input id="w" type="number" min="1" style="width:130px"></label>
+<label>Height <input id="h" type="number" min="1" style="width:130px"></label>
+<label class="check"><input id="lock" type="checkbox" checked> Lock Aspect Ratio</label></div>
+<div class="row"><button class="btn secondary preset" data-w="1920" data-h="1080">1920×1080</button>
+<button class="btn secondary preset" data-w="1080" data-h="1080">1080×1080</button>
+<button class="btn secondary preset" data-w="1200" data-h="630">1200×630</button>
+<button class="btn secondary" id="half">50% scale</button></div>
+<img class="preview hidden" id="preview" alt="Resized preview">
+<div class="row"><button class="btn" id="dl" disabled>Download Resized Image</button></div></div>
+<script>
+let img=null,ratio=1;const W=document.getElementById('w'),H=document.getElementById('h'),lock=document.getElementById('lock');
+function preview(){if(!img||!W.value||!H.value)return;const c=document.createElement('canvas');c.width=+W.value;c.height=+H.value;
+c.getContext('2d').drawImage(img,0,0,c.width,c.height);const p=document.getElementById('preview');p.src=c.toDataURL('image/png');p.classList.remove('hidden');
+document.getElementById('dl').disabled=false;document.getElementById('dl').onclick=()=>c.toBlob(b=>downloadBlob(b,'resized.png'),'image/png');}
+setupDrop(document.getElementById('drop'),document.getElementById('input'),fs=>{if(!fs[0])return;img=new Image();
+img.onload=()=>{ratio=img.naturalWidth/img.naturalHeight;W.value=img.naturalWidth;H.value=img.naturalHeight;preview();};img.src=URL.createObjectURL(fs[0]);});
+W.addEventListener('input',()=>{if(lock.checked&&W.value)H.value=Math.round(W.value/ratio);preview();});
+H.addEventListener('input',()=>{if(lock.checked&&H.value)W.value=Math.round(H.value*ratio);preview();});
+document.querySelectorAll('.preset').forEach(b=>b.onclick=()=>{W.value=b.dataset.w;H.value=b.dataset.h;preview();});
+document.getElementById('half').onclick=()=>{if(img){W.value=Math.round(img.naturalWidth/2);H.value=Math.round(img.naturalHeight/2);preview();}};
+</script></main><footer>© 2026 Hari Sapkota · 100% Client-Side · Your files never leave your browser.</footer>
+<script src="../app.js"></script></body></html>

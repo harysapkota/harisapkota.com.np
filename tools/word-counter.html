@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="en-AU"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Word &amp; Character Counter — Private &amp; Ad-Free | harisapkota.com.np</title><meta name="description" content="Count words, characters, sentences, paragraphs and reading time instantly.">
+<link rel="stylesheet" href="../style.css"></head><body><header class="top"><a class="logo" href="../index.html">harisapkota<span>.com.np</span></a>
+<nav aria-label="Main"><a href="../index.html">All Tools</a><a href="../index.html#pdf-image">PDF &amp; Image</a><a href="../index.html#text">Text</a><a href="../index.html#generators">Generators</a><a href="../privacy.html">Privacy</a>
+<button class="toggle" data-theme-toggle type="button" aria-label="Toggle dark mode">☾ Dark</button></nav></header><main class="wrap">
+<p class="eyebrow">Text &amp; Writing</p><h1>Word Counter</h1><p class="sub" style="margin:0">Live counts as you type. Your text stays in this tab.</p>
+<div class="panel"><label for="text">Your text</label><textarea id="text" placeholder="Paste or type your text here..."></textarea>
+<div class="stats">
+<div class="stat"><span class="small">Words</span><b id="words">0</b></div>
+<div class="stat"><span class="small">Characters</span><b id="chars">0</b></div>
+<div class="stat"><span class="small">Without spaces</span><b id="nospace">0</b></div>
+<div class="stat"><span class="small">Sentences</span><b id="sent">0</b></div>
+<div class="stat"><span class="small">Paragraphs</span><b id="para">0</b></div>
+<div class="stat"><span class="small">Reading time</span><b id="read">0 min</b></div></div>
+<div class="row"><button class="btn" id="copy">Copy Text</button><button class="btn secondary" id="clear">Clear</button></div></div>
+<script>
+const t=document.getElementById('text');
+function upd(){const v=t.value;const words=v.trim()?v.trim().split(/\s+/).length:0;
+document.getElementById('words').textContent=words;document.getElementById('chars').textContent=v.length;
+document.getElementById('nospace').textContent=v.replace(/\s/g,'').length;
+document.getElementById('sent').textContent=(v.match(/[^.!?]+[.!?]+/g)||[]).length;
+document.getElementById('para').textContent=v.trim()?v.trim().split(/\n\s*\n/).length:0;
+document.getElementById('read').textContent=words?Math.max(1,Math.ceil(words/200))+' min':'0 min';}
+t.addEventListener('input',upd);upd();
+document.getElementById('copy').onclick=e=>copyText(t.value,e.target);
+document.getElementById('clear').onclick=()=>{t.value='';upd();t.focus();};
+</script></main><footer>© 2026 Hari Sapkota · 100% Client-Side · Your files never leave your browser.</footer>
+<script src="../app.js"></script></body></html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="en-AU"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Text Case Converter &amp; Cleaner — Private &amp; Ad-Free | harisapkota.com.np</title><meta name="description" content="Convert case, remove duplicates and extra spaces, sort lines — privately in your browser.">
+<link rel="stylesheet" href="../style.css"></head><body><header class="top"><a class="logo" href="../index.html">harisapkota<span>.com.np</span></a>
+<nav aria-label="Main"><a href="../index.html">All Tools</a><a href="../index.html#pdf-image">PDF &amp; Image</a><a href="../index.html#text">Text</a><a href="../index.html#generators">Generators</a><a href="../privacy.html">Privacy</a>
+<button class="toggle" data-theme-toggle type="button" aria-label="Toggle dark mode">☾ Dark</button></nav></header><main class="wrap">
+<p class="eyebrow">Text &amp; Writing</p><h1>Text Case Converter &amp; Cleaner</h1><p class="sub" style="margin:0">One-click fixes for messy text.</p>
+<div class="panel"><label for="text">Text</label><textarea id="text" placeholder="Paste your text here..."></textarea>
+<div class="row" id="actions"></div>
+<button class="btn" id="copy">Copy Output</button></div>
+<script>
+const t=document.getElementById('text');
+const ops={'UPPERCASE':v=>v.toUpperCase(),'lowercase':v=>v.toLowerCase(),
+'Title Case':v=>v.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()),
+'Sentence case':v=>v.toLowerCase().replace(/(^\s*\w|[.!?]\s*\w)/g,c=>c.toUpperCase()),
+'Remove Duplicate Lines':v=>[...new Set(v.split('\n'))].join('\n'),
+'Remove Extra Spaces':v=>v.replace(/[^\S\n]+/g,' ').replace(/ +\n/g,'\n'),
+'Remove Blank Lines':v=>v.split('\n').filter(l=>l.trim()).join('\n'),
+'Sort Lines A–Z':v=>v.split('\n').sort((a,b)=>a.localeCompare(b)).join('\n')};
+const box=document.getElementById('actions');
+Object.entries(ops).forEach(([name,fn])=>{const b=document.createElement('button');b.className='btn secondary';b.textContent=name;
+b.onclick=()=>{t.value=fn(t.value);};box.appendChild(b);});
+document.getElementById('copy').onclick=e=>copyText(t.value,e.target);
+</script></main><footer>© 2026 Hari Sapkota · 100% Client-Side · Your files never leave your browser.</footer>
+<script src="../app.js"></script></body></html>

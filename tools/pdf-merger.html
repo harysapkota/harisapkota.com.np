@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="en-AU"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Online PDF Merger — Private &amp; Ad-Free | harisapkota.com.np</title><meta name="description" content="Merge multiple PDF files privately in your browser. No uploads, no ads, free.">
+<link rel="stylesheet" href="../style.css"><script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script></head><body><header class="top"><a class="logo" href="../index.html">harisapkota<span>.com.np</span></a>
+<nav aria-label="Main"><a href="../index.html">All Tools</a><a href="../index.html#pdf-image">PDF &amp; Image</a><a href="../index.html#text">Text</a><a href="../index.html#generators">Generators</a><a href="../privacy.html">Privacy</a>
+<button class="toggle" data-theme-toggle type="button" aria-label="Toggle dark mode">☾ Dark</button></nav></header><main class="wrap">
+<p class="eyebrow">PDF &amp; Image</p><h1>PDF Merger</h1><p class="sub" style="margin:0">Combine PDFs into one file. Everything happens on your device.</p>
+<div class="panel"><div class="drop" id="drop" tabindex="0" role="button" aria-label="Add PDF files"><strong>Drag &amp; drop PDFs here</strong><p class="small">or click to choose files</p></div>
+<input class="hidden" id="input" type="file" accept="application/pdf" multiple>
+<ul class="filelist" id="list"></ul><p class="small" id="status"></p>
+<button class="btn" id="merge" disabled>Merge &amp; Download PDF</button></div>
+<script>
+let files=[];const list=document.getElementById('list'),merge=document.getElementById('merge'),status=document.getElementById('status');
+function render(){list.innerHTML=files.map((f,i)=>`<li><span><strong>${f.name}</strong> <span class="small">${fmtBytes(f.size)}</span></span><span>
+<button class="btn secondary" data-up="${i}" aria-label="Move up">↑</button> <button class="btn secondary" data-down="${i}" aria-label="Move down">↓</button>
+<button class="btn secondary" data-del="${i}">Remove</button></span></li>`).join('');merge.disabled=files.length<2;
+list.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{const i=+b.dataset.up;if(i>0){[files[i-1],files[i]]=[files[i],files[i-1]];render();}});
+list.querySelectorAll('[data-down]').forEach(b=>b.onclick=()=>{const i=+b.dataset.down;if(i<files.length-1){[files[i+1],files[i]]=[files[i],files[i+1]];render();}});
+list.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{files.splice(+b.dataset.del,1);render();});}
+setupDrop(document.getElementById('drop'),document.getElementById('input'),fs=>{files.push(...fs.filter(f=>f.type==='application/pdf'));render();});
+merge.onclick=async()=>{status.textContent='Merging…';try{const out=await PDFLib.PDFDocument.create();
+for(const f of files){const src=await PDFLib.PDFDocument.load(await f.arrayBuffer());const pages=await out.copyPages(src,src.getPageIndices());pages.forEach(p=>out.addPage(p));}
+downloadBlob(new Blob([await out.save()],{type:'application/pdf'}),'merged.pdf');status.textContent='Done — merged.pdf downloaded.';}
+catch(e){status.textContent='Could not merge: '+e.message;}};
+</script></main><footer>© 2026 Hari Sapkota · 100% Client-Side · Your files never leave your browser.</footer>
+<script src="../app.js"></script></body></html>

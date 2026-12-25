@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en-AU"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Images to PDF Converter — Private &amp; Ad-Free | harisapkota.com.np</title><meta name="description" content="Convert JPG and PNG images to one PDF privately in your browser. No uploads.">
+<link rel="stylesheet" href="../style.css"><script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script></head><body><header class="top"><a class="logo" href="../index.html">harisapkota<span>.com.np</span></a>
+<nav aria-label="Main"><a href="../index.html">All Tools</a><a href="../index.html#pdf-image">PDF &amp; Image</a><a href="../index.html#text">Text</a><a href="../index.html#generators">Generators</a><a href="../privacy.html">Privacy</a>
+<button class="toggle" data-theme-toggle type="button" aria-label="Toggle dark mode">☾ Dark</button></nav></header><main class="wrap">
+<p class="eyebrow">PDF &amp; Image</p><h1>Images to PDF</h1><p class="sub" style="margin:0">Combine JPG/PNG images into a single PDF, locally.</p>
+<div class="panel"><div class="drop" id="drop" tabindex="0" role="button"><strong>Drag &amp; drop images here</strong><p class="small">or click to choose JPG/PNG files</p></div>
+<input class="hidden" id="input" type="file" accept="image/jpeg,image/png" multiple>
+<div class="thumbs" id="thumbs" style="margin-top:18px"></div>
+<div class="row"><label for="size">Page size</label><select id="size" style="width:auto"><option value="a4">A4</option><option value="letter">Letter</option><option value="fit">Fit to Image</option></select></div>
+<p class="small" id="status"></p><button class="btn" id="create" disabled>Create &amp; Download PDF</button></div>
+<script>
+let items=[];const thumbs=document.getElementById('thumbs'),create=document.getElementById('create'),status=document.getElementById('status');
+function render(){thumbs.innerHTML=items.map((it,i)=>`<figure><img src="${it.url}" alt=""><figcaption class="small">${it.file.name}<br>
+<button class="btn secondary" data-up="${i}">↑</button> <button class="btn secondary" data-down="${i}">↓</button> <button class="btn secondary" data-del="${i}">Remove</button></figcaption></figure>`).join('');
+create.disabled=!items.length;
+thumbs.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{const i=+b.dataset.up;if(i>0){[items[i-1],items[i]]=[items[i],items[i-1]];render();}});
+thumbs.querySelectorAll('[data-down]').forEach(b=>b.onclick=()=>{const i=+b.dataset.down;if(i<items.length-1){[items[i+1],items[i]]=[items[i],items[i+1]];render();}});
+thumbs.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{items.splice(+b.dataset.del,1);render();});}
+setupDrop(document.getElementById('drop'),document.getElementById('input'),fs=>{fs.filter(f=>/image\/(jpeg|png)/.test(f.type)).forEach(f=>items.push({file:f,url:URL.createObjectURL(f)}));render();});
+create.onclick=async()=>{status.textContent='Creating PDF…';try{const doc=await PDFLib.PDFDocument.create();const mode=document.getElementById('size').value;
+for(const it of items){const bytes=await it.file.arrayBuffer();const img=it.file.type==='image/png'?await doc.embedPng(bytes):await doc.embedJpg(bytes);
+let w,h;if(mode==='fit'){w=img.width;h=img.height;}else if(mode==='letter'){w=612;h=792;}else{w=595.28;h=841.89;}
+const page=doc.addPage([w,h]);const s=Math.min(w/img.width,h/img.height);const dw=img.width*s,dh=img.height*s;
+page.drawImage(img,{x:(w-dw)/2,y:(h-dh)/2,width:dw,height:dh});}
+downloadBlob(new Blob([await doc.save()],{type:'application/pdf'}),'images.pdf');status.textContent='Done — images.pdf downloaded.';}
+catch(e){status.textContent='Could not create PDF: '+e.message;}};
+</script></main><footer>© 2026 Hari Sapkota · 100% Client-Side · Your files never leave your browser.</footer>
+<script src="../app.js"></script></body></html>

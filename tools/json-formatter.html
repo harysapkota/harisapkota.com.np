@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="en-AU"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free JSON Formatter &amp; Validator — Private &amp; Ad-Free | harisapkota.com.np</title><meta name="description" content="Pretty-print, minify and validate JSON in your browser. Private and ad-free.">
+<link rel="stylesheet" href="../style.css"></head><body><header class="top"><a class="logo" href="../index.html">harisapkota<span>.com.np</span></a>
+<nav aria-label="Main"><a href="../index.html">All Tools</a><a href="../index.html#pdf-image">PDF &amp; Image</a><a href="../index.html#text">Text</a><a href="../index.html#generators">Generators</a><a href="../privacy.html">Privacy</a>
+<button class="toggle" data-theme-toggle type="button" aria-label="Toggle dark mode">☾ Dark</button></nav></header><main class="wrap">
+<p class="eyebrow">Generators &amp; Dev</p><h1>JSON Formatter &amp; Validator</h1><p class="sub" style="margin:0">Paste JSON. Format it. Nothing leaves this tab.</p>
+<div class="panel"><label for="json">JSON</label><textarea id="json" class="mono" spellcheck="false" placeholder='{"hello": "world"}'></textarea>
+<div class="row"><button class="btn" id="pretty2">Pretty Print (2 spaces)</button>
+<button class="btn secondary" id="pretty4">Pretty Print (4 spaces)</button>
+<button class="btn secondary" id="minify">Minify</button>
+<button class="btn secondary" id="validate">Validate</button>
+<button class="btn secondary" id="sample">Sample JSON</button>
+<button class="btn secondary" id="copy">Copy Output</button></div>
+<p id="status" aria-live="polite"></p></div>
+<script>
+const t=document.getElementById('json'),st=document.getElementById('status');
+function parse(){try{const v=JSON.parse(t.value);st.className='ok';st.textContent='✓ Valid JSON';return v;}
+catch(e){st.className='err';st.textContent='✗ Invalid JSON: '+e.message;return undefined;}}
+document.getElementById('pretty2').onclick=()=>{const v=parse();if(v!==undefined)t.value=JSON.stringify(v,null,2);};
+document.getElementById('pretty4').onclick=()=>{const v=parse();if(v!==undefined)t.value=JSON.stringify(v,null,4);};
+document.getElementById('minify').onclick=()=>{const v=parse();if(v!==undefined)t.value=JSON.stringify(v);};
+document.getElementById('validate').onclick=parse;
+document.getElementById('sample').onclick=()=>{t.value=JSON.stringify({name:"Hari",site:"harisapkota.com.np",tools:10,private:true,tags:["pdf","qr","json"]},null,2);parse();};
+document.getElementById('copy').onclick=e=>copyText(t.value,e.target);
+</script></main><footer>© 2026 Hari Sapkota · 100% Client-Side · Your files never leave your browser.</footer>
+<script src="../app.js"></script></body></html>
