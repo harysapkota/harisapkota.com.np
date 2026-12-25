@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-labelledby="title desc">
+<title>Image Compressor illustration</title><desc>A colourful landscape image being squeezed smaller between arrows</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3cf"/><stop offset="1" stop-color="#d9f6ff"/></linearGradient>
+<linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00c2ff"/><stop offset=".55" stop-color="#6c3cff"/><stop offset="1" stop-color="#ff4ecd"/></linearGradient>
+<linearGradient id="warm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd60a"/><stop offset="1" stop-color="#ff8a00"/></linearGradient>
+<filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#23145e" flood-opacity=".28"/></filter>
+</defs>
+<rect width="800" height="520" rx="42" fill="url(#bg)"/>
+<circle cx="105" cy="78" r="95" fill="#fff" opacity=".28"/><circle cx="720" cy="70" r="125" fill="#fff" opacity=".22"/><circle cx="735" cy="455" r="95" fill="#fff" opacity=".2"/>
+<g fill="#fff" opacity=".75"><circle cx="82" cy="392" r="6"/><circle cx="142" cy="430" r="4"/><circle cx="672" cy="150" r="5"/><circle cx="625" cy="105" r="3.5"/><path d="M118 150l7 18 18 7-18 7-7 18-7-18-18-7 18-7z"/><path d="M690 330l6 15 15 6-15 6-6 15-6-15-15-6 15-6z"/></g>
+
+<g filter="url(#shadow)"><rect x="235" y="85" width="330" height="350" rx="28" fill="#fff"/><rect x="258" y="108" width="284" height="275" rx="18" fill="#7dd3fc"/><circle cx="470" cy="175" r="42" fill="#ffd60a"/><path d="M258 383 L365 235 L445 330 L495 275 L542 383Z" fill="#22c55e"/><path d="M258 383 L330 285 L405 383Z" fill="#15803d"/><rect x="300" y="402" width="200" height="13" rx="6" fill="#cbd5e1"/></g>
+<g fill="url(#accent)"><path d="M85 210h105v-42l78 72-78 72v-42H85z"/><path d="M715 210H610v-42l-78 72 78 72v-42h105z"/></g>
+<rect x="300" y="455" width="200" height="42" rx="21" fill="#0b1026"/><text x="400" y="484" text-anchor="middle" font-family="Arial" font-size="24" font-weight="800" fill="#fff">5 MB → 480 KB</text><path transform="translate(640 92) scale(1)" d="M0-34 L9-9 L34 0 L9 9 L0 34 L-9 9 L-34 0 L-9-9Z" fill="#ffd60a"/>
+</svg>

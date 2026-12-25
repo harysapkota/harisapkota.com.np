@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-labelledby="title desc">
+<title>Word Counter illustration</title><desc>A document with highlighted words and counting badges</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9e4ff"/><stop offset="1" stop-color="#fff3cf"/></linearGradient>
+<linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00c2ff"/><stop offset=".55" stop-color="#6c3cff"/><stop offset="1" stop-color="#ff4ecd"/></linearGradient>
+<linearGradient id="warm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd60a"/><stop offset="1" stop-color="#ff8a00"/></linearGradient>
+<filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#23145e" flood-opacity=".28"/></filter>
+</defs>
+<rect width="800" height="520" rx="42" fill="url(#bg)"/>
+<circle cx="105" cy="78" r="95" fill="#fff" opacity=".28"/><circle cx="720" cy="70" r="125" fill="#fff" opacity=".22"/><circle cx="735" cy="455" r="95" fill="#fff" opacity=".2"/>
+<g fill="#fff" opacity=".75"><circle cx="82" cy="392" r="6"/><circle cx="142" cy="430" r="4"/><circle cx="672" cy="150" r="5"/><circle cx="625" cy="105" r="3.5"/><path d="M118 150l7 18 18 7-18 7-7 18-7-18-18-7 18-7z"/><path d="M690 330l6 15 15 6-15 6-6 15-6-15-15-6 15-6z"/></g>
+
+<g filter="url(#shadow)"><rect x="185" y="58" width="390" height="405" rx="28" fill="#fff"/>
+<rect x="230" y="105" width="180" height="24" rx="12" fill="#0b1026"/>
+<rect x="230" y="165" width="300" height="20" rx="10" fill="#00c2ff"/><rect x="230" y="213" width="250" height="20" rx="10" fill="#c4b5fd"/><rect x="230" y="261" width="320" height="20" rx="10" fill="#f9a8d4"/><rect x="230" y="309" width="205" height="20" rx="10" fill="#fde68a"/><rect x="230" y="357" width="285" height="20" rx="10" fill="#86efac"/>
+</g>
+<g font-family="Arial" font-weight="900" text-anchor="middle">
+<circle cx="610" cy="145" r="72" fill="url(#accent)"/><text x="610" y="140" font-size="38" fill="#fff">248</text><text x="610" y="172" font-size="18" fill="#fff">WORDS</text>
+<circle cx="635" cy="305" r="58" fill="url(#warm)"/><text x="635" y="300" font-size="30" fill="#fff">2</text><text x="635" y="328" font-size="15" fill="#fff">MIN READ</text>
+<circle cx="145" cy="405" r="55" fill="#22c55e"/><text x="145" y="400" font-size="28" fill="#fff">A–Z</text><text x="145" y="426" font-size="14" fill="#fff">COUNTED</text></g><path transform="translate(650 430) scale(1)" d="M0-34 L9-9 L34 0 L9 9 L0 34 L-9 9 L-34 0 L-9-9Z" fill="#ffd60a"/>
+</svg>

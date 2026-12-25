@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-labelledby="title desc">
+<title>Image Resizer illustration</title><desc>A photo with resize handles and dimension arrows</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9e4ff"/><stop offset="1" stop-color="#d9f6ff"/></linearGradient>
+<linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00c2ff"/><stop offset=".55" stop-color="#6c3cff"/><stop offset="1" stop-color="#ff4ecd"/></linearGradient>
+<linearGradient id="warm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd60a"/><stop offset="1" stop-color="#ff8a00"/></linearGradient>
+<filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#23145e" flood-opacity=".28"/></filter>
+</defs>
+<rect width="800" height="520" rx="42" fill="url(#bg)"/>
+<circle cx="105" cy="78" r="95" fill="#fff" opacity=".28"/><circle cx="720" cy="70" r="125" fill="#fff" opacity=".22"/><circle cx="735" cy="455" r="95" fill="#fff" opacity=".2"/>
+<g fill="#fff" opacity=".75"><circle cx="82" cy="392" r="6"/><circle cx="142" cy="430" r="4"/><circle cx="672" cy="150" r="5"/><circle cx="625" cy="105" r="3.5"/><path d="M118 150l7 18 18 7-18 7-7 18-7-18-18-7 18-7z"/><path d="M690 330l6 15 15 6-15 6-6 15-6-15-15-6 15-6z"/></g>
+
+<g filter="url(#shadow)"><rect x="170" y="92" width="460" height="330" rx="24" fill="#fff"/><rect x="192" y="114" width="416" height="252" rx="14" fill="#93c5fd"/><circle cx="515" cy="185" r="44" fill="#ffd60a"/><path d="M192 366 L340 215 L455 330 L525 260 L608 366Z" fill="#16a34a"/><rect x="290" y="388" width="220" height="12" rx="6" fill="#cbd5e1"/></g>
+<g fill="#fff" stroke="#6c3cff" stroke-width="7"><circle cx="170" cy="92" r="20"/><circle cx="630" cy="92" r="20"/><circle cx="170" cy="422" r="20"/><circle cx="630" cy="422" r="20"/></g>
+<path d="M170 58h460M170 42v32M630 42v32" stroke="#ff4ecd" stroke-width="7" stroke-linecap="round"/>
+<rect x="285" y="452" width="230" height="44" rx="22" fill="url(#accent)"/><text x="400" y="482" text-anchor="middle" font-family="Arial" font-size="25" font-weight="800" fill="#fff">1920 × 1080</text>
+<path d="M650 430l58 58M708 430v58h-58" fill="none" stroke="#ff8a00" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
