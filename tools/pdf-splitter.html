@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="en-AU"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Online PDF Splitter — Extract Pages, Private &amp; Ad-Free | harisapkota.com.np</title>
+<link rel="canonical" href="https://harisapkota.com.np/tools/pdf-splitter">
+<meta property="og:title" content="Free Online PDF Splitter — Extract Pages, Private &amp; Ad-Free | harisapkota.com.np">
+<meta property="og:description" content="Split a PDF or extract selected pages privately in your browser. No uploads, no ads, free.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://harisapkota.com.np/tools/pdf-splitter">
+<meta name="twitter:card" content="summary_large_image"><meta name="description" content="Split a PDF or extract selected pages privately in your browser. No uploads, no ads, free.">
+<meta property="og:image" content="https://harisapkota.com.np/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="harisapkota.com.np — Fast, private browser tools. Zero ads. Zero uploads."><meta name="twitter:image" content="https://harisapkota.com.np/og-image.png"><meta name="theme-color" content="#6c3cff"><link rel="manifest" href="../manifest.json"><link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png"><link rel="apple-touch-icon" href="../icon-192.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Online PDF Splitter", "description": "Split a PDF or extract selected pages privately in your browser. No uploads, no ads, free.", "url": "https://harisapkota.com.np/tools/pdf-splitter", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web browser", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}}</script><link rel="stylesheet" href="../style.css"><script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script></head><body><header class="top"><a class="logo" href="../index.html">harisapkota<span>.com.np</span></a>
+<nav aria-label="Main"><a href="../index.html">All Tools</a><a href="../index.html#pdf-image">PDF &amp; Image</a><a href="../index.html#text">Text</a><a href="../index.html#generators">Generators</a><a href="../privacy.html">Privacy</a>
+<button class="toggle" data-theme-toggle type="button" aria-label="Toggle dark mode">☾ Dark</button></nav></header>
+<main class="wrap">
+<p class="eyebrow">PDF &amp; Image <span class="new-badge">NEW</span></p><h1>PDF Splitter</h1><p class="sub" style="margin:0">Extract the pages you need, or split every page into its own PDF. Everything happens on your device.</p><figure class="tool-hero"><img class="tool-hero-picture" src="../assets/pdf-splitter.svg" alt="Illustration of one PDF splitting into separate pages" width="800" height="520"></figure>
+<div class="panel"><div class="drop" id="drop" tabindex="0" role="button" aria-label="Add a PDF file"><strong>Drag &amp; drop a PDF here</strong><p class="small">or click to choose a file — you can also drop it anywhere on this site</p></div>
+<input class="hidden" id="input" type="file" accept="application/pdf">
+<p class="small" id="status" role="status"></p>
+<label for="range">Pages to extract</label>
+<input id="range" type="text" placeholder="e.g. 1-3, 5, 8-10" autocomplete="off">
+<p class="small">Use commas and ranges. Leave blank to extract all pages into one PDF.</p>
+<div class="row"><button class="btn" id="extract" disabled>Extract Pages &amp; Download</button>
+<button class="btn secondary" id="splitall" disabled>Split Every Page</button></div>
+<p class="small">Split Every Page downloads one PDF per page — your browser may ask to allow multiple downloads.</p></div>
+<div class="panel"><h2>How it works</h2><p>Your PDF is read locally with pdf-lib in this browser tab. Selected pages are copied into a brand-new PDF and downloaded straight to your device. Nothing is uploaded, stored or tracked — close the tab and the file is gone from memory.</p></div>
+<script src="../app.js"></script>
+<script>
+let file=null,pageCount=0;const status=document.getElementById('status');
+const extractBtn=document.getElementById('extract'),splitBtn=document.getElementById('splitall');
+setupDrop(document.getElementById('drop'),document.getElementById('input'),async fs=>{
+ file=fs.find(f=>f.type==='application/pdf'||/\.pdf$/i.test(f.name))||null;
+ extractBtn.disabled=splitBtn.disabled=true;
+ if(!file){status.textContent='That was not a PDF file.';return;}
+ try{const doc=await PDFLib.PDFDocument.load(await file.arrayBuffer());
+  pageCount=doc.getPageCount();
+  status.textContent=file.name+' — '+pageCount+' page'+(pageCount===1?'':'s')+' · '+fmtBytes(file.size);
+  extractBtn.disabled=splitBtn.disabled=false;
+ }catch(e){status.textContent='Could not read that PDF: '+e.message;}});
+function parseRange(text,total){
+ if(!text.trim())return Array.from({length:total},(_,i)=>i);
+ const out=new Set();
+ for(const part of text.split(',')){
+  const m=part.trim().match(/^(\d+)(?:\s*-\s*(\d+))?$/);
+  if(!m)throw new Error('Could not understand "'+part.trim()+'". Use e.g. 1-3, 5, 8-10.');
+  let a=+m[1],b=m[2]?+m[2]:a;
+  if(a<1||b<1||a>total||b>total)throw new Error('Pages must be between 1 and '+total+'.');
+  if(a>b)[a,b]=[b,a];
+  for(let p=a;p<=b;p++)out.add(p-1);}
+ return [...out].sort((x,y)=>x-y);}
+async function buildPdf(indices){
+ const src=await PDFLib.PDFDocument.load(await file.arrayBuffer());
+ const out=await PDFLib.PDFDocument.create();
+ const pages=await out.copyPages(src,indices);pages.forEach(p=>out.addPage(p));
+ return new Blob([await out.save()],{type:'application/pdf'});}
+extractBtn.onclick=async()=>{try{
+  const idx=parseRange(document.getElementById('range').value,pageCount);
+  status.textContent='Extracting '+idx.length+' page'+(idx.length===1?'':'s')+'…';
+  downloadBlob(await buildPdf(idx),file.name.replace(/\.pdf$/i,'')+'-pages.pdf');
+  status.textContent='Done — extracted '+idx.length+' page'+(idx.length===1?'':'s')+'.';
+ }catch(e){status.textContent=e.message;}};
+splitBtn.onclick=async()=>{try{
+  status.textContent='Splitting '+pageCount+' pages…';
+  for(let i=0;i<pageCount;i++){
+   downloadBlob(await buildPdf([i]),file.name.replace(/\.pdf$/i,'')+'-page-'+(i+1)+'.pdf');
+   await new Promise(r=>setTimeout(r,350));}
+  status.textContent='Done — downloaded '+pageCount+' single-page PDFs.';
+ }catch(e){status.textContent='Could not split: '+e.message;}};
+</script></main><footer>© 2026 Hari Sapkota · 100% Client-Side · Your files never leave your browser.</footer>
+</body></html>

@@ -17,7 +17,9 @@
 <div class="stats"><div class="stat"><span class="small">Original</span><b id="orig">—</b></div>
 <div class="stat"><span class="small">Compressed</span><b id="comp">—</b></div>
 <div class="stat"><span class="small">Saved</span><b id="saved">—</b></div></div>
-<img class="preview hidden" id="preview" alt="Compressed preview">
+<div class="ba hidden" id="ba"><img id="ba-before" alt="Original image"><img class="ba-after" id="preview" alt="Compressed preview"><span class="ba-label before">Before</span><span class="ba-label after">After</span><span class="ba-line"></span></div>
+<label class="small" for="ba-range">Drag to compare before / after</label>
+<input class="ba-range hidden" id="ba-range" type="range" min="0" max="100" value="50" aria-label="Before after comparison slider">
 <div class="row"><button class="btn" id="dl" disabled>Download Compressed Image</button></div></div>
 <script src="../app.js"></script>
 <script>
@@ -28,10 +30,11 @@ const ctx=c.getContext('2d');if(fmt.value==='image/jpeg'){ctx.fillStyle='#fff';c
 ctx.drawImage(img,0,0);c.toBlob(b=>{blob=b;document.getElementById('orig').textContent=fmtBytes(file.size);
 document.getElementById('comp').textContent=fmtBytes(b.size);
 document.getElementById('saved').textContent=Math.max(0,Math.round((1-b.size/file.size)*100))+'%';
-const p=document.getElementById('preview');p.src=URL.createObjectURL(b);p.classList.remove('hidden');
+const p=document.getElementById('preview');p.src=URL.createObjectURL(b);document.getElementById('ba').classList.remove('hidden');document.getElementById('ba-range').classList.remove('hidden');
 document.getElementById('dl').disabled=false;},fmt.value,q.value/100);}
-setupDrop(document.getElementById('drop'),document.getElementById('input'),fs=>{file=fs[0];if(!file)return;img=new Image();img.onload=process;img.src=URL.createObjectURL(file);});
+setupDrop(document.getElementById('drop'),document.getElementById('input'),fs=>{file=fs[0];if(!file)return;img=new Image();img.onload=process;const u=URL.createObjectURL(file);document.getElementById('ba-before').src=u;img.src=u;});
 q.addEventListener('input',process);fmt.addEventListener('change',process);
+document.getElementById('ba-range').addEventListener('input',e=>document.getElementById('ba').style.setProperty('--ba',e.target.value+'%'));
 document.getElementById('dl').onclick=()=>{const ext=fmt.value.split('/')[1].replace('jpeg','jpg');downloadBlob(blob,'compressed.'+ext);};
 </script></main><footer>© 2026 Hari Sapkota · 100% Client-Side · Your files never leave your browser.</footer>
 </body></html>

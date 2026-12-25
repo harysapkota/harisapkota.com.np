@@ -19,16 +19,19 @@
 <button class="btn secondary preset" data-w="1080" data-h="1080">1080×1080</button>
 <button class="btn secondary preset" data-w="1200" data-h="630">1200×630</button>
 <button class="btn secondary" id="half">50% scale</button></div>
-<img class="preview hidden" id="preview" alt="Resized preview">
+<div class="ba hidden" id="ba"><img id="ba-before" alt="Original image"><img class="ba-after" id="preview" alt="Resized preview"><span class="ba-label before">Before</span><span class="ba-label after">After</span><span class="ba-line"></span></div>
+<label class="small" for="ba-range">Drag to compare before / after</label>
+<input class="ba-range hidden" id="ba-range" type="range" min="0" max="100" value="50" aria-label="Before after comparison slider">
 <div class="row"><button class="btn" id="dl" disabled>Download Resized Image</button></div></div>
 <script src="../app.js"></script>
 <script>
 let img=null,ratio=1;const W=document.getElementById('w'),H=document.getElementById('h'),lock=document.getElementById('lock');
 function preview(){if(!img||!W.value||!H.value)return;const c=document.createElement('canvas');c.width=+W.value;c.height=+H.value;
-c.getContext('2d').drawImage(img,0,0,c.width,c.height);const p=document.getElementById('preview');p.src=c.toDataURL('image/png');p.classList.remove('hidden');
+c.getContext('2d').drawImage(img,0,0,c.width,c.height);const p=document.getElementById('preview');p.src=c.toDataURL('image/png');document.getElementById('ba').classList.remove('hidden');document.getElementById('ba-range').classList.remove('hidden');
 document.getElementById('dl').disabled=false;document.getElementById('dl').onclick=()=>c.toBlob(b=>downloadBlob(b,'resized.png'),'image/png');}
 setupDrop(document.getElementById('drop'),document.getElementById('input'),fs=>{if(!fs[0])return;img=new Image();
-img.onload=()=>{ratio=img.naturalWidth/img.naturalHeight;W.value=img.naturalWidth;H.value=img.naturalHeight;preview();};img.src=URL.createObjectURL(fs[0]);});
+img.onload=()=>{ratio=img.naturalWidth/img.naturalHeight;W.value=img.naturalWidth;H.value=img.naturalHeight;preview();};const u=URL.createObjectURL(fs[0]);document.getElementById('ba-before').src=u;img.src=u;});
+document.getElementById('ba-range').addEventListener('input',e=>document.getElementById('ba').style.setProperty('--ba',e.target.value+'%'));
 W.addEventListener('input',()=>{if(lock.checked&&W.value)H.value=Math.round(W.value/ratio);preview();});
 H.addEventListener('input',()=>{if(lock.checked&&H.value)W.value=Math.round(H.value*ratio);preview();});
 document.querySelectorAll('.preset').forEach(b=>b.onclick=()=>{W.value=b.dataset.w;H.value=b.dataset.h;preview();});

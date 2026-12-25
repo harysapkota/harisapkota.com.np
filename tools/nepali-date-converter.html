@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="en-AU"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Nepali Date Converter — BS to AD &amp; AD to BS, Private &amp; Ad-Free | harisapkota.com.np</title>
+<link rel="canonical" href="https://harisapkota.com.np/tools/nepali-date-converter">
+<meta property="og:title" content="Free Nepali Date Converter — BS to AD &amp; AD to BS, Private &amp; Ad-Free | harisapkota.com.np">
+<meta property="og:description" content="Convert Bikram Sambat (BS) to English (AD) dates and back, with Nepali script and weekday. Accurate month-length table, runs in your browser.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://harisapkota.com.np/tools/nepali-date-converter">
+<meta name="twitter:card" content="summary_large_image"><meta name="description" content="Convert Bikram Sambat (BS) to English (AD) dates and back, with Nepali script and weekday. Accurate month-length table, runs in your browser.">
+<meta property="og:image" content="https://harisapkota.com.np/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="harisapkota.com.np — Fast, private browser tools. Zero ads. Zero uploads."><meta name="twitter:image" content="https://harisapkota.com.np/og-image.png"><meta name="theme-color" content="#6c3cff"><link rel="manifest" href="../manifest.json"><link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png"><link rel="apple-touch-icon" href="../icon-192.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Nepali Date Converter", "description": "Convert Bikram Sambat (BS) to English (AD) dates and back, with Nepali script and weekday. Accurate month-length table, runs in your browser.", "url": "https://harisapkota.com.np/tools/nepali-date-converter", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web browser", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}}</script><link rel="stylesheet" href="../style.css"></head><body><header class="top"><a class="logo" href="../index.html">harisapkota<span>.com.np</span></a>
+<nav aria-label="Main"><a href="../index.html">All Tools</a><a href="../index.html#pdf-image">PDF &amp; Image</a><a href="../index.html#text">Text</a><a href="../index.html#generators">Generators</a><a href="../privacy.html">Privacy</a>
+<button class="toggle" data-theme-toggle type="button" aria-label="Toggle dark mode">☾ Dark</button></nav></header>
+<main class="wrap">
+<p class="eyebrow">Calculators <span class="new-badge">NEW</span></p><h1>Nepali Date Converter</h1><p class="sub" style="margin:0">Bikram Sambat ⇄ English (AD), with Nepali script and weekday. Accurate table, no uploads.</p><figure class="tool-hero"><img class="tool-hero-picture" src="../assets/nepali-date-converter.svg" alt="Illustration of Himalaya peaks with BS and AD calendars" width="800" height="520"></figure>
+<div class="panel"><h2>Today</h2><p class="mini-out" id="today" role="status">…</p></div>
+<div class="panel"><h2>English (AD) → Nepali (BS)</h2>
+<label for="ad-date">English date</label><input id="ad-date" type="date" min="1943-04-14" max="2027-04-13">
+<p class="mini-out" id="ad-result" role="status"></p>
+<div class="row"><button class="btn secondary" id="ad-copy">Copy result</button></div></div>
+<div class="panel"><h2>Nepali (BS) → English (AD)</h2>
+<div class="row"><label>Year <input id="bs-year" type="number" min="2000" max="2083" style="width:130px"></label>
+<label>Month <select id="bs-month" style="width:auto"></select></label>
+<label>Day <input id="bs-day" type="number" min="1" max="32" style="width:100px"></label></div>
+<p class="small" id="bs-hint"></p>
+<p class="mini-out" id="bs-result" role="status"></p>
+<div class="row"><button class="btn secondary" id="bs-copy">Copy result</button></div></div>
+<div class="panel"><h2>About the conversion</h2>
+<p>Bikram Sambat months have 29–32 days and the pattern changes every year, so there is no fixed offset — this converter uses a month-length table for BS 2000–2083, anchored at BS 2000-01-01 = 14 April 1943 AD. Checked anchors: 1 Baisakh 2081 = 13 April 2024, 1 Baisakh 2082 = 14 April 2025, 1 Baisakh 2083 = 14 April 2026. Dates after BS 2083 are refused rather than guessed, because official month lengths beyond 2083 are not settled yet.</p></div>
+<script src="../app.js"></script>
+<script>
+const N=window.NepaliDate;
+const fmtAD=d=>d.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+const iso=d=>d.toISOString().slice(0,10);
+function bsText(bs,weekdayIdx){
+ return bs.day+' '+bs.monthName+' '+bs.year+' BS ('+N.toNeDigits(bs.year)+' '+bs.monthNameNe+' '+N.toNeDigits(bs.day)+')'
+  +(weekdayIdx!=null?', '+N.daysNe[weekdayIdx]:'');}
+try{const now=new Date(),bs=N.adToBs(now);
+ document.getElementById('today').textContent=fmtAD(new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())))
+  +'  =  '+bsText(bs,now.getDay());
+ document.getElementById('ad-date').value=iso(new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())));
+ document.getElementById('bs-year').value=bs.year;document.getElementById('bs-day').value=bs.day;
+ var startMonth=bs.month;
+}catch(e){document.getElementById('today').textContent=e.message;var startMonth=1;}
+const monthSel=document.getElementById('bs-month');
+N.months.forEach((m,i)=>{const o=document.createElement('option');o.value=i+1;
+ o.textContent=(i+1)+'. '+m+' ('+N.monthsNe[i]+')';monthSel.appendChild(o);});
+monthSel.value=startMonth||1;
+let adCopy='',bsCopy='';
+function convertAD(){
+ const v=document.getElementById('ad-date').value,out=document.getElementById('ad-result');
+ if(!v){out.textContent='Pick an English date.';return;}
+ try{const [y,m,d]=v.split('-').map(Number);
+  const bs=N.adToBs(new Date(y,m-1,d));
+  const weekday=new Date(Date.UTC(y,m-1,d)).getUTCDay();
+  adCopy=v+' AD = '+bs.year+'-'+String(bs.month).padStart(2,'0')+'-'+String(bs.day).padStart(2,'0')+' BS ('+bsText(bs,weekday)+')';
+  out.textContent=bsText(bs,weekday)+' · '+bs.monthName+' '+bs.year+' has '+bs.daysInMonth+' days';
+ }catch(e){out.textContent=e.message;adCopy='';}}
+function convertBS(){
+ const y=+document.getElementById('bs-year').value,m=+monthSel.value,d=+document.getElementById('bs-day').value;
+ const out=document.getElementById('bs-result'),hint=document.getElementById('bs-hint');
+ const dim=N.daysInMonth(y,m);
+ hint.textContent=dim?N.months[m-1]+' '+y+' has '+dim+' days.':'BS year must be 2000–2083.';
+ try{const ad=N.bsToAd(y,m,d);
+  bsCopy=y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0')+' BS = '+iso(ad)+' AD ('+fmtAD(ad)+')';
+  out.textContent=fmtAD(ad)+'  ('+iso(ad)+' AD)';
+ }catch(e){out.textContent=e.message;bsCopy='';}}
+document.getElementById('ad-date').addEventListener('input',convertAD);
+['bs-year','bs-day'].forEach(id=>document.getElementById(id).addEventListener('input',convertBS));
+monthSel.addEventListener('change',convertBS);
+document.getElementById('ad-copy').onclick=e=>{if(adCopy)copyText(adCopy,e.target);};
+document.getElementById('bs-copy').onclick=e=>{if(bsCopy)copyText(bsCopy,e.target);};
+convertAD();convertBS();
+</script></main><footer>© 2026 Hari Sapkota · 100% Client-Side · Your files never leave your browser.</footer>
+</body></html>
