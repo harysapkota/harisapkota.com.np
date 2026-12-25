@@ -65,6 +65,7 @@ var TOOLS=[
  {slug:'pdf-to-image',name:'PDF to Image',cat:'PDF & Image',desc:'Convert PDF pages to PNG or JPG',isNew:true},
  {slug:'ocr',name:'OCR — Image to Text',cat:'Text & Writing',desc:'Extract editable text from images',isNew:true},
  {slug:'colour-palette',name:'Colour Palette from Photo',cat:'PDF & Image',desc:'HEX colour palette from any photo',isNew:true},
+ {slug:'pdf-editor',name:'PDF Editor',cat:'PDF & Image',desc:'Add text, draw, highlight and sign PDFs',isNew:true},
  {slug:'nepali-date-converter',name:'Nepali Date Converter (BS ⇄ AD)',cat:'Calculators',desc:'Bikram Sambat to English date and back',isNew:true}];
 window.HARI_TOOLS=TOOLS;
 function inTools(){return /\/tools\//.test(location.pathname);}
@@ -200,6 +201,7 @@ document.addEventListener('DOMContentLoaded',function(){
   var texts=files.filter(function(f){return /^text\/|json/.test(f.type)||/\.(txt|json|md|csv)$/i.test(f.name);});
   var menu=document.createElement('div');menu.className='palette-backdrop';var opts=[];
   if(pdfs.length){opts.push(['pdf-splitter','✂️ Split / extract pages from this PDF']);
+   opts.push(['pdf-editor','✏️ Edit / sign this PDF']);
    opts.push(['pdf-to-image','🖼 Convert PDF pages to images']);
    opts.push(['pdf-merger','🧩 Merge PDFs'+(pdfs.length>1?' ('+pdfs.length+' files)':'')]);}
   if(imgs.length){opts.push(['image-compressor','🗜 Compress image']);
