@@ -62,6 +62,9 @@ var TOOLS=[
  {slug:'password-generator',name:'Password Generator',cat:'Generators & Dev',desc:'Secure passwords, generated locally'},
  {slug:'json-formatter',name:'JSON Formatter',cat:'Generators & Dev',desc:'Pretty-print, minify and validate JSON'},
  {slug:'calculator',name:'Unit & Percentage Calculator',cat:'Calculators',desc:'Convert units and solve percentages'},
+ {slug:'pdf-to-image',name:'PDF to Image',cat:'PDF & Image',desc:'Convert PDF pages to PNG or JPG',isNew:true},
+ {slug:'ocr',name:'OCR — Image to Text',cat:'Text & Writing',desc:'Extract editable text from images',isNew:true},
+ {slug:'colour-palette',name:'Colour Palette from Photo',cat:'PDF & Image',desc:'HEX colour palette from any photo',isNew:true},
  {slug:'nepali-date-converter',name:'Nepali Date Converter (BS ⇄ AD)',cat:'Calculators',desc:'Bikram Sambat to English date and back',isNew:true}];
 window.HARI_TOOLS=TOOLS;
 function inTools(){return /\/tools\//.test(location.pathname);}
@@ -131,6 +134,7 @@ document.addEventListener('DOMContentLoaded',function(){
    var t=TOOLS[seed%TOOLS.length];
    day.innerHTML='<a class="shelf-chip spotlight" href="'+toolUrl(t.slug)+'"><span class="tag">Tool of the day</span><strong>'+t.name+'</strong><span>'+t.desc+' →</span></a>';}}
  renderShelves();
+ document.querySelectorAll('[data-copy-link]').forEach(function(btn){btn.addEventListener('click',function(){copyText(btn.dataset.copyLink,btn);});});
  document.querySelectorAll('[data-count]').forEach(function(el){
   var target=+el.dataset.count,start=null;
   var step=function(ts){if(!start)start=ts;var p=Math.min(1,(ts-start)/900);
@@ -152,7 +156,7 @@ document.addEventListener('DOMContentLoaded',function(){
   if(palette){palette.remove();palette=null;return;}
   palette=document.createElement('div');palette.className='palette-backdrop';
   palette.innerHTML='<div class="palette" role="dialog" aria-label="Search tools">'
-   +'<input type="search" placeholder="Search 12 tools… (Esc to close)" aria-label="Search tools">'
+   +'<input type="search" placeholder="Search tools… (Esc to close)" aria-label="Search tools">'
    +'<div class="palette-list" role="listbox"></div></div>';
   document.body.appendChild(palette);
   var input=palette.querySelector('input'),list=palette.querySelector('.palette-list'),sel=0,shown=TOOLS;
@@ -196,9 +200,11 @@ document.addEventListener('DOMContentLoaded',function(){
   var texts=files.filter(function(f){return /^text\/|json/.test(f.type)||/\.(txt|json|md|csv)$/i.test(f.name);});
   var menu=document.createElement('div');menu.className='palette-backdrop';var opts=[];
   if(pdfs.length){opts.push(['pdf-splitter','✂️ Split / extract pages from this PDF']);
+   opts.push(['pdf-to-image','🖼 Convert PDF pages to images']);
    opts.push(['pdf-merger','🧩 Merge PDFs'+(pdfs.length>1?' ('+pdfs.length+' files)':'')]);}
   if(imgs.length){opts.push(['image-compressor','🗜 Compress image']);
-   opts.push(['image-resizer','📐 Resize image']);opts.push(['images-to-pdf','🖼 Turn images into a PDF']);}
+   opts.push(['image-resizer','📐 Resize image']);opts.push(['images-to-pdf','🖼 Turn images into a PDF']);
+   opts.push(['ocr','🔤 Extract text (OCR)']);opts.push(['colour-palette','🎨 Get colour palette']);}
   if(texts.length&&!pdfs.length&&!imgs.length){
    opts.push(['json-formatter','{ } Format JSON']);opts.push(['word-counter','🔤 Count words']);
    opts.push(['text-cleaner','✨ Clean / convert text']);}
