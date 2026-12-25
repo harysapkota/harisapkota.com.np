@@ -31,3 +31,7 @@ h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.08;margin-bottom:18px}
 .tag{color:var(--accent);font-weight:800;text-transform:uppercase;letter-spacing:.1em;font-size:.8rem}
 footer{padding:34px 6vw;border-top:1px solid var(--line);color:var(--muted);text-align:center}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding:48px 6vw}.nav{flex-direction:column;gap:12px}}
+.card{transition:transform .15s ease,box-shadow .15s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(20,33,61,.10)}
+.chips span:hover{border-color:var(--accent)}
+.hero h1{background:linear-gradient(90deg,var(--ink),#2b4c7e);-webkit-background-clip:text;background-clip:text;color:transparent}
