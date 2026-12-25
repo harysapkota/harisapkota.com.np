@@ -10,3 +10,12 @@ window.setupDrop=(el,input,onFiles)=>{el.addEventListener('click',()=>input.clic
 ['dragleave','drop'].forEach(e=>el.addEventListener(e,ev=>{ev.preventDefault();el.classList.remove('drag')}));
 el.addEventListener('drop',ev=>onFiles([...ev.dataTransfer.files]));input.addEventListener('change',()=>onFiles([...input.files]));};
 window.copyText=async(t,btn)=>{await navigator.clipboard.writeText(t);if(btn){const o=btn.textContent;btn.textContent='Copied!';setTimeout(()=>btn.textContent=o,1600);}};
+
+document.addEventListener('DOMContentLoaded',()=>{
+ const bar=document.createElement('div');bar.id='scroll-progress';document.body.appendChild(bar);
+ const onScroll=()=>{const h=document.documentElement;const max=h.scrollHeight-h.clientHeight;bar.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';
+  document.querySelectorAll('.orb').forEach((o,i)=>{o.style.transform=`translateY(${h.scrollTop*(0.08+i*0.05)}px)`;});};
+ addEventListener('scroll',onScroll,{passive:true});onScroll();
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+ document.querySelectorAll('.reveal,.panel').forEach(el=>{el.classList.add('reveal');io.observe(el);});
+});
