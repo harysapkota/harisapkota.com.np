@@ -77,3 +77,8 @@ input[type=range]{accent-color:var(--accent);width:min(360px,100%)}input[type=co
 .tool-hero-picture:hover{transform:translateY(-4px) scale(1.008);box-shadow:0 36px 84px rgba(60,30,160,.26)}
 html[data-theme=dark] .tool-hero-picture{box-shadow:0 28px 70px rgba(0,0,0,.5)}
 @media(max-width:760px){.tool-hero{margin-top:24px}.tool-hero-picture{border-radius:22px}}
+img{max-width:100%}
+.tool-picture{width:100%;height:170px;object-fit:cover;display:block}
+.tool-hero-picture,.hero-picture{width:100%;max-width:640px;height:auto;max-height:280px;object-fit:cover;display:block;margin:18px auto}
+.card,.tool-card{overflow:hidden}
+@media(max-width:640px){.tool-picture{height:140px}.tool-hero-picture,.hero-picture{max-height:200px}}
