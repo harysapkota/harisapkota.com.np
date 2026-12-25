@@ -82,3 +82,9 @@ img{max-width:100%}
 .tool-hero-picture,.hero-picture{width:100%;max-width:640px;height:auto;max-height:280px;object-fit:cover;display:block;margin:18px auto}
 .card,.tool-card{overflow:hidden}
 @media(max-width:640px){.tool-picture{height:140px}.tool-hero-picture,.hero-picture{max-height:200px}}
+html,body{overflow-x:hidden;max-width:100%}
+body{font-size:16px}
+button,.btn,.pill,nav a,input,select,textarea{min-height:44px}
+nav a{display:inline-flex;align-items:center;padding:6px 4px}
+*{min-width:0}
+pre,code{overflow-x:auto;max-width:100%}
