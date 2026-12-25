@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-labelledby="title desc">
+<title>PDF Splitter illustration</title><desc>One PDF document splitting into separate pages</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9f6ff"/><stop offset="1" stop-color="#ffe0f4"/></linearGradient>
+<linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00c2ff"/><stop offset=".55" stop-color="#6c3cff"/><stop offset="1" stop-color="#ff4ecd"/></linearGradient></defs>
+<rect width="800" height="520" fill="url(#bg)"/><rect x="90" y="110" width="240" height="310" rx="22" fill="#fff" stroke="#6c3cff" stroke-width="6"/>
+<path d="M130 190h160M130 245h160M130 300h110" stroke="#c9d4f5" stroke-width="16" stroke-linecap="round"/>
+<text x="130" y="160" font-family="sans-serif" font-size="42" font-weight="900" fill="#e0245e">PDF</text>
+<path d="M360 200 L470 130 M360 265 H480 M360 330 L470 400" stroke="url(#accent)" stroke-width="12" stroke-linecap="round" fill="none"/>
+<g fill="#fff" stroke="#00a8d8" stroke-width="5"><rect x="500" y="70" width="150" height="190" rx="16"/><rect x="520" y="175" width="150" height="190" rx="16"/><rect x="500" y="290" width="150" height="190" rx="16"/></g>
+<path d="M545 130h60M565 235h60M545 350h60" stroke="#ffb3e2" stroke-width="14" stroke-linecap="round"/>
+<circle cx="400" cy="265" r="34" fill="url(#accent)"/><path d="M388 245v40M388 265l24-18M388 265l24 18" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
