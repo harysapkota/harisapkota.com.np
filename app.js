@@ -21,8 +21,5 @@ document.addEventListener('DOMContentLoaded',()=>{
  document.querySelectorAll('.reveal,.panel').forEach(el=>{el.classList.add('reveal');io.observe(el);});
 });
 
-if ('serviceWorker' in navigator && window.isSecureContext) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register(__swUrl).catch(() => {});
-  });
+);
 }
