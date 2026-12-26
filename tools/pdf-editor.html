@@ -5,7 +5,7 @@
 <meta property="og:description" content="Edit PDF pages, add text, draw, highlight and sign PDFs privately in your browser. No uploads, no ads, free.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://harisapkota.com.np/tools/pdf-editor">
 <meta name="twitter:card" content="summary_large_image"><meta name="description" content="Edit PDF pages, add text, draw, highlight and sign PDFs privately in your browser. No uploads, no ads, free.">
-<meta property="og:image" content="https://harisapkota.com.np/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="harisapkota.com.np — Fast, free browser tools. Your files stay on your device."><meta name="twitter:image" content="https://harisapkota.com.np/og-image.png"><meta name="theme-color" content="#6c3cff"><link rel="manifest" href="../manifest.json"><link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png"><link rel="apple-touch-icon" href="../icon-192.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Online PDF Editor", "description": "Edit PDF pages, add text, draw, highlight and sign PDFs privately in your browser. No uploads, no ads, free.", "url": "https://harisapkota.com.np/tools/pdf-editor", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web browser", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}}</script><link rel="stylesheet" href="../style.css"><script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-JVYJJ8S8N4"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-JVYJJ8S8N4")</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I add text to a PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Choose Text mode, set size and colour, then click anywhere on the page and type. Download when finished."}}, {"@type": "Question", "name": "Can I sign a PDF here?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Draw your signature on the signature pad, click Add Signature, then click on the page where it should go."}}, {"@type": "Question", "name": "Is my PDF uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Editing happens locally in your browser with pdf.js and pdf-lib; your file never leaves your device."}}, {"@type": "Question", "name": "Can I rotate, delete or reorder pages?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Use the page thumbnails and buttons to rotate, delete, or move pages left and right before downloading."}}]}</script><style>
+<meta property="og:image" content="https://harisapkota.com.np/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="harisapkota.com.np — Fast, free browser tools. Your files stay on your device."><meta name="twitter:image" content="https://harisapkota.com.np/og-image.png"><meta name="theme-color" content="#6c3cff"><link rel="manifest" href="../manifest.json"><link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png"><link rel="apple-touch-icon" href="../icon-192.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Online PDF Editor", "description": "Edit PDF pages, add text, draw, highlight and sign PDFs privately in your browser. No uploads, no ads, free.", "url": "https://harisapkota.com.np/tools/pdf-editor", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web browser", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}}</script><link rel="stylesheet" href="../style.css"><script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-JVYJJ8S8N4"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-JVYJJ8S8N4")</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I add text to a PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Choose Text mode, set size and colour, then click anywhere on the page and type. Download when finished."}}, {"@type": "Question", "name": "Can I sign a PDF here?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Draw your signature on the signature pad, click Add Signature, then click on the page where it should go."}}, {"@type": "Question", "name": "Is my PDF uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Editing happens locally in your browser with pdf.js and pdf-lib; your file never leaves your device."}}, {"@type": "Question", "name": "Can I rotate, delete or reorder pages?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Use the page thumbnails and buttons to rotate, delete, or move pages left and right before downloading."}}, {"@type": "Question", "name": "Can I password-protect a PDF here?", "acceptedAnswer": {"@type": "Answer", "text": "No. The browser PDF library cannot reliably encrypt PDFs, so password protect/unlock is not offered. Stamps, whiteout, forms, merge, crop, measure, OCR and booklet export are available."}}]}</script><style>
 .editor-stage{position:relative;margin:1rem auto;max-width:820px;background:#fff;box-shadow:0 8px 30px rgba(0,0,0,.18)}
 .editor-stage canvas{display:block;width:100%;height:auto}
 #overlay{position:absolute;inset:0;touch-action:none;cursor:crosshair}
@@ -18,139 +18,390 @@
 <nav aria-label="Main"><a href="../index.html">All Tools</a><a href="../index.html#pdf-image">PDF &amp; Image</a><a href="../index.html#text">Text</a><a href="../index.html#generators">Generators</a><a href="../privacy.html">Privacy</a>
 <button class="toggle" data-theme-toggle type="button" aria-label="Toggle dark mode">☾ Dark</button></nav></header>
 <main class="wrap">
-<p class="eyebrow">PDF &amp; Image <span class="new-badge">NEW</span></p><h1>PDF Editor</h1><p class="sub" style="margin:0">Add text, draw, highlight, sign, rotate, delete and reorder pages — privately on your device.</p><figure class="tool-hero"><img class="tool-hero-picture" src="../assets/pdf-editor.svg" alt="Illustration of a PDF page being edited with text, pen and signature" width="800" height="520"></figure>
+<p class="eyebrow">PDF &amp; Image <span class="new-badge">NEW</span></p><h1>PDF Editor</h1><p class="sub" style="margin:0">Add text, shapes, stamps, whiteout, sticky notes, sign, fill forms, merge, crop, measure, OCR and more — privately on your device.</p><figure class="tool-hero"><img class="tool-hero-picture" src="../assets/pdf-editor.svg" alt="Illustration of a PDF page being edited with text, pen and signature" width="800" height="520"></figure>
 <div class="panel"><div class="drop" id="drop" tabindex="0" role="button" aria-label="Add a PDF file"><strong>Drag &amp; drop a PDF here</strong><p class="small">or click to choose a file — you can also drop it anywhere on this site</p></div>
 <input class="hidden" id="input" type="file" accept="application/pdf">
 <p class="small" id="status" role="status"></p>
 <div id="editor" hidden>
+<details open><summary><strong>✏️ Annotate</strong></summary>
 <div class="row" role="group" aria-label="Editing mode">
 <button class="btn secondary mode-btn" data-mode="text" aria-pressed="true" type="button">✏️ Text</button>
 <button class="btn secondary mode-btn" data-mode="draw" aria-pressed="false" type="button">🖊 Draw</button>
 <button class="btn secondary mode-btn" data-mode="highlight" aria-pressed="false" type="button">🖍 Highlight</button>
+<button class="btn secondary mode-btn" data-mode="shape" aria-pressed="false" type="button">⬜ Shape</button>
+<button class="btn secondary mode-btn" data-mode="whiteout" aria-pressed="false" type="button">⬜ Whiteout</button>
+<button class="btn secondary mode-btn" data-mode="note" aria-pressed="false" type="button">🗒 Sticky Note</button>
+<button class="btn secondary mode-btn" data-mode="measure" aria-pressed="false" type="button">📏 Measure</button>
+<button class="btn secondary mode-btn" data-mode="crop" aria-pressed="false" type="button">✂️ Crop</button>
 <button class="btn secondary mode-btn" data-mode="image" aria-pressed="false" type="button">🖼 Image</button>
 <button class="btn secondary mode-btn" data-mode="signature" aria-pressed="false" type="button">✍️ Signature</button></div>
-<div class="row"><label>Text <input id="textvalue" type="text" placeholder="Type, then click page" size="22"></label>
+<div class="row"><label>Text <input id="textvalue" type="text" placeholder="Type, then click page" size="20"></label>
 <label>Size <input id="fontsize" type="number" value="16" min="8" max="72" style="width:4.5rem"></label>
 <label>Colour <input id="colour" type="color" value="#111111"></label>
-<label>Pen <input id="penwidth" type="range" min="1" max="12" value="3"></label></div>
-<div class="row"><label>Add image <input id="imageinput" type="file" accept="image/png,image/jpeg"></label></div>
-<p class="small">Signature pad — draw, then choose Signature mode and click the page to place it:</p>
+<label>Pen <input id="penwidth" type="range" min="1" max="12" value="3"></label>
+<label>Shape <select id="shapetype"><option value="rect">Rectangle</option><option value="circle">Circle</option><option value="line">Line</option><option value="arrow">Arrow</option></select></label>
+<label>Zoom <select id="zoom"><option value="100">Fit</option><option value="60">60%</option><option value="130">130%</option><option value="170">170%</option></select></label></div>
+</details>
+<details><summary><strong>☑ Forms, stamps &amp; signature</strong></summary>
+<div class="row" role="group" aria-label="Form and stamp mode">
+<button class="btn secondary mode-btn" data-mode="tick" aria-pressed="false" type="button">☑ Tick / Checkbox</button>
+<button class="btn secondary mode-btn" data-mode="cross" aria-pressed="false" type="button">✗ Cross</button>
+<button class="btn secondary mode-btn" data-mode="date" aria-pressed="false" type="button">📅 Date Stamp</button>
+<button class="btn secondary mode-btn" data-mode="initials" aria-pressed="false" type="button">🔤 Initials</button>
+<button class="btn secondary mode-btn" data-mode="stamp" aria-pressed="false" type="button">🏷 Stamp</button>
+<button class="btn secondary mode-btn" data-mode="qr" aria-pressed="false" type="button">▦ QR Stamp</button></div>
+<div class="row"><label>Initials <input id="initials" type="text" size="6" placeholder="HS"></label>
+<label>Stamp <select id="stamptype"><option>APPROVED</option><option>PAID</option><option>DRAFT</option><option>CONFIDENTIAL</option><option>RECEIVED</option></select></label>
+<label>QR text/link <input id="qrtext" type="text" size="22" placeholder="https://harisapkota.com.np"></label></div>
+<p class="small">Signature pad — draw, choose Signature mode, click page to place. Saved signature stays only in this browser.</p>
 <canvas id="sigpad" width="840" height="280" aria-label="Signature drawing pad"></canvas>
 <div class="row"><button class="btn secondary" id="sigclear" type="button">Clear Signature</button>
-<button class="btn secondary" id="undo" type="button">↩ Undo</button></div>
+<button class="btn secondary" id="sigsave" type="button">💾 Save Signature on Device</button>
+<label><input type="checkbox" id="sigdate"> Add date under signature</label>
+<button class="btn secondary" id="batchsign" type="button">✍️ Sign All Pages</button></div>
+</details>
+<details><summary><strong>📄 Pages</strong></summary>
+<div class="row">
+<button class="btn secondary" id="insertblank" type="button">＋ Blank Page</button>
+<button class="btn secondary" id="insertlined" type="button">＋ Lined Template</button>
+<button class="btn secondary" id="insertgrid" type="button">＋ Grid Template</button>
+<label class="btn secondary">Merge Another PDF <input class="hidden" id="mergeinput" type="file" accept="application/pdf"></label>
+<label class="btn secondary">Insert Image Page <input class="hidden" id="imagepageinput" type="file" accept="image/png,image/jpeg"></label>
+<label>Add image annotation <input id="imageinput" type="file" accept="image/png,image/jpeg"></label></div>
+</details>
+<div class="row"><button class="btn secondary" id="undo" type="button">↩ Undo</button>
+<button class="btn secondary" id="restoredraft" type="button">♻ Restore Autosaved Annotations</button>
+<span class="small">Autosave stores annotations only in this browser — not your PDF. Re-open the same PDF first, then restore.</span></div>
 <div class="thumbs" id="thumbs" aria-label="Page thumbnails"></div>
 <div class="row"><button class="btn secondary" id="prev" type="button">← Prev</button><span id="pagelabel"></span><button class="btn secondary" id="next" type="button">Next →</button>
 <button class="btn secondary" id="rotate" type="button">⟳ Rotate</button>
 <button class="btn secondary" id="moveleft" type="button">⇤ Move Left</button>
 <button class="btn secondary" id="moveright" type="button">Move Right ⇥</button>
-<button class="btn secondary" id="deletepage" type="button">🗑 Delete Page</button></div>
+<button class="btn secondary" id="deletepage" type="button">🗑 Delete Page</button>
+<button class="btn secondary" id="clearcrop" type="button">Clear Crop</button></div>
 <div class="editor-stage" id="stage"><canvas id="pagecanvas"></canvas><canvas id="overlay"></canvas></div>
-<div class="row"><button class="btn" id="download" type="button">⬇ Download Edited PDF</button></div>
+<details><summary><strong>🧅 Annotations on this page (layers)</strong></summary><ul id="layers"></ul></details>
+<details open><summary><strong>⬇ Export &amp; more</strong></summary>
+<div class="row"><label><input type="checkbox" id="pagenumbers"> Page numbers</label>
+<label><input type="checkbox" id="watermarkon"> Watermark</label>
+<label>Watermark text <input id="watermark" type="text" value="DRAFT" size="12"></label>
+<label><input type="checkbox" id="compress"> Compress on save</label></div>
+<div class="row"><button class="btn" id="download" type="button">⬇ Download Edited PDF</button>
+<button class="btn secondary" id="share" type="button">📤 Share PDF</button>
+<button class="btn secondary" id="extractpages" type="button">✂️ Extract Pages…</button>
+<button class="btn secondary" id="booklet" type="button">📖 Booklet 2-up Export</button></div>
+<div class="row"><button class="btn secondary" id="extracttext" type="button">🔤 Extract Text</button>
+<button class="btn secondary" id="ocrpage" type="button">👁 OCR This Page</button>
+<button class="btn secondary" id="readaloud" type="button">🔊 Read Aloud</button>
+<button class="btn secondary" id="copypage" type="button">📋 Copy Page as Image</button></div>
+<label class="small">Extracted / OCR text<textarea id="textout" rows="6" style="width:100%"></textarea></label>
+</details>
 </div></div>
-<section class="panel guide" aria-label="How to use PDF Editor"><h2>How to use the free PDF Editor</h2><p>Add text, draw, highlight, sign, rotate, delete and reorder PDF pages — without uploading your document. Fast, free browser tools. Your files stay on your device.</p><ol class="steps"><li>Drop your PDF onto the tool or click to choose it.</li><li>Pick a page thumbnail, then choose Text, Draw, Highlight, Image or Signature mode.</li><li>Click or draw on the page; use Undo if you make a mistake, and rotate/delete/reorder pages as needed.</li><li>Click Download Edited PDF — the new file is created on your device, no watermark.</li></ol><h2>PDF Editor — frequently asked questions</h2><details class="faq-item"><summary>How do I add text to a PDF?</summary><p>Choose Text mode, set size and colour, then click anywhere on the page and type. Download when finished.</p></details><details class="faq-item"><summary>Can I sign a PDF here?</summary><p>Yes. Draw your signature on the signature pad, click Add Signature, then click on the page where it should go.</p></details><details class="faq-item"><summary>Is my PDF uploaded?</summary><p>No. Editing happens locally in your browser with pdf.js and pdf-lib; your file never leaves your device.</p></details><details class="faq-item"><summary>Can I rotate, delete or reorder pages?</summary><p>Yes. Use the page thumbnails and buttons to rotate, delete, or move pages left and right before downloading.</p></details></section>
+
+<section class="panel guide" aria-label="How to use PDF Editor"><h2>How to use the free PDF Editor</h2><p>Add text, draw, highlight, sign, rotate, delete and reorder PDF pages — without uploading your document. Fast, free browser tools. Your files stay on your device.</p><ol class="steps"><li>Drop your PDF onto the tool or click to choose it.</li><li>Pick a page thumbnail, then choose Text, Draw, Highlight, Image or Signature mode.</li><li>Click or draw on the page; use Undo if you make a mistake, and rotate/delete/reorder pages as needed.</li><li>Click Download Edited PDF — the new file is created on your device, no watermark.</li></ol><h2>PDF Editor — frequently asked questions</h2><details class="faq-item"><summary>How do I add text to a PDF?</summary><p>Choose Text mode, set size and colour, then click anywhere on the page and type. Download when finished.</p></details><details class="faq-item"><summary>Can I sign a PDF here?</summary><p>Yes. Draw your signature on the signature pad, click Add Signature, then click on the page where it should go.</p></details><details class="faq-item"><summary>Is my PDF uploaded?</summary><p>No. Editing happens locally in your browser with pdf.js and pdf-lib; your file never leaves your device.</p></details><details class="faq-item"><summary>Can I rotate, delete or reorder pages?</summary><p>Yes. Use the page thumbnails and buttons to rotate, delete, or move pages left and right before downloading.</p></details><details class="faq-item"><summary>Can I fill forms, add stamps or whiteout?</summary><p>Yes — tick/cross, date stamp, initials, APPROVED/PAID stamps, QR stamp, shapes, sticky notes and whiteout cover are in the Forms and Annotate sections. Whiteout covers visually; it is not secure redaction.</p></details><details class="faq-item"><summary>Can I merge, extract pages or make a booklet?</summary><p>Yes — merge another PDF, insert blank/lined/grid or image pages, extract selected pages, add page numbers/watermark, compress on save, share, or export booklet 2-up.</p></details><details class="faq-item"><summary>Can I password-protect or unlock a PDF?</summary><p>Not here — the browser PDF library cannot reliably encrypt PDFs, so password protect/unlock is not offered rather than risking a broken file. OCR, extract text, read aloud, measure and copy-page-as-image are available.</p></details></section>
 <section class="panel share-panel" aria-label="Share this tool"><h2>Share this tool</h2><p class="small">Know someone who needs a free PDF Editor? Send them this page — no sign-up, files stay on their device.</p><div class="share-row"><button class="btn secondary" type="button" data-copy-link="https://harisapkota.com.np/tools/pdf-editor">🔗 Copy link</button><a class="btn secondary" target="_blank" rel="noopener" href="https://wa.me/?text=Free%20PDF%20Editor%20%E2%80%94%20Fast%2C%20free%20browser%20tools.%20Your%20files%20stay%20on%20your%20device.%20https%3A%2F%2Fharisapkota.com.np%2Ftools%2Fpdf-editor">WhatsApp</a><a class="btn secondary" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fharisapkota.com.np%2Ftools%2Fpdf-editor">Facebook</a><a class="btn secondary" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=Free%20PDF%20Editor%20%E2%80%94%20Fast%2C%20free%20browser%20tools.%20Your%20files%20stay%20on%20your%20device.&amp;url=https%3A%2F%2Fharisapkota.com.np%2Ftools%2Fpdf-editor">X</a></div></section>
 </main><footer>© 2026 Hari Sapkota · 100% Client-Side · Your files never leave your browser.</footer>
 <script src="../app.js"></script>
 <script>
 pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-const $=id=>document.getElementById(id);
-let pdfDoc=null,pdfBytes=null,fileName='edited.pdf',order=[],rot={},ann={},cur=0,mode='text',undoStack=[],pendingImage=null,drawing=null;
-const status=$('status');
-function snapshot(){undoStack.push(JSON.stringify({order,rot,ann,cur}));if(undoStack.length>50)undoStack.shift();}
-function pageAnn(i){return ann[i]||(ann[i]={texts:[],strokes:[],images:[]});}
+const $=id=>document.getElementById(id),status=$('status');
+let sources={},order=[],rot={},ann={},crop={},cur=0,mode='text',undoStack=[],pendingImage=null,drag=null,measureFirst=null,fileName='edited.pdf',docSeq=0;
+const uid=e=>e.uid;
+function items(e){return ann[uid(e)]||(ann[uid(e)]=[]);}
+function snapshot(){undoStack.push(JSON.stringify({order,rot,ann,crop,cur}));if(undoStack.length>50)undoStack.shift();autosave();}
+function autosave(){try{localStorage.setItem('pdfeditor-draft',JSON.stringify({fileName,ann,rot,crop,when:Date.now()}));}catch(e){}}
+function setMode(m){mode=m;document.querySelectorAll('.mode-btn').forEach(x=>x.setAttribute('aria-pressed',x.dataset.mode===m?'true':'false'));}
+document.querySelectorAll('.mode-btn').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+async function loadPdf(f,key){const bytes=new Uint8Array(await f.arrayBuffer());
+ const doc=await pdfjsLib.getDocument({data:bytes.slice()}).promise;
+ sources[key]={bytes,doc,name:f.name};return doc;}
 setupDrop($('drop'),$('input'),async fs=>{
  const f=fs.find(x=>x.type==='application/pdf'||/\.pdf$/i.test(x.name));
  if(!f){status.textContent='That was not a PDF file.';return;}
- try{pdfBytes=new Uint8Array(await f.arrayBuffer());fileName=f.name.replace(/\.pdf$/i,'')+'-edited.pdf';
-  pdfDoc=await pdfjsLib.getDocument({data:pdfBytes.slice()}).promise;
-  order=[...Array(pdfDoc.numPages).keys()];rot={};ann={};cur=0;undoStack=[];
-  $('editor').hidden=false;status.textContent=f.name+' · '+pdfDoc.numPages+' page(s) — pick a mode and click the page.';
-  await renderThumbs();await renderPage();
- }catch(e){status.textContent='Could not open that PDF: '+e.message;}
-});
-document.querySelectorAll('.mode-btn').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;
- document.querySelectorAll('.mode-btn').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));});
+ try{sources={};order=[];rot={};ann={};crop={};cur=0;undoStack=[];
+  const doc=await loadPdf(f,'main');fileName=f.name.replace(/\.pdf$/i,'')+'-edited.pdf';
+  order=[...Array(doc.numPages).keys()].map(i=>({k:'main',i,uid:'main-'+i}));
+  $('editor').hidden=false;status.textContent=f.name+' · '+doc.numPages+' page(s). Pick a tool above, then click/drag on the page.';
+  loadSavedSig();await refresh();
+ }catch(e){status.textContent='Could not open that PDF: '+e.message;}});
+async function pageViewport(e,scale){const src=sources[e.k];if(!src)return null;
+ const pg=await src.doc.getPage(e.i+1);
+ return{pg,vp:pg.getViewport({scale,rotation:(pg.rotate+(rot[uid(e)]||0))%360})};}
+async function drawEntry(cv,e,scale){const ctx=cv.getContext('2d');
+ if(e.k==='blank'){cv.width=595*scale;cv.height=842*scale;ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);
+  ctx.strokeStyle='#bcd';ctx.lineWidth=1;
+  if(e.tpl==='lined'){for(let y=70;y<800;y+=34){ctx.beginPath();ctx.moveTo(45*scale,y*scale);ctx.lineTo(550*scale,y*scale);ctx.stroke();}}
+  if(e.tpl==='grid'){for(let x=45;x<560;x+=28){ctx.beginPath();ctx.moveTo(x*scale,45*scale);ctx.lineTo(x*scale,800*scale);ctx.stroke();}
+   for(let y=45;y<800;y+=28){ctx.beginPath();ctx.moveTo(45*scale,y*scale);ctx.lineTo(550*scale,y*scale);ctx.stroke();}}return;}
+ if(e.k==='image'){const img=await loadImg(e.data);cv.width=img.width;cv.height=img.height;ctx.drawImage(img,0,0);return;}
+ const{pg,vp}=await pageViewport(e,scale);cv.width=vp.width;cv.height=vp.height;
+ await pg.render({canvasContext:ctx,viewport:vp}).promise;}
+function loadImg(data){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=data;});}
 async function renderThumbs(){$('thumbs').innerHTML='';
- for(let pos=0;pos<order.length;pos++){const idx=order[pos];
-  const pg=await pdfDoc.getPage(idx+1),vp=pg.getViewport({scale:.22,rotation:(pg.rotate+(rot[idx]||0))%360});
+ for(let pos=0;pos<order.length;pos++){const e=order[pos];
   const btn=document.createElement('button');btn.type='button';btn.className='thumb'+(pos===cur?' active':'');
-  const cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;
-  await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
-  const lab=document.createElement('span');lab.textContent='Page '+(pos+1);
-  btn.append(cv,lab);btn.onclick=async()=>{cur=pos;await renderThumbs();await renderPage();};
-  $('thumbs').appendChild(btn);}}
-async function renderPage(){if(!pdfDoc||!order.length)return;const idx=order[cur];
- const pg=await pdfDoc.getPage(idx+1),rotation=(pg.rotate+(rot[idx]||0))%360;
- const vp=pg.getViewport({scale:1.6,rotation});
- const cv=$('pagecanvas'),ov=$('overlay');cv.width=ov.width=vp.width;cv.height=ov.height=vp.height;
- await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
- $('pagelabel').textContent='Page '+(cur+1)+' of '+order.length;drawOverlay();}
+  const cv=document.createElement('canvas');await drawEntry(cv,e,.18);
+  const lab=document.createElement('span');lab.textContent='Page '+(pos+1)+(e.k==='blank'?' ('+e.tpl+')':e.k==='image'?' (image)':'');
+  btn.append(cv,lab);btn.onclick=async()=>{cur=pos;await refresh();};$('thumbs').appendChild(btn);}}
+async function renderPage(){if(!order.length)return;const e=order[cur];
+ await drawEntry($('pagecanvas'),e,1.6);
+ const ov=$('overlay');ov.width=$('pagecanvas').width;ov.height=$('pagecanvas').height;
+ $('stage').style.maxWidth=($('zoom').value==='100'?820:820*$('zoom').value/100)+'px';
+ $('pagelabel').textContent='Page '+(cur+1)+' of '+order.length;drawOverlay();renderLayers();}
+async function refresh(){await renderThumbs();await renderPage();autosave();}
+$('zoom').onchange=renderPage;
+function drawItem(ctx,it,W,H){ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+ const X=v=>v*W,Y=v=>v*H;
+ if(it.type==='stroke'){ctx.strokeStyle=it.colour;ctx.lineWidth=it.width*(it.highlight?5:1)*W/800;ctx.globalAlpha=it.highlight?.35:1;
+  ctx.beginPath();it.points.forEach((p,i)=>i?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1])));ctx.stroke();}
+ else if(it.type==='text'||it.type==='date'||it.type==='initials'){ctx.fillStyle=it.colour;
+  ctx.font='bold '+(it.size*W/612)+'px Helvetica,Arial,sans-serif';ctx.fillText(it.text,X(it.x),Y(it.y));}
+ else if(it.type==='shape'){ctx.strokeStyle=it.colour;ctx.lineWidth=it.width*W/800;ctx.beginPath();
+  if(it.shape==='rect')ctx.rect(X(Math.min(it.x,it.x2)),Y(Math.min(it.y,it.y2)),Math.abs(X(it.x2-it.x)),Math.abs(Y(it.y2-it.y)));
+  else if(it.shape==='circle')ctx.ellipse(X((it.x+it.x2)/2),Y((it.y+it.y2)/2),Math.abs(X(it.x2-it.x))/2,Math.abs(Y(it.y2-it.y))/2,0,0,7);
+  else{ctx.moveTo(X(it.x),Y(it.y));ctx.lineTo(X(it.x2),Y(it.y2));
+   if(it.shape==='arrow'){const a=Math.atan2(Y(it.y2-it.y),X(it.x2-it.x)),l=W*.03;
+    ctx.moveTo(X(it.x2),Y(it.y2));ctx.lineTo(X(it.x2)-l*Math.cos(a-.45),Y(it.y2)-l*Math.sin(a-.45));
+    ctx.moveTo(X(it.x2),Y(it.y2));ctx.lineTo(X(it.x2)-l*Math.cos(a+.45),Y(it.y2)-l*Math.sin(a+.45));}}
+  ctx.stroke();}
+ else if(it.type==='whiteout'){ctx.fillStyle='#fff';ctx.fillRect(X(Math.min(it.x,it.x2)),Y(Math.min(it.y,it.y2)),Math.abs(X(it.x2-it.x)),Math.abs(Y(it.y2-it.y)));}
+ else if(it.type==='note'){ctx.fillStyle='#fff3a3';ctx.strokeStyle='#d9a400';const w=W*.34,h=H*.13;
+  ctx.fillRect(X(it.x),Y(it.y),w,h);ctx.strokeRect(X(it.x),Y(it.y),w,h);ctx.fillStyle='#333';
+  ctx.font=(W*.022)+'px Helvetica,Arial,sans-serif';wrapText(ctx,it.text,X(it.x)+8,Y(it.y)+W*.032,w-16,W*.028);}
+ else if(it.type==='stamp'){ctx.strokeStyle=it.colour;ctx.fillStyle=it.colour;ctx.lineWidth=3;
+  ctx.font='bold '+(W*.045)+'px Helvetica,Arial,sans-serif';const w=ctx.measureText(it.text).width+24,h=W*.07;
+  ctx.strokeRect(X(it.x),Y(it.y)-h*.75,w,h);ctx.fillText(it.text,X(it.x)+12,Y(it.y));}
+ else if(it.type==='tick'||it.type==='cross'){ctx.strokeStyle=it.colour;ctx.lineWidth=Math.max(3,W*.006);const s=W*.035;ctx.beginPath();
+  if(it.type==='tick'){ctx.moveTo(X(it.x)-s,Y(it.y));ctx.lineTo(X(it.x)-s*.3,Y(it.y)+s*.7);ctx.lineTo(X(it.x)+s,Y(it.y)-s);}
+  else{ctx.moveTo(X(it.x)-s,Y(it.y)-s);ctx.lineTo(X(it.x)+s,Y(it.y)+s);ctx.moveTo(X(it.x)+s,Y(it.y)-s);ctx.lineTo(X(it.x)-s,Y(it.y)+s);}
+  ctx.stroke();}
+ else if(it.type==='measure'){ctx.strokeStyle='#e91e63';ctx.fillStyle='#e91e63';ctx.lineWidth=3;ctx.beginPath();
+  ctx.moveTo(X(it.x),Y(it.y));ctx.lineTo(X(it.x2),Y(it.y2));ctx.stroke();
+  ctx.font='bold '+(W*.025)+'px Helvetica,Arial,sans-serif';ctx.fillText(it.label,X((it.x+it.x2)/2),Y((it.y+it.y2)/2)-6);}
+ else if(it.type==='image'){const img=new Image();img.onload=()=>ctx.drawImage(img,X(it.x),Y(it.y),it.w*W,it.w*W*img.height/img.width);img.src=it.data;}
+ ctx.restore();}
+function wrapText(ctx,text,x,y,maxW,lh){const words=text.split(/\s+/);let line='';
+ for(const w of words){if(ctx.measureText(line+w).width>maxW&&line){ctx.fillText(line,x,y);y+=lh;line='';}line+=w+' ';}
+ ctx.fillText(line,x,y);}
 function drawOverlay(){const ov=$('overlay'),ctx=ov.getContext('2d');ctx.clearRect(0,0,ov.width,ov.height);
- const a=pageAnn(order[cur]);
- for(const s of a.strokes){ctx.strokeStyle=s.colour;ctx.lineWidth=s.width*(s.highlight?5:1)*ov.width/800;
-  ctx.globalAlpha=s.highlight?.35:1;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();
-  s.points.forEach((p,i)=>i?ctx.lineTo(p[0]*ov.width,p[1]*ov.height):ctx.moveTo(p[0]*ov.width,p[1]*ov.height));ctx.stroke();}
- ctx.globalAlpha=1;
- for(const t of a.texts){ctx.fillStyle=t.colour;ctx.font='bold '+(t.size*ov.width/612)+'px Helvetica,Arial,sans-serif';
-  ctx.fillText(t.text,t.x*ov.width,t.y*ov.height);}
- for(const im of a.images){const img=new Image();img.onload=()=>ctx.drawImage(img,im.x*ov.width,im.y*ov.height,im.w*ov.width,im.w*ov.width*img.height/img.width);img.src=im.data;}}
+ if(!order.length)return;const e=order[cur];
+ for(const it of items(e))drawItem(ctx,it,ov.width,ov.height);
+ const c=crop[uid(e)];if(c){ctx.strokeStyle='#e91e63';ctx.setLineDash([8,6]);ctx.lineWidth=3;
+  ctx.strokeRect(Math.min(c.x,c.x2)*ov.width,Math.min(c.y,c.y2)*ov.height,Math.abs(c.x2-c.x)*ov.width,Math.abs(c.y2-c.y)*ov.height);}}
+function renderLayers(){const ul=$('layers');ul.innerHTML='';if(!order.length)return;
+ items(order[cur]).forEach((it,i)=>{const li=document.createElement('li');
+  li.textContent=(i+1)+'. '+it.type+(it.text?' — '+it.text.slice(0,40):'')+' ';
+  const b=document.createElement('button');b.className='btn secondary';b.type='button';b.textContent='Delete';
+  b.onclick=()=>{snapshot();items(order[cur]).splice(i,1);drawOverlay();renderLayers();autosave();};
+  li.appendChild(b);ul.appendChild(li);});
+ if(!items(order[cur]).length)ul.innerHTML='<li class="small">No annotations yet on this page.</li>';}
 function frac(e){const r=$('overlay').getBoundingClientRect();
- return [Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))];}
-$('overlay').addEventListener('pointerdown',e=>{if(!pdfDoc)return;const [x,y]=frac(e);const a=pageAnn(order[cur]);
- if(mode==='text'){const text=$('textvalue').value.trim()||prompt('Text to add:');if(!text)return;snapshot();
-  a.texts.push({x,y,text,size:+$('fontsize').value||16,colour:$('colour').value});drawOverlay();}
+ return[Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))];}
+function todayStr(){return new Date().toLocaleDateString('en-AU',{day:'2-digit',month:'short',year:'numeric'});}
+async function qrData(text){if(!window.QRCode)await loadScript('https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js');
+ const d=document.createElement('div');d.style.display='none';document.body.appendChild(d);
+ new QRCode(d,{text,width:256,height:256});await new Promise(r=>setTimeout(r,80));
+ const cv=d.querySelector('canvas'),img=d.querySelector('img');
+ const data=cv?cv.toDataURL('image/png'):img.src;d.remove();return data;}
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
+$('overlay').addEventListener('pointerdown',async e=>{if(!order.length)return;const[x,y]=frac(e),list=items(order[cur]);
+ const col=$('colour').value,size=+$('fontsize').value||16;
+ if(mode==='text'){const text=$('textvalue').value.trim()||prompt('Text to add:');if(!text)return;
+  snapshot();list.push({type:'text',x,y,text,size,colour:col});}
  else if(mode==='draw'||mode==='highlight'){snapshot();
-  drawing={colour:mode==='highlight'?'#ffe600':$('colour').value,width:+$('penwidth').value,highlight:mode==='highlight',points:[[x,y]]};
-  a.strokes.push(drawing);$('overlay').setPointerCapture(e.pointerId);drawOverlay();}
+  drag={type:'stroke',colour:mode==='highlight'?'#ffe600':col,width:+$('penwidth').value,highlight:mode==='highlight',points:[[x,y]]};
+  list.push(drag);$('overlay').setPointerCapture(e.pointerId);}
+ else if(mode==='shape'||mode==='whiteout'||mode==='crop'){snapshot();
+  drag=mode==='crop'?{type:'crop',x,y,x2:x,y2:y}:{type:mode,shape:$('shapetype').value,x,y,x2:x,y2:y,colour:col,width:+$('penwidth').value};
+  if(mode!=='crop')list.push(drag);$('overlay').setPointerCapture(e.pointerId);}
+ else if(mode==='note'){const text=prompt('Sticky note text:');if(!text)return;snapshot();list.push({type:'note',x,y,text});}
+ else if(mode==='tick'||mode==='cross'){snapshot();list.push({type:mode,x,y,colour:col});}
+ else if(mode==='date'){snapshot();list.push({type:'date',x,y,text:todayStr(),size,colour:col});}
+ else if(mode==='initials'){const text=$('initials').value.trim()||prompt('Your initials:');if(!text)return;
+  $('initials').value=text;snapshot();list.push({type:'initials',x,y,text,size:size+4,colour:col});}
+ else if(mode==='stamp'){snapshot();list.push({type:'stamp',x,y,text:$('stamptype').value,colour:'#c62828'});}
+ else if(mode==='qr'){const text=$('qrtext').value.trim()||prompt('QR link or text:','https://harisapkota.com.np');if(!text)return;
+  snapshot();list.push({type:'image',x,y,w:.2,data:await qrData(text)});status.textContent='QR stamp placed.';}
+ else if(mode==='measure'){if(!measureFirst){measureFirst=[x,y];status.textContent='Measure: click the second point.';return;}
+  const[x1,y1]=measureFirst;measureFirst=null;const pts=await entryPts(order[cur]);
+  const distPt=Math.hypot((x-x1)*pts.w,(y-y1)*pts.h),mm=distPt*25.4/72;
+  snapshot();list.push({type:'measure',x:x1,y:y1,x2:x,y2:y,label:mm.toFixed(1)+' mm ('+distPt.toFixed(0)+' pt)'});
+  status.textContent='Measured '+mm.toFixed(1)+' mm on the printed page size.';}
  else if(mode==='image'||mode==='signature'){const data=mode==='signature'?$('sigpad').toDataURL('image/png'):pendingImage;
-  if(!data){status.textContent=mode==='image'?'Choose an image file first, then click the page.':'Draw your signature first.';return;}
-  snapshot();a.images.push({x,y,w:mode==='signature'?.32:.35,data});drawOverlay();}});
-$('overlay').addEventListener('pointermove',e=>{if(!drawing)return;drawing.points.push(frac(e));drawOverlay();});
-$('overlay').addEventListener('pointerup',()=>drawing=null);
+  if(!data){status.textContent='Choose an image file first, then click the page.';return;}
+  snapshot();list.push({type:'image',x,y,w:mode==='signature'?.32:.35,data});
+  if(mode==='signature'&&$('sigdate').checked)list.push({type:'date',x:x+.02,y:y+.13,text:todayStr(),size:12,colour:col});}
+ drawOverlay();renderLayers();autosave();});
+$('overlay').addEventListener('pointermove',e=>{if(!drag)return;const[x,y]=frac(e);
+ if(drag.type==='stroke')drag.points.push([x,y]);else{drag.x2=x;drag.y2=y;}
+ drawOverlay();
+ if(drag.type==='crop'){const ov=$('overlay'),ctx=ov.getContext('2d');ctx.strokeStyle='#e91e63';ctx.setLineDash([8,6]);ctx.lineWidth=3;
+  ctx.strokeRect(Math.min(drag.x,drag.x2)*ov.width,Math.min(drag.y,drag.y2)*ov.height,Math.abs(drag.x2-drag.x)*ov.width,Math.abs(drag.y2-drag.y)*ov.height);}});
+$('overlay').addEventListener('pointerup',()=>{if(drag&&drag.type==='crop'){crop[uid(order[cur])]={x:drag.x,y:drag.y,x2:drag.x2,y2:drag.y2};
+  status.textContent='Crop set for this page — applied on download. Clear Crop removes it.';}
+ drag=null;drawOverlay();renderLayers();autosave();});
+async function entryPts(e){if(e.k==='blank')return{w:595,h:842};
+ if(e.k==='image'){const i=await loadImg(e.data);return{w:i.width,h:i.height};}
+ const{vp}=await pageViewport(e,1);return{w:vp.width,h:vp.height};}
 $('imageinput').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
- r.onload=()=>{pendingImage=r.result;status.textContent='Image ready — click the page to place it.';};r.readAsDataURL(f);};
-// signature pad
+ r.onload=()=>{pendingImage=r.result;setMode('image');status.textContent='Image ready — click the page to place it.';};r.readAsDataURL(f);};
+// signature pad + saved signature
 (()=>{const cv=$('sigpad'),ctx=cv.getContext('2d');ctx.lineWidth=4;ctx.lineCap='round';let on=false;
- const pos=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height];};
- cv.addEventListener('pointerdown',e=>{on=true;const [x,y]=pos(e);ctx.beginPath();ctx.moveTo(x,y);cv.setPointerCapture(e.pointerId);});
- cv.addEventListener('pointermove',e=>{if(!on)return;const [x,y]=pos(e);ctx.lineTo(x,y);ctx.stroke();});
+ const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height];};
+ cv.addEventListener('pointerdown',e=>{on=true;const[x,y]=pos(e);ctx.beginPath();ctx.moveTo(x,y);cv.setPointerCapture(e.pointerId);});
+ cv.addEventListener('pointermove',e=>{if(!on)return;const[x,y]=pos(e);ctx.lineTo(x,y);ctx.stroke();});
  cv.addEventListener('pointerup',()=>on=false);
- $('sigclear').onclick=()=>ctx.clearRect(0,0,cv.width,cv.height);})();
+ $('sigclear').onclick=()=>{ctx.clearRect(0,0,cv.width,cv.height);localStorage.removeItem('pdfeditor-signature');};})();
+function loadSavedSig(){const d=localStorage.getItem('pdfeditor-signature');if(!d)return;
+ const img=new Image();img.onload=()=>$('sigpad').getContext('2d').drawImage(img,0,0,$('sigpad').width,$('sigpad').height);img.src=d;}
+$('sigsave').onclick=()=>{try{localStorage.setItem('pdfeditor-signature',$('sigpad').toDataURL('image/png'));
+ status.textContent='Signature saved on this device only.';}catch(e){status.textContent='Could not save signature: '+e.message;}};
+$('batchsign').onclick=()=>{snapshot();const data=$('sigpad').toDataURL('image/png');
+ for(const e of order){items(e).push({type:'image',x:.62,y:.86,w:.32,data});
+  if($('sigdate').checked)items(e).push({type:'date',x:.64,y:.99,text:todayStr(),size:12,colour:'#111111'});}
+ drawOverlay();renderLayers();autosave();status.textContent='Signature placed on all '+order.length+' pages.';};
+// pages
+function insertEntry(e){snapshot();order.splice(cur+1,0,e);cur++;refresh();}
+$('insertblank').onclick=()=>insertEntry({k:'blank',tpl:'blank',uid:'blank-'+(++docSeq)+'-'+Date.now()});
+$('insertlined').onclick=()=>insertEntry({k:'blank',tpl:'lined',uid:'lined-'+(++docSeq)+'-'+Date.now()});
+$('insertgrid').onclick=()=>insertEntry({k:'blank',tpl:'grid',uid:'grid-'+(++docSeq)+'-'+Date.now()});
+$('mergeinput').onchange=async e=>{const f=e.target.files[0];if(!f)return;const key='doc'+(++docSeq);
+ try{snapshot();const doc=await loadPdf(f,key);
+  const entries=[...Array(doc.numPages).keys()].map(i=>({k:key,i,uid:key+'-'+i}));
+  order.splice(cur+1,0,...entries);status.textContent='Merged '+f.name+' ('+doc.numPages+' pages) after page '+(cur+1)+'.';await refresh();
+ }catch(err){status.textContent='Could not merge: '+err.message;}};
+$('imagepageinput').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>insertEntry({k:'image',data:r.result,uid:'imgpage-'+(++docSeq)+'-'+Date.now()});r.readAsDataURL(f);};
 $('undo').onclick=async()=>{const s=undoStack.pop();if(!s){status.textContent='Nothing to undo.';return;}
- const o=JSON.parse(s);order=o.order;rot=o.rot;ann=o.ann;cur=Math.min(o.cur,order.length-1);
- await renderThumbs();await renderPage();};
-$('prev').onclick=async()=>{if(cur>0){cur--;await renderThumbs();await renderPage();}};
-$('next').onclick=async()=>{if(cur<order.length-1){cur++;await renderThumbs();await renderPage();}};
-$('rotate').onclick=async()=>{snapshot();const i=order[cur];rot[i]=((rot[i]||0)+90)%360;await renderThumbs();await renderPage();};
+ const o=JSON.parse(s);order=o.order;rot=o.rot;ann=o.ann;crop=o.crop;cur=Math.min(o.cur,order.length-1);await refresh();};
+$('restoredraft').onclick=async()=>{try{const d=JSON.parse(localStorage.getItem('pdfeditor-draft')||'null');
+ if(!d){status.textContent='No autosaved annotations found.';return;}
+ snapshot();ann=d.ann||{};rot=d.rot||{};crop=d.crop||{};await refresh();
+ status.textContent='Restored annotations autosaved '+new Date(d.when).toLocaleString('en-AU')+' (annotations only — PDF itself was never stored).';
+ }catch(e){status.textContent='Could not restore draft.';}};
+$('prev').onclick=async()=>{if(cur>0){cur--;await refresh();}};
+$('next').onclick=async()=>{if(cur<order.length-1){cur++;await refresh();}};
+$('rotate').onclick=async()=>{snapshot();const id=uid(order[cur]);rot[id]=((rot[id]||0)+90)%360;await refresh();};
 $('deletepage').onclick=async()=>{if(order.length<=1){status.textContent='A PDF needs at least one page.';return;}
- snapshot();order.splice(cur,1);cur=Math.min(cur,order.length-1);await renderThumbs();await renderPage();};
-$('moveleft').onclick=async()=>{if(cur===0)return;snapshot();[order[cur-1],order[cur]]=[order[cur],order[cur-1]];cur--;await renderThumbs();await renderPage();};
-$('moveright').onclick=async()=>{if(cur>=order.length-1)return;snapshot();[order[cur+1],order[cur]]=[order[cur],order[cur+1]];cur++;await renderThumbs();await renderPage();};
+ snapshot();order.splice(cur,1);cur=Math.min(cur,order.length-1);await refresh();};
+$('moveleft').onclick=async()=>{if(cur===0)return;snapshot();[order[cur-1],order[cur]]=[order[cur],order[cur-1]];cur--;await refresh();};
+$('moveright').onclick=async()=>{if(cur>=order.length-1)return;snapshot();[order[cur+1],order[cur]]=[order[cur],order[cur+1]];cur++;await refresh();};
+$('clearcrop').onclick=()=>{snapshot();delete crop[uid(order[cur])];drawOverlay();autosave();};
+// export
 function hexRgb(h){const n=parseInt(h.slice(1),16);return PDFLib.rgb(((n>>16)&255)/255,((n>>8)&255)/255,(n&255)/255);}
-function toPdf(fx,fy,W,H,r){ // display fraction -> unrotated PDF point (y up)
- if(r===90)return [fy*W,fx*H]; if(r===180)return [(1-fx)*W,fy*H];
- if(r===270)return [(1-fy)*W,(1-fx)*H]; return [fx*W,(1-fy)*H];}
-$('download').onclick=async()=>{if(!pdfDoc)return;$('download').disabled=true;status.textContent='Building edited PDF…';
- try{const src=await PDFLib.PDFDocument.load(pdfBytes),out=await PDFLib.PDFDocument.create();
-  const font=await out.embedFont(PDFLib.StandardFonts.HelveticaBold);
-  const copied=await out.copyPages(src,order);
-  for(let pos=0;pos<order.length;pos++){const idx=order[pos],page=copied[pos];out.addPage(page);
-   const base=((page.getRotation().angle||0)+(rot[idx]||0))%360;page.setRotation(PDFLib.degrees(base));
-   const {width:W,height:H}=page.getSize(),a=pageAnn(idx);
-   for(const s of a.strokes)for(let i=1;i<s.points.length;i++){
-    const [x1,y1]=toPdf(s.points[i-1][0],s.points[i-1][1],W,H,base);
-    const [x2,y2]=toPdf(s.points[i][0],s.points[i][1],W,H,base);
-    page.drawLine({start:{x:x1,y:y1},end:{x:x2,y:y2},thickness:s.width*(s.highlight?5:1),
-     color:hexRgb(s.colour),opacity:s.highlight?.35:1});}
-   for(const t of a.texts){const [x,y]=toPdf(t.x,t.y,W,H,base);
-    page.drawText(t.text,{x,y:y-t.size*.35,size:t.size,font,color:hexRgb(t.colour),rotate:PDFLib.degrees(base)});}
-   for(const im of a.images){const bytes=Uint8Array.from(atob(im.data.split(',')[1]),c=>c.charCodeAt(0));
-    const emb=im.data.startsWith('data:image/png')?await out.embedPng(bytes):await out.embedJpg(bytes);
-    const dispW=(base%180?H:W),w=im.w*dispW,h=w*emb.height/emb.width;
-    const [x,y]=toPdf(im.x,im.y,W,H,base);
+function toPdf(fx,fy,W,H,r){if(r===90)return[fy*W,fx*H];if(r===180)return[(1-fx)*W,fy*H];
+ if(r===270)return[(1-fy)*W,(1-fx)*H];return[fx*W,(1-fy)*H];}
+function safeText(s){return String(s).replace(/[^\x20-\x7E\xA0-\xFF]/g,'?');}
+async function buildPdf(positions){const out=await PDFLib.PDFDocument.create();
+ const font=await out.embedFont(PDFLib.StandardFonts.HelveticaBold);
+ const srcDocs={};
+ for(const key of Object.keys(sources))srcDocs[key]=await PDFLib.PDFDocument.load(sources[key].bytes);
+ for(let n=0;n<positions.length;n++){const e=order[positions[n]];let page,base=0;
+  if(e.k==='blank'){page=out.addPage([595,842]);
+   if(e.tpl!=='blank'){const c=PDFLib.rgb(.72,.8,.87);
+    if(e.tpl==='lined')for(let y=772;y>42;y-=34)page.drawLine({start:{x:45,y},end:{x:550,y},thickness:.7,color:c});
+    if(e.tpl==='grid'){for(let x=45;x<560;x+=28)page.drawLine({start:{x,y:42},end:{x,y:800},thickness:.7,color:c});
+     for(let y=42;y<800;y+=28)page.drawLine({start:{x:45,y},end:{x:550,y},thickness:.7,color:c});}}}
+  else if(e.k==='image'){const bytes=Uint8Array.from(atob(e.data.split(',')[1]),c=>c.charCodeAt(0));
+   const emb=e.data.startsWith('data:image/png')?await out.embedPng(bytes):await out.embedJpg(bytes);
+   const scale=Math.min(595/emb.width,842/emb.height,1),w=emb.width*scale,h=emb.height*scale;
+   page=out.addPage([595,842]);page.drawImage(emb,{x:(595-w)/2,y:(842-h)/2,width:w,height:h});}
+  else{const[copied]=await out.copyPages(srcDocs[e.k],[e.i]);page=out.addPage(copied);
+   base=((page.getRotation().angle||0)+(rot[uid(e)]||0))%360;page.setRotation(PDFLib.degrees(base));}
+  const{width:W,height:H}=page.getSize(),dispW=base%180?H:W,dispH=base%180?W:H;
+  const P=(fx,fy)=>toPdf(fx,fy,W,H,base);
+  for(const it of items(e)){
+   if(it.type==='stroke')for(let i=1;i<it.points.length;i++){const[x1,y1]=P(...it.points[i-1]),[x2,y2]=P(...it.points[i]);
+    page.drawLine({start:{x:x1,y:y1},end:{x:x2,y:y2},thickness:it.width*(it.highlight?5:1),color:hexRgb(it.colour),opacity:it.highlight?.35:1});}
+   else if(it.type==='text'||it.type==='date'||it.type==='initials'){const[x,y]=P(it.x,it.y);
+    page.drawText(safeText(it.text),{x,y:y-it.size*.35,size:it.size,font,color:hexRgb(it.colour),rotate:PDFLib.degrees(base)});}
+   else if(it.type==='shape'){const[x1,y1]=P(it.x,it.y),[x2,y2]=P(it.x2,it.y2),c=hexRgb(it.colour);
+    if(it.shape==='rect')page.drawRectangle({x:Math.min(x1,x2),y:Math.min(y1,y2),width:Math.abs(x2-x1),height:Math.abs(y2-y1),borderColor:c,borderWidth:it.width});
+    else if(it.shape==='circle')page.drawEllipse({x:(x1+x2)/2,y:(y1+y2)/2,xScale:Math.abs(x2-x1)/2,yScale:Math.abs(y2-y1)/2,borderColor:c,borderWidth:it.width});
+    else{page.drawLine({start:{x:x1,y:y1},end:{x:x2,y:y2},thickness:it.width,color:c});
+     if(it.shape==='arrow'){const a=Math.atan2(y2-y1,x2-x1),l=14;
+      page.drawLine({start:{x:x2,y:y2},end:{x:x2-l*Math.cos(a-.45),y:y2-l*Math.sin(a-.45)},thickness:it.width,color:c});
+      page.drawLine({start:{x:x2,y:y2},end:{x:x2-l*Math.cos(a+.45),y:y2-l*Math.sin(a+.45)},thickness:it.width,color:c});}}}
+   else if(it.type==='whiteout'){const[x1,y1]=P(it.x,it.y),[x2,y2]=P(it.x2,it.y2);
+    page.drawRectangle({x:Math.min(x1,x2),y:Math.min(y1,y2),width:Math.abs(x2-x1),height:Math.abs(y2-y1),color:PDFLib.rgb(1,1,1)});}
+   else if(it.type==='note'){const[x,y]=P(it.x,it.y),w=dispW*.34,h=dispH*.13;
+    page.drawRectangle({x,y:y-h,width:w,height:h,color:PDFLib.rgb(1,.95,.64),borderColor:PDFLib.rgb(.85,.64,0),borderWidth:1,rotate:PDFLib.degrees(base)});
+    const words=safeText(it.text).split(/\s+/);let line='',ly=y-16;
+    for(const wd of words){if(font.widthOfTextAtSize(line+wd,11)>w-16&&line){page.drawText(line,{x:x+8,y:ly,size:11,font,color:PDFLib.rgb(.2,.2,.2),rotate:PDFLib.degrees(base)});ly-=14;line='';}line+=wd+' ';}
+    if(line&&ly>y-h+4)page.drawText(line,{x:x+8,y:ly,size:11,font,color:PDFLib.rgb(.2,.2,.2),rotate:PDFLib.degrees(base)});}
+   else if(it.type==='stamp'){const[x,y]=P(it.x,it.y),size=28,tw=font.widthOfTextAtSize(it.text,size);
+    page.drawRectangle({x,y:y-size*.85,width:tw+24,height:size*1.55,borderColor:hexRgb(it.colour),borderWidth:2.5,rotate:PDFLib.degrees(base)});
+    page.drawText(it.text,{x:x+12,y:y-size*.35,size,font,color:hexRgb(it.colour),rotate:PDFLib.degrees(base)});}
+   else if(it.type==='tick'||it.type==='cross'){const[x,y]=P(it.x,it.y),s=18,c=hexRgb(it.colour);
+    if(it.type==='tick'){page.drawLine({start:{x:x-s,y},end:{x:x-s*.3,y:y-s*.7},thickness:3.5,color:c});
+     page.drawLine({start:{x:x-s*.3,y:y-s*.7},end:{x:x+s,y:y+s},thickness:3.5,color:c});}
+    else{page.drawLine({start:{x:x-s,y:y+s},end:{x:x+s,y:y-s},thickness:3.5,color:c});
+     page.drawLine({start:{x:x+s,y:y+s},end:{x:x-s,y:y-s},thickness:3.5,color:c});}}
+   else if(it.type==='measure'){const[x1,y1]=P(it.x,it.y),[x2,y2]=P(it.x2,it.y2),c=PDFLib.rgb(.91,.12,.39);
+    page.drawLine({start:{x:x1,y:y1},end:{x:x2,y:y2},thickness:2,color:c});
+    page.drawText(safeText(it.label),{x:(x1+x2)/2,y:(y1+y2)/2+6,size:12,font,color:c,rotate:PDFLib.degrees(base)});}
+   else if(it.type==='image'){const bytes=Uint8Array.from(atob(it.data.split(',')[1]),c=>c.charCodeAt(0));
+    const emb=it.data.startsWith('data:image/png')?await out.embedPng(bytes):await out.embedJpg(bytes);
+    const w=it.w*dispW,h=w*emb.height/emb.width,[x,y]=P(it.x,it.y);
     page.drawImage(emb,{x,y:y-h,width:w,height:h,rotate:PDFLib.degrees(base)});}}
-  downloadBlob(new Blob([await out.save()],{type:'application/pdf'}),fileName);
-  status.textContent='Done — edited PDF downloaded.';
- }catch(e){status.textContent='Could not save: '+e.message;}
- $('download').disabled=false;};
+  if($('watermarkon').checked&&$('watermark').value.trim()){const t=safeText($('watermark').value.trim().toUpperCase());
+   page.drawText(t,{x:W/2-font.widthOfTextAtSize(t,54)/2,y:H/2,size:54,font,color:PDFLib.rgb(.6,.6,.6),opacity:.22,rotate:PDFLib.degrees(35)});}
+  if($('pagenumbers').checked){const t=(n+1)+' / '+positions.length;
+   page.drawText(t,{x:W/2-font.widthOfTextAtSize(t,11)/2,y:24,size:11,font,color:PDFLib.rgb(.3,.3,.3)});}
+  const c=crop[uid(e)];
+  if(c&&base===0){const x=Math.min(c.x,c.x2)*W,y=(1-Math.max(c.y,c.y2))*H;
+   page.setCropBox(x,y,Math.abs(c.x2-c.x)*W,Math.abs(c.y2-c.y)*H);}}
+ return out.save({useObjectStreams:$('compress').checked});}
+async function saveEdited(name,positions){status.textContent='Building PDF…';
+ const bytes=await buildPdf(positions||order.map((_,i)=>i));
+ downloadBlob(new Blob([bytes],{type:'application/pdf'}),name||fileName);
+ status.textContent='Done — PDF downloaded.';return bytes;}
+$('download').onclick=async()=>{if(!order.length)return;$('download').disabled=true;
+ try{await saveEdited();}catch(e){status.textContent='Could not save: '+e.message;}$('download').disabled=false;};
+$('share').onclick=async()=>{try{const bytes=await buildPdf(order.map((_,i)=>i));
+ const file=new File([bytes],fileName,{type:'application/pdf'});
+ if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],title:fileName});
+ else{downloadBlob(file,fileName);status.textContent='Share not supported here — downloaded instead.';}
+ }catch(e){if(e.name!=='AbortError')status.textContent='Share failed: '+e.message;}};
+$('extractpages').onclick=async()=>{const spec=prompt('Pages to extract, e.g. 1-3, 5 (of '+order.length+'):');if(!spec)return;
+ const pos=[];for(const part of spec.split(',')){const m=part.trim().match(/^(\d+)(?:-(\d+))?$/);if(!m)continue;
+  const a=+m[1],b=m[2]?+m[2]:a;for(let i=Math.min(a,b);i<=Math.max(a,b);i++)if(i>=1&&i<=order.length)pos.push(i-1);}
+ if(!pos.length){status.textContent='No valid pages in that range.';return;}
+ try{await saveEdited(fileName.replace('-edited','-extract'),pos);}catch(e){status.textContent='Extract failed: '+e.message;}};
+$('booklet').onclick=async()=>{try{status.textContent='Building booklet…';
+ const bytes=await buildPdf(order.map((_,i)=>i));
+ const src=await PDFLib.PDFDocument.load(bytes),out=await PDFLib.PDFDocument.create();
+ const embedded=await out.embedPdf(src,src.getPageIndices());
+ for(let i=0;i<embedded.length;i+=2){const page=out.addPage([842,595]);
+  for(let j=0;j<2&&i+j<embedded.length;j++){const ep=embedded[i+j];
+   const s=Math.min(405/ep.width,565/ep.height),w=ep.width*s,h=ep.height*s;
+   page.drawPage(ep,{x:j*421+(421-w)/2,y:(595-h)/2,width:w,height:h});}}
+ downloadBlob(new Blob([await out.save()],{type:'application/pdf'}),fileName.replace('-edited','-booklet'));
+ status.textContent='Booklet 2-up downloaded (pages side by side, landscape).';
+ }catch(e){status.textContent='Booklet failed: '+e.message;}};
+// text tools
+async function extractCurrentText(){const e=order[cur];
+ if(e.k==='blank'||e.k==='image')return'';
+ const pg=await sources[e.k].doc.getPage(e.i+1),tc=await pg.getTextContent();
+ return tc.items.map(it=>it.str).join(' ').replace(/\s+/g,' ').trim();}
+$('extracttext').onclick=async()=>{const t=await extractCurrentText();
+ $('textout').value=t||'(No embedded text on this page — try OCR This Page.)';
+ status.textContent=t?'Text extracted from page '+(cur+1)+'.':'No embedded text found.';};
+$('ocrpage').onclick=async()=>{status.textContent='Loading OCR…';
+ try{if(!window.Tesseract)await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');
+  const{data}=await Tesseract.recognize($('pagecanvas'),'eng',{logger:m=>{
+   if(m.status==='recognizing text')status.textContent='OCR… '+Math.round(m.progress*100)+'%';}});
+  $('textout').value=data.text.trim();status.textContent='OCR done for page '+(cur+1)+'.';
+ }catch(e){status.textContent='OCR failed: '+e.message;}};
+$('readaloud').onclick=async()=>{let t=$('textout').value.trim();
+ if(!t){t=await extractCurrentText();$('textout').value=t;}
+ if(!t){status.textContent='No text to read — extract or OCR first.';return;}
+ speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t));
+ status.textContent='Reading aloud… tap again after stopping in your browser controls.';};
+$('copypage').onclick=async()=>{try{const blob=await new Promise(r=>$('pagecanvas').toBlob(r,'image/png'));
+ await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);
+ status.textContent='Page copied as image — paste anywhere.';
+ }catch(e){downloadBlob(await new Promise(r=>$('pagecanvas').toBlob(r,'image/png')),'page-'+(cur+1)+'.png');
+  status.textContent='Clipboard blocked — page image downloaded instead.';}};
+loadSavedSig();
 </script></body></html>
