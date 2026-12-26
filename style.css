@@ -157,3 +157,15 @@ html[data-theme=dark] .btn{box-shadow:0 0 22px rgba(157,123,255,.45)}
 .swatch small{font-weight:600}
 .share-home{background:linear-gradient(120deg,var(--accent2),transparent);border:1px solid var(--line);border-radius:28px;padding:28px;margin:8px 0 34px}
 @media(max-width:640px){.share-row .btn{flex:1 1 40%;text-align:center}}
+
+/* Nepali calendar + language toggle */
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:16px 0}
+.cal-head{text-align:center;font-weight:800;padding:8px 2px;color:var(--muted)}
+.cal-head small{font-weight:600}
+.cal-day{min-height:76px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--text);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px 2px;font:inherit}
+.cal-day b{font-size:1.35rem;line-height:1.1}.cal-day span{font-weight:700;color:var(--muted)}.cal-day small{color:var(--muted)}
+.cal-day:hover{border-color:var(--accent)}
+.cal-day.today{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+.cal-day.today span,.cal-day.today small{color:#fff}
+.cal-day.empty{border:none;background:transparent;cursor:default}
+@media(max-width:640px){.cal-grid{gap:4px}.cal-day{min-height:58px;border-radius:10px}.cal-day b{font-size:1.05rem}.cal-day small{font-size:.68rem}.cal-head{font-size:.78rem}}

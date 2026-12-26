@@ -18,4 +18,7 @@
   <url><loc>https://harisapkota.com.np/tools/ocr</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://harisapkota.com.np/tools/colour-palette</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://harisapkota.com.np/tools/pdf-editor</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://harisapkota.com.np/tools/pdf-compressor</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://harisapkota.com.np/tools/nepali-calendar</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://harisapkota.com.np/tools/image-to-webp</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>
