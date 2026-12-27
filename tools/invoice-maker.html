@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="en-AU"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Invoice Maker Nepal VAT/PAN &amp; Australia ABN GST | harisapkota.com.np</title>
+<link rel="canonical" href="https://harisapkota.com.np/tools/invoice-maker"><meta property="og:title" content="Free Invoice Maker Nepal VAT/PAN &amp; Australia ABN GST | harisapkota.com.np"><meta property="og:description" content="Create Nepal PAN/VAT invoices with 13% VAT or Australian ABN invoices with 10% GST, amount in words and payment QR."><meta property="og:type" content="website"><meta property="og:url" content="https://harisapkota.com.np/tools/invoice-maker"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="Create Nepal PAN/VAT invoices with 13% VAT or Australian ABN invoices with 10% GST, amount in words and payment QR.">
+<meta property="og:image" content="https://harisapkota.com.np/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="harisapkota.com.np — Fast, free browser tools. Your files stay on your device."><meta name="twitter:image" content="https://harisapkota.com.np/og-image.png"><meta name="theme-color" content="#6c3cff"><link rel="manifest" href="../manifest.json"><link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png"><link rel="apple-touch-icon" href="../icon-192.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Invoice Maker", "description": "Create Nepal PAN/VAT invoices with 13% VAT or Australian ABN invoices with 10% GST, amount in words and payment QR.", "url": "https://harisapkota.com.np/tools/invoice-maker", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web browser", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}}</script><link rel="stylesheet" href="../style.css"><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-JVYJJ8S8N4"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-JVYJJ8S8N4")</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the Invoice Maker free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, completely free with no sign-up or watermark."}}, {"@type": "Question", "name": "Is my business data uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything runs in your browser; your saved profile stays in localStorage on this device."}}, {"@type": "Question", "name": "Does it calculate Nepal VAT and Australian GST?", "acceptedAnswer": {"@type": "Answer", "text": "Yes \u2014 13% VAT in Nepal VAT mode, no tax in PAN mode, and 10% GST in Australia ABN mode. Always verify tax details for your situation."}}, {"@type": "Question", "name": "Can I add a payment QR code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, upload your Fonepay, eSewa or Khalti QR image and it appears on the invoice."}}]}</script></head><body><header class="top"><a class="logo" href="../index.html">harisapkota<span>.com.np</span></a>
+<nav aria-label="Main"><a href="../index.html">All Tools</a><a href="../index.html#pdf-image">PDF &amp; Image</a><a href="../index.html#text">Text</a><a href="../index.html#generators">Generators</a><a href="../privacy.html">Privacy</a>
+<button class="toggle" data-theme-toggle type="button" aria-label="Toggle dark mode">☾ Dark</button></nav></header><main class="wrap">
+<p class="eyebrow">Generators &amp; Dev <span class="new-badge">NEW</span></p><h1>Invoice Maker</h1><p class="sub" style="margin:0">Create Nepal PAN/VAT invoices with 13% VAT or Australian ABN invoices with 10% GST, amount in words and payment QR.</p><figure class="tool-hero"><img class="tool-hero-picture" src="../assets/invoice-maker.svg" alt="Illustration for Invoice Maker" width="800" height="520"></figure>
+<div class="panel no-print"><div class="form-grid">
+<label>Mode<select id="mode"><option value="np-vat">Nepal — VAT Tax Invoice (13%)</option>
+<option value="np-pan">Nepal — PAN Bill (no VAT)</option>
+<option value="au">Australia — ABN Invoice (GST 10%)</option></select></label>
+<label>Invoice number<input id="invNo" type="text" value="INV-001"></label>
+<label>Date (AD)<input id="invDate" type="date"></label>
+<label>BS date (auto)<input id="bsDate" type="text" readonly placeholder="—"></label>
+<label>Your business name<input id="seller" type="text" placeholder="Ugratara IT Pvt. Ltd."></label>
+<label id="sellerIdLabel">Seller PAN<input id="sellerId" type="text" placeholder="PAN number"></label>
+<label>Your address / phone / email<input id="sellerAddr" type="text" placeholder="Kathmandu, Nepal"></label>
+<label>Buyer / client name<input id="buyer" type="text" placeholder="Client name"></label>
+<label id="buyerIdLabel">Buyer PAN<input id="buyerId" type="text" placeholder="Buyer PAN (if any)"></label>
+<label>Payment method / bank details<input id="pay" type="text" placeholder="Bank transfer / eSewa / BSB + Account"></label>
+<label>Payment QR image (Fonepay/eSewa/Khalti)<input id="qr" type="file" accept="image/*"></label>
+<label>Discount<input id="discount" type="number" min="0" step="0.01" value="0"></label></div>
+<h2>Items</h2><div id="items"></div>
+<div class="row"><button class="btn secondary" id="addItem" type="button">+ Add item</button>
+<button class="btn secondary" id="saveProfile" type="button">Save my business profile</button>
+<button class="btn" id="printBtn" type="button">Print / Save PDF</button></div>
+<p class="small" id="status" role="status">Profile is saved only in this browser (localStorage). Nothing is uploaded.</p></div>
+<section class="panel doc-preview" id="invoicePreview" aria-label="Invoice preview"></section>
+<section class="panel guide" aria-label="How to use Invoice Maker"><h2>How to use the free Invoice Maker</h2><p>Create Nepal PAN/VAT invoices with 13% VAT or Australian ABN invoices with 10% GST, amount in words and payment QR.</p><ol class="steps"><li>Choose Nepal VAT, Nepal PAN or Australia ABN mode.</li><li>Enter your business, PAN/ABN and client details.</li><li>Add items with quantity and rate — totals and tax calculate automatically.</li><li>Optionally upload your Fonepay, eSewa or Khalti payment QR.</li><li>Print or save as PDF from your browser.</li></ol><p class="small">Fast, free browser tools. Your files stay on your device. No sign-up, no watermark, works on phone and computer.</p><h2>Invoice Maker — frequently asked questions</h2><details class="faq-item"><summary>Is the Invoice Maker free?</summary><p>Yes, completely free with no sign-up or watermark.</p></details><details class="faq-item"><summary>Is my business data uploaded?</summary><p>No. Everything runs in your browser; your saved profile stays in localStorage on this device.</p></details><details class="faq-item"><summary>Does it calculate Nepal VAT and Australian GST?</summary><p>Yes — 13% VAT in Nepal VAT mode, no tax in PAN mode, and 10% GST in Australia ABN mode. Always verify tax details for your situation.</p></details><details class="faq-item"><summary>Can I add a payment QR code?</summary><p>Yes, upload your Fonepay, eSewa or Khalti QR image and it appears on the invoice.</p></details></section>
+<section class="panel share-panel" aria-label="Share this tool"><h2>Share this tool</h2><p class="small">Know someone who needs a free Invoice Maker? Send them this page — no sign-up, files stay on their device.</p><div class="share-row"><button class="btn secondary" type="button" data-copy-link="https://harisapkota.com.np/tools/invoice-maker">🔗 Copy link</button><a class="btn secondary" target="_blank" rel="noopener" href="https://wa.me/?text=Free Invoice Maker — Fast, free browser tools. Your files stay on your device. https://harisapkota.com.np/tools/invoice-maker">WhatsApp</a><a class="btn secondary" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https://harisapkota.com.np/tools/invoice-maker">Facebook</a><a class="btn secondary" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=Free Invoice Maker — Fast, free browser tools. Your files stay on your device. https://harisapkota.com.np/tools/invoice-maker&amp;url=https://harisapkota.com.np/tools/invoice-maker">X</a></div></section>
+<script src="../app.js"></script><script>
+const $=id=>document.getElementById(id);let qrUrl='';
+const MODES={'np-vat':{title:'TAX INVOICE',cur:'NPR',tax:13,taxName:'VAT 13%',seller:'Seller PAN',buyer:'Buyer PAN'},
+'np-pan':{title:'INVOICE',cur:'NPR',tax:0,taxName:'',seller:'Seller PAN',buyer:'Buyer PAN'},
+'au':{title:'TAX INVOICE',cur:'AUD',tax:10,taxName:'GST 10%',seller:'ABN',buyer:'Client ABN (if any)'}};
+function itemRow(d='',q=1,r=0){const div=document.createElement('div');div.className='item-row';
+ div.innerHTML='<input class="it-desc" type="text" placeholder="Description" value="'+d.replace(/"/g,'&quot;')+'">'+
+ '<input class="it-qty" type="number" min="0" step="any" value="'+q+'" aria-label="Quantity">'+
+ '<input class="it-rate" type="number" min="0" step="any" value="'+r+'" aria-label="Rate">'+
+ '<button class="btn secondary it-del" type="button" aria-label="Remove item">✕</button>';
+ div.querySelector('.it-del').onclick=()=>{div.remove();render();};
+ div.querySelectorAll('input').forEach(i=>i.addEventListener('input',render));
+ $('items').appendChild(div);}
+function words(n){const o=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'],
+ t=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+ function two(x){return x<20?o[x]:t[Math.floor(x/10)]+(x%10?' '+o[x%10]:'');}
+ function three(x){return (x>=100?o[Math.floor(x/100)]+' Hundred'+(x%100?' ':''):'')+(x%100?two(x%100):'');}
+ n=Math.floor(n);if(!n)return'Zero';let parts=[];
+ const units=[[10000000,'Crore'],[100000,'Lakh'],[1000,'Thousand']];
+ for(const[v,name]of units){if(n>=v){parts.push(three(Math.floor(n/v))+' '+name);n%=v;}}
+ if(n)parts.push(three(n));return parts.join(' ');}
+function money(n,cur){return cur+' '+n.toLocaleString('en-AU',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function render(){const m=MODES[$('mode').value];
+ $('sellerIdLabel').firstChild.textContent=m.seller;$('buyerIdLabel').firstChild.textContent=m.buyer;
+ let sub=0,rows='';
+ document.querySelectorAll('.item-row').forEach(r=>{const d=r.querySelector('.it-desc').value,
+  q=parseFloat(r.querySelector('.it-qty').value)||0,rate=parseFloat(r.querySelector('.it-rate').value)||0;
+  sub+=q*rate;rows+='<tr><td>'+esc(d||'Item')+'</td><td>'+q+'</td><td>'+money(rate,m.cur)+'</td><td>'+money(q*rate,m.cur)+'</td></tr>';});
+ const disc=parseFloat($('discount').value)||0,taxable=Math.max(0,sub-disc),tax=taxable*m.tax/100,total=taxable+tax;
+ let bs='';try{if($('invDate').value&&window.NepaliDate){const d=new Date($('invDate').value+'T00:00:00');
+  const b=NepaliDate.adToBs(d);bs=b.day+' '+b.monthName+' '+b.year+' BS';}}catch(e){bs='';}
+ $('bsDate').value=bs;
+ $('invoicePreview').innerHTML='<div class="doc-head"><div><h2>'+esc($('seller').value||'Your Business')+'</h2><p>'+esc($('sellerAddr').value)+'</p><p>'+m.seller+': '+esc($('sellerId').value)+'</p></div>'+
+ '<div class="doc-title"><h2>'+m.title+'</h2><p>Invoice No: '+esc($('invNo').value)+'<br>Date: '+esc($('invDate').value)+(bs?'<br>'+bs:'')+'</p></div></div>'+
+ '<p><b>Bill To:</b> '+esc($('buyer').value||'Client')+($('buyerId').value?'<br>'+m.buyer+': '+esc($('buyerId').value):'')+'</p>'+
+ '<table class="doc-table"><thead><tr><th>Description</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+ '<div class="doc-totals"><p>Subtotal: '+money(sub,m.cur)+'</p>'+(disc?'<p>Discount: −'+money(disc,m.cur)+'</p>':'')+
+ (m.tax?'<p>'+m.taxName+': '+money(tax,m.cur)+'</p>':'')+'<p class="doc-grand">Total: '+money(total,m.cur)+'</p>'+
+ '<p><i>Amount in words: '+words(total)+' '+(m.cur==='NPR'?'Rupees':'Dollars')+' Only</i></p></div>'+
+ ($('pay').value?'<p><b>Payment:</b> '+esc($('pay').value)+'</p>':'')+
+ (qrUrl?'<p>Scan to pay<br><img src="'+qrUrl+'" alt="Payment QR code" style="width:150px;height:150px;object-fit:contain"></p>':'')+
+ '<p class="small">Generated free at harisapkota.com.np — please verify tax details for your situation.</p>';}
+$('addItem').onclick=()=>{itemRow();render();};
+$('qr').addEventListener('change',e=>{const f=e.target.files[0];if(f){qrUrl=URL.createObjectURL(f);render();}});
+['mode','invNo','invDate','seller','sellerId','sellerAddr','buyer','buyerId','pay','discount'].forEach(id=>$(id).addEventListener('input',render));
+$('saveProfile').onclick=()=>{try{localStorage.setItem('invoice-profile',JSON.stringify(
+ {mode:$('mode').value,seller:$('seller').value,sellerId:$('sellerId').value,sellerAddr:$('sellerAddr').value,pay:$('pay').value}));
+ $('status').textContent='Business profile saved in this browser.';}catch(e){$('status').textContent='Could not save profile.';}};
+$('printBtn').onclick=()=>window.print();
+try{const p=JSON.parse(localStorage.getItem('invoice-profile')||'null');
+ if(p){$('mode').value=p.mode||'np-vat';$('seller').value=p.seller||'';$('sellerId').value=p.sellerId||'';
+ $('sellerAddr').value=p.sellerAddr||'';$('pay').value=p.pay||'';}}catch(e){}
+$('invDate').value=new Date().toISOString().slice(0,10);
+itemRow('Service / product',1,0);render();</script></main><footer>© 2026 Hari Sapkota · 100% Client-Side · Your files never leave your browser.</footer></body></html>

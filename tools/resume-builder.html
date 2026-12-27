@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="en-AU"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Resume Builder Australia ATS &amp; Nepal CV Maker | harisapkota.com.np</title>
+<link rel="canonical" href="https://harisapkota.com.np/tools/resume-builder"><meta property="og:title" content="Free Resume Builder Australia ATS &amp; Nepal CV Maker | harisapkota.com.np"><meta property="og:description" content="Build an Australian ATS-friendly resume or Nepal corporate CV with a local bullet enhancer and print-to-PDF export."><meta property="og:type" content="website"><meta property="og:url" content="https://harisapkota.com.np/tools/resume-builder"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="Build an Australian ATS-friendly resume or Nepal corporate CV with a local bullet enhancer and print-to-PDF export.">
+<meta property="og:image" content="https://harisapkota.com.np/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="harisapkota.com.np — Fast, free browser tools. Your files stay on your device."><meta name="twitter:image" content="https://harisapkota.com.np/og-image.png"><meta name="theme-color" content="#6c3cff"><link rel="manifest" href="../manifest.json"><link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png"><link rel="apple-touch-icon" href="../icon-192.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Resume Builder", "description": "Build an Australian ATS-friendly resume or Nepal corporate CV with a local bullet enhancer and print-to-PDF export.", "url": "https://harisapkota.com.np/tools/resume-builder", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web browser", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}}</script><link rel="stylesheet" href="../style.css"><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-JVYJJ8S8N4"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-JVYJJ8S8N4")</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the Resume Builder free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, completely free with no sign-up or watermark."}}, {"@type": "Question", "name": "Is my resume uploaded or sent to AI?", "acceptedAnswer": {"@type": "Answer", "text": "No. The builder and bullet enhancer use local templates in your browser \u2014 no AI service and no uploads."}}, {"@type": "Question", "name": "What is the difference between templates?", "acceptedAnswer": {"@type": "Answer", "text": "Australia ATS is clean single-column with work rights and no photo. Nepal CV allows a photo and references section."}}, {"@type": "Question", "name": "Can I save and continue later?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, save in this browser with localStorage and your details reload next visit."}}]}</script></head><body><header class="top"><a class="logo" href="../index.html">harisapkota<span>.com.np</span></a>
+<nav aria-label="Main"><a href="../index.html">All Tools</a><a href="../index.html#pdf-image">PDF &amp; Image</a><a href="../index.html#text">Text</a><a href="../index.html#generators">Generators</a><a href="../privacy.html">Privacy</a>
+<button class="toggle" data-theme-toggle type="button" aria-label="Toggle dark mode">☾ Dark</button></nav></header><main class="wrap">
+<p class="eyebrow">Text &amp; Writing <span class="new-badge">NEW</span></p><h1>Resume Builder</h1><p class="sub" style="margin:0">Build an Australian ATS-friendly resume or Nepal corporate CV with a local bullet enhancer and print-to-PDF export.</p><figure class="tool-hero"><img class="tool-hero-picture" src="../assets/resume-builder.svg" alt="Illustration for Resume Builder" width="800" height="520"></figure>
+<div class="panel no-print"><div class="form-grid">
+<label>Template<select id="template"><option value="au">Australia ATS — clean, no photo</option>
+<option value="np">Nepal Corporate / NGO CV</option></select></label>
+<label>Full name<input id="name" type="text" placeholder="Your Name"></label>
+<label>Job title<input id="title" type="text" placeholder="IT Support Engineer"></label>
+<label>Email<input id="email" type="text" placeholder="you@email.com"></label>
+<label>Phone<input id="phone" type="text" placeholder="04xx xxx xxx"></label>
+<label>Location<input id="location" type="text" placeholder="Sydney, NSW"></label>
+<label id="rightsWrap">Work rights (Australia)<input id="rights" type="text" placeholder="Australian Permanent Resident — full-time work rights"></label>
+<label id="photoWrap" class="hidden">Photo (Nepal CV, optional)<input id="photo" type="file" accept="image/*"></label></div>
+<label>Professional summary<textarea id="summary" style="min-height:90px" placeholder="2–3 lines about your experience and strengths"></textarea></label>
+<label>Skills (comma separated)<textarea id="skills" style="min-height:70px" placeholder="Microsoft 365, Intune, Customer service"></textarea></label>
+<label>Experience (one bullet per line, start job with ## )<textarea id="experience" placeholder="## IT Support Engineer — Company (2023–Present)&#10;Resolved login and email issues for staff"></textarea></label>
+<label>Education<textarea id="education" style="min-height:80px" placeholder="Bachelor of IT — University (Year)"></textarea></label>
+<label>Certifications / licences<textarea id="certs" style="min-height:70px" placeholder="RSA, White Card, WWCC"></textarea></label>
+<label id="refsWrap" class="hidden">References<textarea id="refs" style="min-height:70px" placeholder="Name — Role, Phone"></textarea></label>
+<h2>Bullet enhancer (local templates, not AI)</h2>
+<p class="small">Type rough notes, one per line. We rewrite them with strong action verbs using built-in templates on your device — no AI service, nothing uploaded. Always check the result is true.</p>
+<label>Rough notes<textarea id="rough" style="min-height:80px" placeholder="helped customers with computer problems&#10;made reports every week"></textarea></label>
+<div class="row"><button class="btn secondary" id="enhance" type="button">Enhance bullets → add to Experience</button>
+<button class="btn secondary" id="saveResume" type="button">Save in this browser</button>
+<button class="btn" id="printBtn" type="button">Print / Save PDF</button></div>
+<p class="small" id="status" role="status"></p></div>
+<section class="panel doc-preview resume-preview" id="resumePreview" aria-label="Resume preview"></section>
+<section class="panel guide" aria-label="How to use Resume Builder"><h2>How to use the free Resume Builder</h2><p>Build an Australian ATS-friendly resume or Nepal corporate CV with a local bullet enhancer and print-to-PDF export.</p><ol class="steps"><li>Choose Australia ATS or Nepal CV template.</li><li>Fill in contact details, summary, skills and experience.</li><li>Use the bullet enhancer to turn rough notes into strong action bullets.</li><li>Save in your browser to continue later.</li><li>Print or save as PDF.</li></ol><p class="small">Fast, free browser tools. Your files stay on your device. No sign-up, no watermark, works on phone and computer.</p><h2>Resume Builder — frequently asked questions</h2><details class="faq-item"><summary>Is the Resume Builder free?</summary><p>Yes, completely free with no sign-up or watermark.</p></details><details class="faq-item"><summary>Is my resume uploaded or sent to AI?</summary><p>No. The builder and bullet enhancer use local templates in your browser — no AI service and no uploads.</p></details><details class="faq-item"><summary>What is the difference between templates?</summary><p>Australia ATS is clean single-column with work rights and no photo. Nepal CV allows a photo and references section.</p></details><details class="faq-item"><summary>Can I save and continue later?</summary><p>Yes, save in this browser with localStorage and your details reload next visit.</p></details></section>
+<section class="panel share-panel" aria-label="Share this tool"><h2>Share this tool</h2><p class="small">Know someone who needs a free Resume Builder? Send them this page — no sign-up, files stay on their device.</p><div class="share-row"><button class="btn secondary" type="button" data-copy-link="https://harisapkota.com.np/tools/resume-builder">🔗 Copy link</button><a class="btn secondary" target="_blank" rel="noopener" href="https://wa.me/?text=Free Resume Builder — Fast, free browser tools. Your files stay on your device. https://harisapkota.com.np/tools/resume-builder">WhatsApp</a><a class="btn secondary" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https://harisapkota.com.np/tools/resume-builder">Facebook</a><a class="btn secondary" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=Free Resume Builder — Fast, free browser tools. Your files stay on your device. https://harisapkota.com.np/tools/resume-builder&amp;url=https://harisapkota.com.np/tools/resume-builder">X</a></div></section>
+<script src="../app.js"></script><script>
+const $=id=>document.getElementById(id);let photoUrl='';
+function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function lines(id){return $(id).value.split('\n').map(s=>s.trim()).filter(Boolean);}
+function section(title,html){return html?'<h3>'+title+'</h3>'+html:'';}
+function render(){const au=$('template').value==='au';
+ $('rightsWrap').classList.toggle('hidden',!au);$('photoWrap').classList.toggle('hidden',au);
+ $('refsWrap').classList.toggle('hidden',au);
+ const skills=$('skills').value.split(',').map(s=>s.trim()).filter(Boolean);
+ let exp='';lines('experience').forEach(l=>{if(l.startsWith('##'))exp+='<h4>'+esc(l.slice(2).trim())+'</h4>';
+  else exp+='<li>'+esc(l.replace(/^[-•]\s*/,''))+'</li>';});
+ if(exp)exp='<ul>'+exp.replace(/(<h4>.*?<\/h4>)/g,'</ul>$1<ul>')+'</ul>';
+ const contact=[$('email').value,$('phone').value,$('location').value,au?$('rights').value:''].filter(Boolean).join(' · ');
+ $('resumePreview').innerHTML='<div class="resume-head"><div><h2>'+esc($('name').value||'Your Name')+'</h2>'+
+ '<p class="resume-title">'+esc($('title').value)+'</p><p>'+esc(contact)+'</p></div>'+
+ (!au&&photoUrl?'<img src="'+photoUrl+'" alt="Resume photo" class="resume-photo">':'')+'</div>'+
+ section('Professional Summary',$('summary').value?'<p>'+esc($('summary').value)+'</p>':'')+
+ section('Key Skills',skills.length?'<p>'+skills.map(esc).join(' · ')+'</p>':'')+
+ section('Experience',exp)+
+ section('Education',lines('education').map(l=>'<p>'+esc(l)+'</p>').join(''))+
+ section('Certifications & Licences',lines('certs').map(l=>'<p>'+esc(l)+'</p>').join(''))+
+ (!au?section('References',lines('refs').map(l=>'<p>'+esc(l)+'</p>').join('')):'');}
+const VERBS=[[/^helped?\b/i,'Supported'],[/^made?\b/i,'Prepared'],[/^did\b/i,'Completed'],[/^worked on\b/i,'Delivered'],
+[/^fixed\b/i,'Resolved'],[/^talked to\b/i,'Liaised with'],[/^used\b/i,'Utilised'],[/^checked\b/i,'Reviewed'],
+[/^gave\b/i,'Provided'],[/^looked after\b/i,'Managed'],[/^set up\b/i,'Configured']];
+$('enhance').onclick=()=>{const out=lines('rough').map(l=>{let s=l.replace(/^[-•]\s*/,'');
+ for(const[re,v]of VERBS){if(re.test(s)){s=s.replace(re,v);break;}}
+ s=s.charAt(0).toUpperCase()+s.slice(1);if(!/[.!]$/.test(s))s+='.';
+ return s;});
+ if(!out.length){$('status').textContent='Type some rough notes first.';return;}
+ $('experience').value=($('experience').value.trim()+'\n'+out.join('\n')).trim();
+ $('rough').value='';render();
+ $('status').textContent='Added '+out.length+' enhanced bullet(s) to Experience — please check each one is accurate.';};
+$('photo').addEventListener('change',e=>{const f=e.target.files[0];if(f){photoUrl=URL.createObjectURL(f);render();}});
+['template','name','title','email','phone','location','rights','summary','skills','experience','education','certs','refs']
+ .forEach(id=>$(id).addEventListener('input',render));
+const FIELDS=['template','name','title','email','phone','location','rights','summary','skills','experience','education','certs','refs'];
+$('saveResume').onclick=()=>{try{const o={};FIELDS.forEach(f=>o[f]=$(f).value);
+ localStorage.setItem('resume-builder',JSON.stringify(o));
+ $('status').textContent='Resume saved in this browser only.';}catch(e){$('status').textContent='Could not save.';}};
+$('printBtn').onclick=()=>window.print();
+try{const o=JSON.parse(localStorage.getItem('resume-builder')||'null');
+ if(o)FIELDS.forEach(f=>{if(o[f]!=null)$(f).value=o[f];});}catch(e){}
+render();</script></main><footer>© 2026 Hari Sapkota · 100% Client-Side · Your files never leave your browser.</footer></body></html>
