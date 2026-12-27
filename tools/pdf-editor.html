@@ -70,6 +70,7 @@
 <label>Add image annotation <input id="imageinput" type="file" accept="image/png,image/jpeg"></label></div>
 </details>
 <div class="row"><button class="btn secondary" id="undo" type="button">↩ Undo</button>
+<button class="btn secondary" id="redo" type="button">↪ Redo</button>
 <button class="btn secondary" id="restoredraft" type="button">♻ Restore Autosaved Annotations</button>
 <span class="small">Autosave stores annotations only in this browser — not your PDF. Re-open the same PDF first, then restore.</span></div>
 <div class="thumbs" id="thumbs" aria-label="Page thumbnails"></div>
@@ -77,6 +78,7 @@
 <button class="btn secondary" id="rotate" type="button">⟳ Rotate</button>
 <button class="btn secondary" id="moveleft" type="button">⇤ Move Left</button>
 <button class="btn secondary" id="moveright" type="button">Move Right ⇥</button>
+<button class="btn secondary" id="duplicatepage" type="button">⧉ Duplicate Page</button>
 <button class="btn secondary" id="deletepage" type="button">🗑 Delete Page</button>
 <button class="btn secondary" id="clearcrop" type="button">Clear Crop</button></div>
 <div class="editor-stage" id="stage"><canvas id="pagecanvas"></canvas><canvas id="overlay"></canvas></div>
@@ -105,10 +107,10 @@
 <script>
 pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 const $=id=>document.getElementById(id),status=$('status');
-let sources={},order=[],rot={},ann={},crop={},cur=0,mode='text',undoStack=[],pendingImage=null,drag=null,measureFirst=null,fileName='edited.pdf',docSeq=0;
+let sources={},order=[],rot={},ann={},crop={},cur=0,mode='text',undoStack=[],redoStack=[],pendingImage=null,drag=null,measureFirst=null,fileName='edited.pdf',docSeq=0;
 const uid=e=>e.uid;
 function items(e){return ann[uid(e)]||(ann[uid(e)]=[]);}
-function snapshot(){undoStack.push(JSON.stringify({order,rot,ann,crop,cur}));if(undoStack.length>50)undoStack.shift();autosave();}
+function snapshot(){undoStack.push(JSON.stringify({order,rot,ann,crop,cur}));if(undoStack.length>50)undoStack.shift();redoStack=[];autosave();}
 function autosave(){try{localStorage.setItem('pdfeditor-draft',JSON.stringify({fileName,ann,rot,crop,when:Date.now()}));}catch(e){}}
 function setMode(m){mode=m;document.querySelectorAll('.mode-btn').forEach(x=>x.setAttribute('aria-pressed',x.dataset.mode===m?'true':'false'));}
 document.querySelectorAll('.mode-btn').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
@@ -273,7 +275,16 @@ $('mergeinput').onchange=async e=>{const f=e.target.files[0];if(!f)return;const 
 $('imagepageinput').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
  r.onload=()=>insertEntry({k:'image',data:r.result,uid:'imgpage-'+(++docSeq)+'-'+Date.now()});r.readAsDataURL(f);};
 $('undo').onclick=async()=>{const s=undoStack.pop();if(!s){status.textContent='Nothing to undo.';return;}
+ redoStack.push(JSON.stringify({order,rot,ann,crop,cur}));
  const o=JSON.parse(s);order=o.order;rot=o.rot;ann=o.ann;crop=o.crop;cur=Math.min(o.cur,order.length-1);await refresh();};
+$('redo').onclick=async()=>{const s=redoStack.pop();if(!s){status.textContent='Nothing to redo.';return;}
+ undoStack.push(JSON.stringify({order,rot,ann,crop,cur}));
+ const o=JSON.parse(s);order=o.order;rot=o.rot;ann=o.ann;crop=o.crop;cur=Math.min(o.cur,order.length-1);await refresh();};
+$('duplicatepage').onclick=async()=>{if(!order.length)return;snapshot();const e=order[cur];
+ const copy=Object.assign({},e,{uid:e.uid+'-copy-'+(++docSeq)+'-'+Date.now()});
+ if(ann[uid(e)])ann[uid(copy)]=JSON.parse(JSON.stringify(ann[uid(e)]));
+ if(rot[uid(e)])rot[uid(copy)]=rot[uid(e)];if(crop[uid(e)])crop[uid(copy)]=Object.assign({},crop[uid(e)]);
+ order.splice(cur+1,0,copy);cur++;status.textContent='Page duplicated.';await refresh();};
 $('restoredraft').onclick=async()=>{try{const d=JSON.parse(localStorage.getItem('pdfeditor-draft')||'null');
  if(!d){status.textContent='No autosaved annotations found.';return;}
  snapshot();ann=d.ann||{};rot=d.rot||{};crop=d.crop||{};await refresh();

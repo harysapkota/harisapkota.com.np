@@ -17,7 +17,8 @@
 <label for="result">Extracted text</label>
 <textarea id="result" rows="10" placeholder="Recognised text will appear here — you can edit it before copying."></textarea>
 <div class="row"><button class="btn" id="copy" disabled>Copy Text</button>
-<button class="btn secondary" id="download" disabled>Download .txt</button></div></div>
+<button class="btn secondary" id="download" disabled>Download .txt</button>
+<button class="btn secondary" id="downloadDoc" disabled>Download Word (.doc)</button></div></div>
 <section class="panel guide" aria-label="How to use OCR — Image to Text"><h2>How to use the free OCR — Image to Text</h2><p>Extract editable text from photos, screenshots and scanned documents using on-device OCR.</p><ol class="steps"><li>Drop an image with clear text, or click to choose one.</li><li>Wait while the English OCR engine reads the image — progress is shown.</li><li>Review and edit the extracted text.</li><li>Copy it or download it as a .txt file.</li></ol><p class="small">Fast, free browser tools. Your files stay on your device. No sign-up, no watermark, works on phone and computer.</p><h2>OCR — Image to Text — frequently asked questions</h2><details class="faq-item"><summary>What is OCR?</summary><p>Optical Character Recognition turns text inside images into editable, copyable text.</p></details><details class="faq-item"><summary>Which languages does this OCR support?</summary><p>English. Clear, straight, high-contrast images give the best results.</p></details><details class="faq-item"><summary>Is my image uploaded for OCR?</summary><p>No. Tesseract.js runs in your browser, so the image stays on your device.</p></details><details class="faq-item"><summary>Why is some text wrong?</summary><p>Blur, shadows, handwriting and tiny fonts reduce accuracy. Retake the photo straight-on in good light.</p></details></section><section class="panel share-panel" aria-label="Share this tool"><h2>Share this tool</h2><p class="small">Know someone who needs a free OCR — Image to Text? Send them this page — no sign-up, files stay on their device.</p><div class="share-row"><button class="btn secondary" type="button" data-copy-link="https://harisapkota.com.np/tools/ocr">🔗 Copy link</button><a class="btn secondary" target="_blank" rel="noopener" href="https://wa.me/?text=Free%20OCR%20%E2%80%94%20Image%20to%20Text%20%E2%80%94%20Fast%2C%20free%20browser%20tools.%20Your%20files%20stay%20on%20your%20device.%20https%3A%2F%2Fharisapkota.com.np%2Ftools%2Focr">WhatsApp</a><a class="btn secondary" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fharisapkota.com.np%2Ftools%2Focr">Facebook</a><a class="btn secondary" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=Free%20OCR%20%E2%80%94%20Image%20to%20Text%20%E2%80%94%20Fast%2C%20free%20browser%20tools.%20Your%20files%20stay%20on%20your%20device.&amp;url=https%3A%2F%2Fharisapkota.com.np%2Ftools%2Focr">X</a></div></section>
 <script src="../app.js"></script>
 <script>const status=document.getElementById('status'),result=document.getElementById('result'),
@@ -32,10 +33,12 @@ setupDrop(document.getElementById('drop'),document.getElementById('input'),async
     status.textContent='Recognising text… '+Math.round(m.progress*100)+'%';}}});
   result.value=out.data.text.trim();
   status.textContent=result.value?'Done — text extracted on your device. Check it before use.':'No text found. Try a clearer, straighter image.';
-  copyBtn.disabled=dlBtn.disabled=!result.value;
+  copyBtn.disabled=dlBtn.disabled=document.getElementById('downloadDoc').disabled=!result.value;
  }catch(e){status.textContent='OCR failed: '+e.message;}
  progress.classList.add('hidden');});
-result.addEventListener('input',()=>{copyBtn.disabled=dlBtn.disabled=!result.value.trim();});
+result.addEventListener('input',()=>{copyBtn.disabled=dlBtn.disabled=document.getElementById('downloadDoc').disabled=!result.value.trim();});
 copyBtn.onclick=e=>copyText(result.value,e.target);
-dlBtn.onclick=()=>downloadBlob(new Blob([result.value],{type:'text/plain'}),'ocr-text.txt');</script></main><footer>© 2026 Hari Sapkota · 100% Client-Side · Your files never leave your browser.</footer>
+dlBtn.onclick=()=>downloadBlob(new Blob([result.value],{type:'text/plain'}),'ocr-text.txt');
+document.getElementById('downloadDoc').onclick=()=>{const esc=result.value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br>');
+downloadBlob(new Blob(['<html xmlns:o="urn:schemas-microsoft-com:office:office"><head><meta charset="utf-8"></head><body><p>'+esc+'</p></body></html>'],{type:'application/msword'}),'ocr-text.doc');};</script></main><footer>© 2026 Hari Sapkota · 100% Client-Side · Your files never leave your browser.</footer>
 </body></html>
