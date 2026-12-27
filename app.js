@@ -240,3 +240,121 @@ document.addEventListener('DOMContentLoaded',function(){
   }catch(e){}
  },350);
 });
+
+/* Smooth pack + batch + remember + Nepali tool pages */
+(function(){
+'use strict';
+var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function ready(fn){if(document.readyState!=='loading')fn();else document.addEventListener('DOMContentLoaded',fn);}
+ready(function(){
+ var inTools=/\/tools\//.test(location.pathname), prefix=inTools?'../':'';
+ /* skeleton + progress */
+ if(!reduced){var sk=document.createElement('div');sk.id='skeleton';sk.setAttribute('aria-hidden','true');
+  sk.innerHTML='<div class="skel" style="height:54px"></div><div class="skel" style="height:180px"></div><div class="skel" style="height:120px"></div>';
+  document.body.appendChild(sk);setTimeout(function(){sk.classList.add('done');setTimeout(function(){sk.remove();},400);},450);}
+ var bar=document.createElement('div');bar.id='top-progress';document.body.appendChild(bar);
+ window.setProgress=function(p){bar.style.opacity=p>0&&p<100?'1':'0';bar.style.width=Math.max(0,Math.min(100,p))+'%';};
+ /* toast */
+ var wrap=document.createElement('div');wrap.id='toast-wrap';document.body.appendChild(wrap);
+ window.toast=function(msg){var t=document.createElement('div');t.className='toast';t.textContent=msg;wrap.appendChild(t);
+  setTimeout(function(){t.classList.add('out');setTimeout(function(){t.remove();},320);},2600);};
+ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".zip"],a[download]');if(a)window.toast('Done ✓ Download started');});
+ /* image fade */
+ document.querySelectorAll('img').forEach(function(im){if(im.complete)im.classList.add('img-loaded');else im.addEventListener('load',function(){im.classList.add('img-loaded');});});
+ /* ripple */
+ if(!reduced)document.addEventListener('pointerdown',function(e){var b=e.target.closest&&e.target.closest('.btn,button');if(!b)return;
+  b.classList.add('ripple-host');var r=b.getBoundingClientRect(),s=Math.max(r.width,r.height),sp=document.createElement('span');
+  sp.className='ripple';sp.style.width=sp.style.height=s+'px';sp.style.left=(e.clientX-r.left-s/2)+'px';sp.style.top=(e.clientY-r.top-s/2)+'px';
+  b.appendChild(sp);setTimeout(function(){sp.remove();},600);});
+ /* page transitions */
+ if(!reduced)document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank'||e.metaKey||e.ctrlKey)return;
+  var href=a.getAttribute('href');if(!href||href.charAt(0)==='#'||/^(https?:|mailto:|tel:)/.test(href)&&href.indexOf(location.host)<0)return;
+  if(/\.html(#|$)/.test(href)||href==='../index.html'||href==='index.html'){e.preventDefault();window.setProgress(70);document.body.classList.add('page-leaving');
+   setTimeout(function(){location.href=href;},170);}});
+ /* mobile bottom nav */
+ var nav=document.createElement('nav');nav.className='bottom-nav';nav.setAttribute('aria-label','Quick navigation');
+ var items=[['🏠','Home',prefix+'index.html'],['🧰','Tools',prefix+'index.html#pdf-image'],['📅','Calendar',prefix+'tools/nepali-calendar.html'],['⭐','Favourites',prefix+'index.html']];
+ nav.innerHTML=items.map(function(i){return '<a href="'+i[2]+'"><span>'+i[0]+'</span>'+i[1]+'</a>';}).join('');
+ document.body.appendChild(nav);
+ /* remember settings (per page, safe controls only) */
+ var key='settings:'+location.pathname, saved={};
+ try{saved=JSON.parse(localStorage.getItem(key)||'{}');}catch(e){}
+ var controls=document.querySelectorAll('select[id],input[id][type="range"],input[id][type="number"],input[id][type="checkbox"],input[id][type="color"]');
+ controls.forEach(function(c){if(c.id==='ba-range')return;
+  if(saved[c.id]!==undefined){if(c.type==='checkbox')c.checked=!!saved[c.id];else c.value=saved[c.id];
+   c.dispatchEvent(new Event('input',{bubbles:true}));c.dispatchEvent(new Event('change',{bubbles:true}));}
+  c.addEventListener('change',function(){saved[c.id]=c.type==='checkbox'?c.checked:c.value;
+   try{localStorage.setItem(key,JSON.stringify(saved));}catch(e){}});});
+ /* Nepali toggle on tool pages */
+ var H1={'pdf-merger':'PDF मर्जर','pdf-splitter':'PDF स्प्लिटर','pdf-editor':'PDF सम्पादक','images-to-pdf':'फोटोबाट PDF','image-compressor':'फोटो कम्प्रेसर','image-resizer':'फोटो साइज परिवर्तन','qr-code':'QR कोड बनाउने','word-counter':'शब्द गणना','text-cleaner':'पाठ सफा गर्ने','password-generator':'पासवर्ड बनाउने','json-formatter':'JSON फर्म्याटर','calculator':'क्याल्कुलेटर','nepali-date-converter':'नेपाली मिति परिवर्तन','pdf-to-image':'PDF बाट फोटो','ocr':'फोटोबाट पाठ (OCR)','colour-palette':'रङ प्यालेट','pdf-compressor':'PDF कम्प्रेसर','nepali-calendar':'नेपाली पात्रो २०८३','image-to-webp':'फोटो WebP मा','passport-photo':'पार्सपोर्ट फोटो','invoice-maker':'बिल / Invoice Maker','resume-builder':'रिज्युमे बनाउने'};
+ var NAV={'All Tools':'सबै उपकरण','PDF & Image':'PDF र फोटो','Text':'पाठ','Generators':'जेनेरेटर','Privacy':'गोपनीयता'};
+ var slug=(location.pathname.split('/').pop()||'').replace('.html','');
+ var h1=document.querySelector('h1'), h1en=h1?h1.textContent.trim():'';
+ function applyLang(lang){
+  document.documentElement.lang=lang==='ne'?'ne':'en-AU';
+  document.querySelectorAll('header nav a').forEach(function(a){var en=a.dataset.en||a.textContent.trim();a.dataset.en=en;
+   if(NAV[en])a.textContent=lang==='ne'?NAV[en]:en;});
+  if(h1&&H1[slug])h1.textContent=lang==='ne'?H1[slug]:h1en;
+  document.querySelectorAll('h2').forEach(function(h){var en=h.dataset.en||h.textContent.trim();h.dataset.en=en;
+   if(/^How to use/.test(en))h.textContent=lang==='ne'?'कसरी प्रयोग गर्ने':en;
+   else if(/Frequently asked|FAQ/.test(en))h.textContent=lang==='ne'?'धेरै सोधिने प्रश्नहरू':en;
+   else if(/^Share/.test(en))h.textContent=lang==='ne'?'Share गर्नुहोस्':en;});
+  var b=document.querySelector('[data-lang-toggle]');if(b)b.textContent=lang==='ne'?'EN':'नेपाली';
+  try{localStorage.setItem('lang',lang);}catch(e){}}
+ if(inTools&&!document.querySelector('[data-lang-toggle]')){
+  var btn=document.createElement('button');btn.className='toggle';btn.type='button';btn.setAttribute('data-lang-toggle','');
+  btn.setAttribute('aria-label','Switch language English Nepali');btn.textContent='नेपाली';
+  var navEl=document.querySelector('header nav');if(navEl)navEl.appendChild(btn);
+  btn.addEventListener('click',function(){var cur='en';try{cur=localStorage.getItem('lang')||'en';}catch(e){}
+   applyLang(cur==='ne'?'en':'ne');window.toast(cur==='ne'?'English':'नेपाली ✓');});
+  var savedLang='en';try{savedLang=localStorage.getItem('lang')||'en';}catch(e){}
+  if(savedLang==='ne')applyLang('ne');}
+ /* Batch ZIP for compressor / resizer / webp */
+ if(['image-compressor','image-resizer','image-to-webp'].indexOf(slug)<0)return;
+ var main=document.querySelector('main')||document.body;
+ var panel=document.createElement('section');panel.className='panel batch-panel';
+ panel.innerHTML='<h2>Batch mode — many images → ZIP</h2><p class="small">Uses the settings above. Files stay on your device.</p>'
+  +'<input type="file" id="batch-input" accept="image/*" multiple> '
+  +'<button class="btn" type="button" id="batch-go">Process all &amp; download ZIP</button>'
+  +'<div class="batch-progress hidden" id="batch-bar-wrap"><i id="batch-bar"></i></div>'
+  +'<p class="small" id="batch-status" role="status"></p><ul class="small" id="batch-list"></ul>';
+ main.appendChild(panel);
+ function loadZip(){return new Promise(function(res,rej){if(window.JSZip)return res();
+  var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
+  s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
+ function processOne(file){return new Promise(function(res,rej){
+  var img=new Image(),url=URL.createObjectURL(file);
+  img.onload=function(){URL.revokeObjectURL(url);
+   var w=img.naturalWidth,h=img.naturalHeight,quality=.82,format='image/webp',ext='webp';
+   if(slug==='image-compressor'){quality=(+((document.getElementById('quality')||{}).value||80))/100;
+    var f=((document.getElementById('format')||{}).value||'webp').toLowerCase();
+    format=f==='png'?'image/png':f==='jpeg'||f==='jpg'?'image/jpeg':'image/webp';ext=format.split('/')[1].replace('jpeg','jpg');}
+   if(slug==='image-to-webp'){quality=(+((document.getElementById('quality')||{}).value||82))/100;
+    var maxw=+((document.getElementById('maxw')||{}).value||0);if(maxw&&w>maxw){h=Math.round(h*maxw/w);w=maxw;}}
+   if(slug==='image-resizer'){var tw=+((document.getElementById('w')||{}).value||0),th=+((document.getElementById('h')||{}).value||0);
+    if(tw&&th){var sc=Math.min(tw/w,th/h);w=Math.round(w*sc);h=Math.round(h*sc);}
+    else if(tw){h=Math.round(h*tw/w);w=tw;}else if(th){w=Math.round(w*th/h);h=th;}
+    format=/png/i.test(file.type)?'image/png':'image/jpeg';ext=format==='image/png'?'png':'jpg';quality=.9;}
+   var c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);
+   c.toBlob(function(b){b?res({blob:b,ext:ext}):rej(new Error('convert failed'));},format,quality);};
+  img.onerror=rej;img.src=url;});}
+ panel.querySelector('#batch-go').addEventListener('click',function(){
+  var files=[].slice.call(panel.querySelector('#batch-input').files||[]);
+  var status=panel.querySelector('#batch-status'),list=panel.querySelector('#batch-list'),
+      bw=panel.querySelector('#batch-bar-wrap'),barEl=panel.querySelector('#batch-bar');
+  if(!files.length){window.toast('Choose images first');return;}
+  bw.classList.remove('hidden');list.innerHTML='';
+  loadZip().then(function(){var zip=new JSZip(),done=0;
+   return files.reduce(function(p,file){return p.then(function(){return processOne(file).then(function(r){
+     var name=file.name.replace(/\.[^.]+$/,'')+'-done.'+r.ext;zip.file(name,r.blob);done++;
+     var pct=Math.round(done/files.length*100);barEl.style.width=pct+'%';window.setProgress(pct);
+     status.textContent=done+' / '+files.length+' done';
+     var li=document.createElement('li');li.textContent='✓ '+name+' ('+Math.round(r.blob.size/1024)+' KB)';list.appendChild(li);
+    }).catch(function(){var li=document.createElement('li');li.textContent='✗ '+file.name+' failed';list.appendChild(li);});});
+   },Promise.resolve()).then(function(){return zip.generateAsync({type:'blob'});});
+  }).then(function(blob){var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+   a.download='batch-images.zip';a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+   status.textContent='Done ✓ ZIP downloaded';window.toast('Done ✓ ZIP downloaded');window.setProgress(100);
+  }).catch(function(){status.textContent='Batch failed — check files and try again.';window.toast('Batch failed');});});
+});
+})();
