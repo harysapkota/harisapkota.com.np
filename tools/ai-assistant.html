@@ -1,0 +1,145 @@
+<!DOCTYPE html><html lang="en-AU"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free AI Assistant — Summarise, Translate &amp; Sentiment in Browser | harisapkota.com.np</title>
+<link rel="canonical" href="https://harisapkota.com.np/tools/ai-assistant">
+<meta name="description" content="Free browser AI: summarise text, check sentiment and try English–Nepali translation on your device. No API key, no sign-up, text stays in your browser.">
+<meta property="og:title" content="Free AI Assistant — Summarise, Translate &amp; Sentiment in Browser">
+<meta property="og:description" content="Free on-device AI with Transformers.js. Models download only when you tap an AI button.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://harisapkota.com.np/tools/ai-assistant">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://harisapkota.com.np/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="harisapkota.com.np — Fast, free browser tools. Your files stay on your device."><meta name="twitter:image" content="https://harisapkota.com.np/og-image.png">
+<meta name="theme-color" content="#6c3cff"><link rel="manifest" href="../manifest.json"><link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png"><link rel="apple-touch-icon" href="../icon-192.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free AI Assistant", "description": "Free browser AI to summarise text, check sentiment and try English-Nepali translation on your device. No API key or sign-up.", "url": "https://harisapkota.com.np/tools/ai-assistant", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web browser", "browserRequirements": "Requires JavaScript; AI models download on demand", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}}</script>
+<link rel="stylesheet" href="../style.css"><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-JVYJJ8S8N4"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-JVYJJ8S8N4")</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this AI really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. There is no API key, account or per-use charge. The open model files download from Hugging Face only when you tap an AI button, then run in your browser."}}, {"@type": "Question", "name": "Does my text get uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Model files come to your device; your text is processed locally and is not sent to an AI server. Google Analytics still counts page visits as explained in Privacy."}}, {"@type": "Question", "name": "Why is the first AI run slow?", "acceptedAnswer": {"@type": "Answer", "text": "Summarisation downloads about 286 MB, sentiment about 67 MB, and translation is much larger. Use Wi-Fi and a computer for translation. Later runs may use the browser cache."}}, {"@type": "Question", "name": "What if the AI model fails?", "acceptedAnswer": {"@type": "Answer", "text": "Summarise falls back to a local extractive summary instantly. Sentiment falls back to a simple word check. Translation has no fake fallback and will tell you if it cannot load."}}]}</script></head><body>
+<header class="top"><a class="logo" href="../index.html">harisapkota<span>.com.np</span></a>
+<nav aria-label="Main"><a href="../index.html">All Tools</a><a href="../index.html#pdf-image">PDF &amp; Image</a><a href="../index.html#text">Text</a><a href="../index.html#generators">Generators</a><a href="../privacy.html">Privacy</a>
+<button class="toggle" data-theme-toggle type="button" aria-label="Toggle dark mode">☾ Dark</button></nav></header>
+<main class="wrap">
+<p class="eyebrow">Text &amp; Writing · Free AI</p><h1>AI Assistant</h1>
+<p class="sub" style="margin:0">Summarise, check sentiment, or try English ⇄ Nepali translation — free, no API key, no sign-up. Your text stays in this tab.</p>
+<figure class="tool-hero"><img class="tool-hero-picture" src="../assets/ai-assistant.svg" alt="Illustration of a free AI assistant chip with summary and English-Nepali translation bubbles" width="800" height="520"></figure>
+
+<div class="panel" role="note"><h2 style="margin-top:0">⚠️ Before you tap an AI button</h2>
+<p class="small">Nothing downloads until you tap. Then open model files download from Hugging Face and run <strong>on your device</strong> with Transformers.js. First run can be slow, especially on phones:</p>
+<ul class="small"><li><strong>Summarise (AI): about 286 MB</strong> — Wi-Fi recommended. Instant local summary below needs no download.</li>
+<li><strong>Sentiment (AI): about 67 MB</strong> — usually the lightest AI option.</li>
+<li><strong>Translate EN ⇄ Nepali (AI): very large, roughly 600 MB+</strong> — desktop + Wi-Fi only; may fail or run out of memory on phones. Translation quality is an attempt, not guaranteed.</li></ul>
+<p class="small">Fast, free browser tools. Your files stay on your device.</p></div>
+
+<div class="panel"><label for="aiText">Your text</label>
+<textarea id="aiText" rows="9" placeholder="Paste an article, message or paragraph here...">Nepal is a Himalayan country known for Mount Everest, diverse cultures and warm hospitality. Kathmandu, its capital, mixes ancient temples with busy modern streets. Many Nepali families also live and work overseas, including a growing community in Australia, while staying closely connected to home through language, food and festivals.</textarea>
+<div class="row" style="flex-wrap:wrap;gap:8px;margin-top:12px">
+<button class="btn" id="localSummary" type="button">⚡ Instant local summary (no download)</button>
+<button class="btn secondary" id="aiSummary" type="button">🤖 AI summarise (~286 MB)</button>
+<button class="btn secondary" id="aiSentiment" type="button">😊 AI sentiment (~67 MB)</button>
+</div>
+<div class="row" style="flex-wrap:wrap;gap:8px;margin-top:8px;align-items:end">
+<div><label for="direction">Translation</label><select id="direction"><option value="en-ne">English → Nepali</option><option value="ne-en">Nepali → English</option></select></div>
+<button class="btn secondary" id="aiTranslate" type="button">🌐 AI translate EN ⇄ Nepali (600 MB+, desktop)</button>
+<button class="btn secondary" id="clearText" type="button">Clear</button>
+</div>
+<p id="aiStatus" class="small" role="status" aria-live="polite" style="margin-top:14px">Ready. Instant local summary works offline; AI models load only on click.</p>
+<progress id="aiProgress" max="100" value="0" style="width:100%;display:none" aria-label="AI model download progress"></progress>
+<label for="aiOutput" style="margin-top:14px">Result</label>
+<textarea id="aiOutput" rows="7" readonly placeholder="Your summary, sentiment or translation will appear here..."></textarea>
+<div class="row" style="margin-top:10px"><button class="btn" id="copyOutput" type="button">Copy result</button><button class="btn secondary" id="downloadOutput" type="button">Download .txt</button></div>
+</div>
+
+<section class="panel guide" aria-label="How to use AI Assistant"><h2>How to use the free AI Assistant</h2>
+<p>Browser AI for quick summaries, sentiment checks and English–Nepali translation attempts, without paying for an API.</p>
+<ol class="steps"><li>Paste your text.</li><li>Use instant local summary for speed, or tap an AI button and wait for the model download.</li><li>Check the result — small free models can make mistakes.</li><li>Copy or download the result.</li></ol>
+<p class="small">Fast, free browser tools. Your files stay on your device. No sign-up, no watermark, works on phone and computer.</p>
+<h2>AI Assistant — frequently asked questions</h2>
+<details class="faq-item"><summary>Is this AI really free?</summary><p>Yes. There is no API key, account or per-use charge. The open model files download from Hugging Face only when you tap an AI button, then run in your browser.</p></details><details class="faq-item"><summary>Does my text get uploaded?</summary><p>No. Model files come to your device; your text is processed locally and is not sent to an AI server. Google Analytics still counts page visits as explained in Privacy.</p></details><details class="faq-item"><summary>Why is the first AI run slow?</summary><p>Summarisation downloads about 286 MB, sentiment about 67 MB, and translation is much larger. Use Wi-Fi and a computer for translation. Later runs may use the browser cache.</p></details><details class="faq-item"><summary>What if the AI model fails?</summary><p>Summarise falls back to a local extractive summary instantly. Sentiment falls back to a simple word check. Translation has no fake fallback and will tell you if it cannot load.</p></details>
+</section>
+<section class="panel share-panel" aria-label="Share this tool"><h2>Share this tool</h2><p class="small">Know someone who needs a free AI Assistant? Send them this page — no sign-up, files stay on their device.</p>
+<div class="share-row"><button class="btn secondary" type="button" data-copy-link="https://harisapkota.com.np/tools/ai-assistant">🔗 Copy link</button>
+<a class="btn secondary" target="_blank" rel="noopener" href="https://wa.me/?text=Free%20AI%20Assistant%20%E2%80%94%20Fast%2C%20free%20browser%20tools.%20Your%20files%20stay%20on%20your%20device.%20https%3A%2F%2Fharisapkota.com.np%2Ftools%2Fai-assistant">WhatsApp</a>
+<a class="btn secondary" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fharisapkota.com.np%2Ftools%2Fai-assistant">Facebook</a>
+<a class="btn secondary" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=Free%20AI%20Assistant%20%E2%80%94%20Fast%2C%20free%20browser%20tools.%20Your%20files%20stay%20on%20your%20device.&amp;url=https%3A%2F%2Fharisapkota.com.np%2Ftools%2Fai-assistant">X</a></div></section>
+<script src="../app.js"></script>
+<script>
+(function(){
+var textEl=document.getElementById('aiText'),out=document.getElementById('aiOutput'),status=document.getElementById('aiStatus'),bar=document.getElementById('aiProgress');
+var pipes={},libPromise=null,busy=false;
+function setStatus(s){status.textContent=s;}
+function setOut(s){out.value=s||'';}
+function sentences(t){return (t.replace(/\s+/g,' ').match(/[^.!?।]+[.!?।]+|[^.!?।]+$/g)||[]).map(function(s){return s.trim();}).filter(function(s){return s.length>15;});}
+function extractive(t){
+ var s=sentences(t); if(!s.length) return t.trim().slice(0,500);
+ if(s.length<=3) return s.join(' ');
+ var stop={the:1,and:1,for:1,with:1,that:1,this:1,from:1,are:1,was:1,were:1,has:1,have:1,will:1,its:1,it:1,in:1,on:1,of:1,to:1,a:1,an:1,is:1,by:1,as:1,at:1,or:1,be:1};
+ var freq={}; t.toLowerCase().replace(/[^a-z\u0900-\u097f\s]/g,' ').split(/\s+/).forEach(function(w){if(w.length>3&&!stop[w])freq[w]=(freq[w]||0)+1;});
+ var scored=s.map(function(sent,i){var score=0;sent.toLowerCase().split(/\W+/).forEach(function(w){score+=freq[w]||0;});return {sent:sent,i:i,score:score/Math.sqrt(sent.split(/\s+/).length)};});
+ var keep=Math.min(3,Math.max(2,Math.ceil(s.length/3)));
+ return scored.sort(function(a,b){return b.score-a.score;}).slice(0,keep).sort(function(a,b){return a.i-b.i;}).map(function(x){return x.sent;}).join(' ');
+}
+function localSentiment(t){
+ var pos=['good','great','excellent','happy','love','best','amazing','wonderful','success','धन्यवाद','राम्रो','खुसी'],neg=['bad','terrible','hate','worst','sad','angry','fail','problem','poor','नराम्रो','दुःख'];
+ var low=t.toLowerCase(),p=0,n=0;pos.forEach(function(w){if(low.indexOf(w)>-1)p++;});neg.forEach(function(w){if(low.indexOf(w)>-1)n++;});
+ if(p===n)return 'Neutral / unclear (local word check fallback).';
+ return (p>n?'POSITIVE':'NEGATIVE')+' (local word check fallback — AI model unavailable).';
+}
+function progress(p){
+ bar.style.display='block';
+ if(p&&p.status==='progress'&&typeof p.progress==='number'){bar.value=Math.round(p.progress);setStatus('Downloading AI model… '+Math.round(p.progress)+'%'+(p.file?' — '+p.file:''));}
+ else if(p&&p.status){setStatus('AI model: '+p.status+(p.file?' — '+p.file:''));}
+}
+function loadLib(){
+ if(!libPromise)libPromise=import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3');
+ return libPromise;
+}
+async function getPipe(key,task,model){
+ if(pipes[key])return pipes[key];
+ setStatus('Loading free AI library…');bar.style.display='block';bar.value=2;
+ var mod=await loadLib();
+ setStatus('Downloading AI model (first time only, then browser may cache it)…');
+ pipes[key]=await mod.pipeline(task,model,{dtype:'q8',progress_callback:progress});
+ bar.value=100;return pipes[key];
+}
+async function run(kind){
+ var t=textEl.value.trim();
+ if(!t){setStatus('Paste some text first.');textEl.focus();return;}
+ if(busy){setStatus('AI is already working — please wait.');return;}
+ if(kind==='local'){setOut(extractive(t));setStatus('Done ✓ Instant local extractive summary — no download, no upload.');bar.style.display='none';return;}
+ busy=true;
+ try{
+  if(kind==='summary'){
+   if(t.split(/\s+/).length<35){setOut(extractive(t));setStatus('Text is short, so instant local summary was used instead of downloading 286 MB.');return;}
+   var summarizer=await getPipe('summary','summarization','Xenova/distilbart-cnn-6-6');
+   setStatus('AI is summarising on your device…');
+   var r=await summarizer(t.slice(0,3500),{max_length:90,min_length:25});
+   setOut((r&&r[0]&&r[0].summary_text)||extractive(t));
+   setStatus('Done ✓ AI summary created on your device. Check it before using.');
+  }else if(kind==='sentiment'){
+   var classifier=await getPipe('sentiment','sentiment-analysis','Xenova/distilbert-base-uncased-finetuned-sst-2-english');
+   setStatus('AI is checking sentiment on your device…');
+   var s=await classifier(t.slice(0,1200));var first=Array.isArray(s)?s[0]:s;
+   setOut(first.label+' — '+Math.round((first.score||0)*100)+'% confidence\n\nSmall English sentiment model; sarcasm and Nepali text may be judged poorly.');
+   setStatus('Done ✓ AI sentiment created on your device.');
+  }else if(kind==='translate'){
+   var dir=document.getElementById('direction').value;
+   var translator=await getPipe('translate','translation','Xenova/nllb-200-distilled-600M');
+   setStatus('AI is translating on your device… this can take a while.');
+   var opts=dir==='en-ne'?{src_lang:'eng_Latn',tgt_lang:'npi_Deva'}:{src_lang:'npi_Deva',tgt_lang:'eng_Latn'};
+   var tr=await translator(t.slice(0,900),opts);var tf=Array.isArray(tr)?tr[0]:tr;
+   setOut(tf.translation_text||'');
+   setStatus('Done ✓ AI translation attempt created on your device. Check meaning before sending.');
+  }
+ }catch(e){
+  console.error(e);
+  if(kind==='summary'){setOut(extractive(t));setStatus('AI model could not load/run here, so instant local extractive summary was used instead.');}
+  else if(kind==='sentiment'){setOut(localSentiment(t));setStatus('AI model could not load/run here, so a simple local word check was used instead.');}
+  else{setOut('');setStatus('Translation model could not load/run on this device/browser. Try desktop + Wi-Fi, or a shorter text. No fake translation was produced.');}
+ }finally{busy=false;setTimeout(function(){bar.style.display='none';},600);}
+}
+document.getElementById('localSummary').onclick=function(){run('local');};
+document.getElementById('aiSummary').onclick=function(){run('summary');};
+document.getElementById('aiSentiment').onclick=function(){run('sentiment');};
+document.getElementById('aiTranslate').onclick=function(){run('translate');};
+document.getElementById('clearText').onclick=function(){textEl.value='';setOut('');setStatus('Cleared.');textEl.focus();};
+document.getElementById('copyOutput').onclick=function(e){if(window.copyText)copyText(out.value,e.target);else navigator.clipboard&&navigator.clipboard.writeText(out.value);};
+document.getElementById('downloadOutput').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out.value],{type:'text/plain'}));a.download='ai-assistant-result.txt';a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},500);};
+})();
+</script></main><footer>© 2026 Hari Sapkota · 100% Client-Side · Your files never leave your browser.</footer>
+</body></html>
