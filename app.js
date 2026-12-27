@@ -69,6 +69,9 @@ var TOOLS=[
  {slug:'pdf-compressor',name:'PDF Compressor',cat:'PDF & Image',desc:'Shrink PDFs for email and forms',isNew:true},
  {slug:'nepali-calendar',name:'Nepali Calendar 2083',cat:'Calculators',desc:'BS patro with AD dates, today highlighted',isNew:true},
  {slug:'image-to-webp',name:'Image to WebP Converter',cat:'PDF & Image',desc:'Convert JPG/PNG to smaller WebP',isNew:true},
+ {slug:'passport-photo',name:'Passport Photo Maker',cat:'PDF & Image',desc:'Nepal, DV Lottery, AU and Loksewa photos under 300 KB',isNew:true},
+ {slug:'invoice-maker',name:'Invoice Maker',cat:'Generators & Dev',desc:'Nepal PAN/VAT and Australia ABN GST invoices',isNew:true},
+ {slug:'resume-builder',name:'Resume Builder',cat:'Text & Writing',desc:'Australia ATS resume and Nepal CV builder',isNew:true},
  {slug:'nepali-date-converter',name:'Nepali Date Converter (BS ⇄ AD)',cat:'Calculators',desc:'Bikram Sambat to English date and back',isNew:true}];
 window.HARI_TOOLS=TOOLS;
 function inTools(){return /\/tools\//.test(location.pathname);}
