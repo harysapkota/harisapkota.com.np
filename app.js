@@ -358,3 +358,167 @@ ready(function(){
   }).catch(function(){status.textContent='Batch failed — check files and try again.';window.toast('Batch failed');});});
 });
 })();
+
+/* ===== Master upgrade module: workflows + suite panels (client-side only) ===== */
+(function(){
+function ready(fn){if(document.readyState!=='loading')fn();else document.addEventListener('DOMContentLoaded',fn);}
+ready(function(){
+ var m=location.pathname.match(/\/tools\/([a-z0-9-]+)/); if(!m) return;
+ var slug=m[1];
+ var RELATED={'pdf-merger':['pdf-splitter','pdf-compressor','pdf-editor'],'pdf-splitter':['pdf-merger','pdf-compressor','pdf-to-image'],'pdf-editor':['pdf-splitter','pdf-compressor','ocr'],'images-to-pdf':['pdf-compressor','pdf-editor','image-compressor'],'pdf-to-image':['ocr','image-compressor','image-resizer'],'pdf-compressor':['pdf-merger','pdf-editor','images-to-pdf'],'ocr':['text-cleaner','word-counter','pdf-editor'],'image-compressor':['image-resizer','image-to-webp','images-to-pdf'],'image-resizer':['image-compressor','passport-photo','image-to-webp'],'image-to-webp':['image-compressor','colour-palette','image-resizer'],'colour-palette':['image-compressor','qr-code'],'passport-photo':['image-compressor','image-resizer'],'invoice-maker':['pdf-editor','qr-code','resume-builder'],'resume-builder':['invoice-maker','word-counter','text-cleaner'],'nepali-date-converter':['nepali-calendar','calculator'],'nepali-calendar':['nepali-date-converter','calculator'],'qr-code':['invoice-maker','password-generator'],'password-generator':['qr-code','json-formatter'],'json-formatter':['text-cleaner','word-counter'],'text-cleaner':['word-counter','ocr'],'word-counter':['text-cleaner','resume-builder'],'calculator':['nepali-date-converter','invoice-maker']};
+ var names={}; (window.HARI_TOOLS||[]).forEach(function(t){names[t.slug]=t.name;});
+ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+ function ls(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}}
+ function setLs(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+ function panel(title,html){var s=document.createElement('section');s.className='panel upgrade-panel';s.innerHTML='<h2>'+title+'</h2>'+html;
+  var guide=document.querySelector('.guide,.share-panel'); var main=document.querySelector('main')||document.body;
+  if(guide&&guide.parentNode)guide.parentNode.insertBefore(s,guide);else main.appendChild(s);return s;}
+ // session files (names only, this tab)
+ document.addEventListener('change',function(e){if(e.target&&e.target.type==='file'&&e.target.files.length){
+  var cur=[];try{cur=JSON.parse(sessionStorage.getItem('session-files')||'[]');}catch(x){}
+  [].forEach.call(e.target.files,function(f){cur.unshift(f.name+' ('+window.fmtBytes(f.size)+')');});
+  try{sessionStorage.setItem('session-files',JSON.stringify(cur.slice(0,8)));}catch(x){}}},true);
+ // workflow + favourite
+ var favs=ls('favourites',[]); var isFav=favs.indexOf(slug)>-1;
+ var rel=(RELATED[slug]||[]).map(function(s){return '<a href="'+s+'.html">'+esc(names[s]||s)+' →</a>';}).join('');
+ var sess=[];try{sess=JSON.parse(sessionStorage.getItem('session-files')||'[]');}catch(x){}
+ var wp=panel('Continue your workflow','<p class="small">Move between related tools — files stay on your device. Press <kbd>Ctrl/⌘ K</kbd> to search all 22 tools.</p><div class="workflow-chips">'+rel+'</div>'+
+  '<div class="row"><button class="btn secondary" type="button" id="favToggle">'+(isFav?'★ Favourited':'☆ Add to favourites')+'</button></div>'+
+  (sess.length?'<p class="small"><strong>Files this session:</strong> '+esc(sess.join(', '))+'</p>':''));
+ wp.querySelector('#favToggle').onclick=function(){var f=ls('favourites',[]);var i=f.indexOf(slug);
+  if(i>-1)f.splice(i,1);else f.unshift(slug);setLs('favourites',f);this.textContent=i>-1?'☆ Add to favourites':'★ Favourited';
+  if(window.toast)window.toast('Favourites updated ✓');};
+
+ // Dev/general validation + export
+ if(['qr-code','password-generator','json-formatter','text-cleaner','word-counter','calculator'].indexOf(slug)>-1){
+  var dp=panel('Validate & export','<p class="small">Check the current result and export it as a text file.</p><div class="row"><button class="btn secondary" type="button" id="dvCheck">Validate</button><button class="btn secondary" type="button" id="dvCopy">Copy result</button><button class="btn secondary" type="button" id="dvDl">Download result.txt</button></div><p class="small" id="dvMsg" role="status"></p>');
+  function resultText(){var els=document.querySelectorAll('textarea,pre,output,.result,#result,#output');var parts=[];
+   els.forEach(function(el){var v=(el.value!=null?el.value:el.textContent)||'';if(v.trim())parts.push(v.trim());});
+   return parts.join('\n\n');}
+  dp.querySelector('#dvCheck').onclick=function(){var t=resultText(),msg=dp.querySelector('#dvMsg');
+   if(!t){msg.textContent='⚠ Nothing to validate yet — use the tool above first.';return;}
+   if(slug==='json-formatter'){try{JSON.parse(t);msg.textContent='✓ Valid JSON ('+t.length+' characters).';}catch(e){msg.textContent='⚠ Invalid JSON: '+e.message;}return;}
+   if(slug==='password-generator'){var s=t.length>=16?'strong length':t.length>=12?'good length':'short — consider 16+ characters';msg.textContent='✓ Result present, '+t.length+' characters ('+s+'). Never reuse passwords.';return;}
+   msg.textContent='✓ Result present ('+t.length+' characters, '+t.trim().split(/\s+/).length+' words).';};
+  dp.querySelector('#dvCopy').onclick=function(e){var t=resultText();if(t&&window.copyText)window.copyText(t,e.target);};
+  dp.querySelector('#dvDl').onclick=function(){var t=resultText();if(!t){dp.querySelector('#dvMsg').textContent='⚠ Nothing to download yet.';return;}
+   window.downloadBlob(new Blob([t],{type:'text/plain'}),slug+'-result.txt');};
+ }
+
+ // Nepal date maths + fixed festivals
+ if(slug==='nepali-date-converter'||slug==='nepali-calendar'){
+  var np=panel('Date difference, add/subtract & festivals',
+   '<div class="row"><label>From (AD) <input type="date" id="ndFrom"></label><label>To (AD) <input type="date" id="ndTo"></label><button class="btn secondary" type="button" id="ndDiff">Difference</button></div>'+
+   '<div class="row"><label>Date (AD) <input type="date" id="ndBase"></label><label>Days <input type="number" id="ndDays" value="30" style="width:6rem"></label><button class="btn secondary" type="button" id="ndAdd">Add</button><button class="btn secondary" type="button" id="ndSub">Subtract</button></div>'+
+   '<p class="small" id="ndMsg" role="status"></p>'+
+   '<h3>Fixed-date observances (BS)</h3><ul class="small"><li>1 Baisakh — Nepali New Year</li><li>11 Baisakh — Loktantra Diwas</li><li>15 Asar — Dhan Diwas</li><li>29 Bhadra — Constitution Day</li><li>1 Magh — Maghe Sankranti</li><li>16 Magh — Martyrs’ Day</li><li>7 Falgun — Democracy Day</li></ul>'+
+   '<p class="small">Lunar festivals (Dashain, Tihar, Chhath…) change every year — check the official calendar. BS conversion uses the verified table BS 2000–2083; later years are refused, never guessed.</p>');
+  function bs(d){try{var b=window.NepaliDate.adToBs(d);return b.day+' '+b.monthName+' '+b.year+' BS';}catch(e){return '(outside BS 2000–2083)';}}
+  function val(id){var v=np.querySelector(id).value;return v?new Date(v+'T00:00:00'):null;}
+  np.querySelector('#ndDiff').onclick=function(){var a=val('#ndFrom'),b=val('#ndTo'),el=np.querySelector('#ndMsg');
+   if(!a||!b){el.textContent='⚠ Pick both dates.';return;}
+   var days=Math.round((b-a)/86400000);el.textContent='Difference: '+Math.abs(days)+' days'+(days<0?' (To is before From)':'')+' · From = '+bs(a)+' · To = '+bs(b);};
+  function shift(sign){var a=val('#ndBase'),n=parseInt(np.querySelector('#ndDays').value,10),el=np.querySelector('#ndMsg');
+   if(!a||isNaN(n)){el.textContent='⚠ Pick a date and number of days.';return;}
+   var r=new Date(a.getTime()+sign*n*86400000);el.textContent='Result: '+r.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · '+bs(r);}
+  np.querySelector('#ndAdd').onclick=function(){shift(1);};np.querySelector('#ndSub').onclick=function(){shift(-1);};
+ }
+
+ // Image before/after for WebP
+ if(slug==='image-to-webp'){
+  var ip=panel('Before / after compare','<p class="small">Pick one image to compare original vs WebP with a slider.</p><div class="row"><label class="btn secondary">Choose image <input class="hidden" type="file" id="baFile" accept="image/*"></label><label>Quality <input type="range" id="baQ" min="10" max="100" value="80"></label></div><div class="ba-compare" id="baWrap" hidden><img id="baAfter" alt="WebP result"><div class="ba-top" id="baTop"><img id="baBefore" alt="Original"></div></div><label class="small">Slider <input type="range" id="baSlider" min="0" max="100" value="50" style="width:100%"></label><p class="small" id="baMsg"></p>');
+  ip.querySelector('#baFile').onchange=function(e){var f=e.target.files[0];if(!f)return;
+   var url=URL.createObjectURL(f),img=new Image();img.onload=function(){
+    var c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;
+    c.getContext('2d').drawImage(img,0,0);
+    c.toBlob(function(b){var wrap=ip.querySelector('#baWrap');wrap.hidden=false;
+     ip.querySelector('#baBefore').src=url;ip.querySelector('#baAfter').src=URL.createObjectURL(b);
+     ip.querySelector('#baTop').style.width='50%';
+     ip.querySelector('#baMsg').textContent='Original '+window.fmtBytes(f.size)+' → WebP '+window.fmtBytes(b.size)+'. Drag the slider to compare.';
+    },'image/webp',(+ip.querySelector('#baQ').value)/100);};img.src=url;};
+  ip.querySelector('#baSlider').oninput=function(){ip.querySelector('#baTop').style.width=this.value+'%';};
+ }
+
+ // Invoice business suite
+ if(slug==='invoice-maker'){
+  var bp=panel('Business suite: customers, catalogue, status & templates',
+   '<div class="row"><label>Document <select id="bsDoc"><option>Invoice</option><option>Quotation / Estimate</option></select></label>'+
+   '<label>Status <select id="bsStatus"><option>Draft</option><option>Sent</option><option>Paid</option><option>Overdue</option></select></label>'+
+   '<label>Due date <input type="date" id="bsDue"></label><label>Terms <input type="text" id="bsTerms" placeholder="e.g. Net 14"></label>'+
+   '<label>Template <select id="bsTpl"><option value="">Classic</option><option value="accent">Accent</option><option value="minimal">Minimal</option></select></label></div>'+
+   '<div class="row"><button class="btn secondary" type="button" id="bsNum">Auto invoice number</button><button class="btn secondary" type="button" id="bsSaveCust">Save customer</button>'+
+   '<label>Customer <select id="bsCust"><option value="">— saved customers —</option></select></label>'+
+   '<button class="btn secondary" type="button" id="bsSaveInv">Save invoice</button><label>Saved <select id="bsSaved"><option value="">— saved invoices —</option></select></label></div>'+
+   '<div class="row"><label>Catalogue item <input type="text" id="bsCatName" placeholder="Service / product"></label><label>Rate <input type="number" id="bsCatRate" min="0" step="any" style="width:7rem"></label>'+
+   '<button class="btn secondary" type="button" id="bsCatSave">Save to catalogue</button><label>Catalogue <select id="bsCat"><option value="">— catalogue —</option></select></label><button class="btn secondary" type="button" id="bsCatAdd">Add to invoice</button></div>'+
+   '<p class="small" id="bsMsg" role="status">Saved on this device only (localStorage). Recurring invoices: save one, then load and re-date it each cycle.</p>');
+  function $(id){return document.getElementById(id);} function fire(el){if(el)el.dispatchEvent(new Event('input',{bubbles:true}));}
+  function fillSel(sel,items,label){sel.innerHTML='<option value="">'+label+'</option>'+items.map(function(x,i){return '<option value="'+i+'">'+esc(x.name||x.buyer||('Item '+(i+1)))+'</option>';}).join('');}
+  var custs=ls('invoice-customers',[]),cats=ls('invoice-catalogue',[]),saved=ls('invoice-saved',[]);
+  fillSel(bp.querySelector('#bsCust'),custs,'— saved customers —');fillSel(bp.querySelector('#bsCat'),cats,'— catalogue —');fillSel(bp.querySelector('#bsSaved'),saved,'— saved invoices —');
+  bp.querySelector('#bsNum').onclick=function(){var n=(ls('invoice-counter',0)+1);setLs('invoice-counter',n);
+   var prefix=bp.querySelector('#bsDoc').value.indexOf('Quotation')===0?'QUO-':'INV-';
+   $('invNo').value=prefix+String(n).padStart(4,'0');fire($('invNo'));bp.querySelector('#bsMsg').textContent='Number set: '+$('invNo').value;};
+  bp.querySelector('#bsSaveCust').onclick=function(){if(!$('buyer').value.trim()){bp.querySelector('#bsMsg').textContent='⚠ Enter a customer name first.';return;}
+   custs.push({name:$('buyer').value,id:$('buyerId').value});setLs('invoice-customers',custs);fillSel(bp.querySelector('#bsCust'),custs,'— saved customers —');
+   bp.querySelector('#bsMsg').textContent='Customer saved on this device ✓';};
+  bp.querySelector('#bsCust').onchange=function(){var c=custs[+this.value];if(!c)return;$('buyer').value=c.name;$('buyerId').value=c.id||'';fire($('buyer'));};
+  bp.querySelector('#bsCatSave').onclick=function(){var name=bp.querySelector('#bsCatName').value.trim();if(!name)return;
+   cats.push({name:name,rate:parseFloat(bp.querySelector('#bsCatRate').value)||0});setLs('invoice-catalogue',cats);fillSel(bp.querySelector('#bsCat'),cats,'— catalogue —');};
+  bp.querySelector('#bsCatAdd').onclick=function(){var c=cats[+bp.querySelector('#bsCat').value];if(!c){bp.querySelector('#bsMsg').textContent='⚠ Pick a catalogue item first.';return;}
+   $('addItem').click();var rows=document.querySelectorAll('.item-row'),last=rows[rows.length-1];
+   last.querySelector('.it-desc').value=c.name;last.querySelector('.it-rate').value=c.rate;fire(last.querySelector('.it-desc'));};
+  bp.querySelector('#bsSaveInv').onclick=function(){var items=[];document.querySelectorAll('.item-row').forEach(function(r){
+    items.push({d:r.querySelector('.it-desc').value,q:r.querySelector('.it-qty').value,r:r.querySelector('.it-rate').value});});
+   saved.unshift({name:($('invNo').value||'Invoice')+' · '+($('buyer').value||'Client'),mode:$('mode').value,invNo:$('invNo').value,buyer:$('buyer').value,buyerId:$('buyerId').value,discount:$('discount').value,items:items,
+    doc:bp.querySelector('#bsDoc').value,status:bp.querySelector('#bsStatus').value,due:bp.querySelector('#bsDue').value,terms:bp.querySelector('#bsTerms').value});
+   setLs('invoice-saved',saved.slice(0,30));saved=ls('invoice-saved',[]);fillSel(bp.querySelector('#bsSaved'),saved,'— saved invoices —');
+   bp.querySelector('#bsMsg').textContent='Invoice saved on this device ✓ (status: '+bp.querySelector('#bsStatus').value+')';};
+  bp.querySelector('#bsSaved').onchange=function(){var s=saved[+this.value];if(!s)return;
+   $('mode').value=s.mode;$('invNo').value=s.invNo;$('buyer').value=s.buyer;$('buyerId').value=s.buyerId;$('discount').value=s.discount;
+   bp.querySelector('#bsDoc').value=s.doc||'Invoice';bp.querySelector('#bsStatus').value=s.status||'Draft';
+   bp.querySelector('#bsDue').value=s.due||'';bp.querySelector('#bsTerms').value=s.terms||'';
+   document.querySelectorAll('.item-row').forEach(function(r){r.remove();});
+   (s.items||[]).forEach(function(it){$('addItem').click();var rows=document.querySelectorAll('.item-row'),last=rows[rows.length-1];
+    last.querySelector('.it-desc').value=it.d;last.querySelector('.it-qty').value=it.q;last.querySelector('.it-rate').value=it.r;});
+   fire($('buyer'));applyMeta();bp.querySelector('#bsMsg').textContent='Loaded '+s.name;};
+  function applyMeta(){var prev=$('invoicePreview');if(!prev)return;
+   var meta=prev.querySelector('.bs-meta');if(!meta){meta=document.createElement('p');meta.className='bs-meta small';prev.appendChild(meta);}
+   var bits=[bp.querySelector('#bsDoc').value,'Status: '+bp.querySelector('#bsStatus').value];
+   if(bp.querySelector('#bsDue').value)bits.push('Due: '+bp.querySelector('#bsDue').value);
+   if(bp.querySelector('#bsTerms').value)bits.push('Terms: '+bp.querySelector('#bsTerms').value);
+   var txt=bits.join(' · ');if(meta.textContent!==txt)meta.textContent=txt;
+   prev.style.borderTop=bp.querySelector('#bsTpl').value==='accent'?'6px solid #4f46e5':bp.querySelector('#bsTpl').value==='minimal'?'1px solid #ccc':'';}
+  ['#bsDoc','#bsStatus','#bsDue','#bsTerms','#bsTpl'].forEach(function(id){bp.querySelector(id).addEventListener('change',applyMeta);});
+  new MutationObserver(function(){applyMeta();}).observe($('invoicePreview'),{childList:true});
+ }
+
+ // Resume templates, cover letter, completeness
+ if(slug==='resume-builder'){
+  var rp=panel('Style, completeness & cover letter',
+   '<div class="row"><label>Style <select id="rsStyle"><option value="">Classic</option><option value="modern">Modern accent</option><option value="compact">Compact</option></select></label>'+
+   '<button class="btn secondary" type="button" id="rsCheck">Check completeness</button></div>'+
+   '<div class="meter" aria-hidden="true"><div id="rsMeter" style="width:0%"></div></div><p class="small" id="rsMsg" role="status"></p>'+
+   '<h3>Cover letter</h3><div class="row"><label>Job title <input type="text" id="clJob" placeholder="IT Support Officer"></label><label>Company <input type="text" id="clCo" placeholder="Company name"></label>'+
+   '<button class="btn secondary" type="button" id="clGen">Generate from resume</button><button class="btn secondary" type="button" id="clDl">Download cover letter.txt</button></div>'+
+   '<textarea id="clText" rows="10" style="width:100%" placeholder="Your cover letter will appear here — edit before sending."></textarea>');
+  function g(id){var e=document.getElementById(id);return e?e.value.trim():'';}
+  rp.querySelector('#rsStyle').onchange=function(){var p=document.getElementById('resumePreview');if(!p)return;
+   p.style.borderTop=this.value==='modern'?'6px solid #4f46e5':'';p.style.fontSize=this.value==='compact'?'0.92em':'';p.style.lineHeight=this.value==='compact'?'1.35':'';};
+  rp.querySelector('#rsCheck').onclick=function(){var checks=[['Name',g('name')],['Title',g('title')],['Email',g('email')],['Phone',g('phone')],['Summary',g('summary')],['Skills',g('skills')],['Experience',g('experience')],['Education',g('education')]];
+   var done=checks.filter(function(c){return c[1];}),missing=checks.filter(function(c){return !c[1];}).map(function(c){return c[0];});
+   var pct=Math.round(done.length/checks.length*100);rp.querySelector('#rsMeter').style.width=pct+'%';
+   rp.querySelector('#rsMsg').textContent='Completeness '+pct+'%'+(missing.length?' — missing: '+missing.join(', ')+'.':' — all key sections present ✓')+
+    (g('email')&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(g('email'))?' ⚠ Email format looks invalid.':'');};
+  rp.querySelector('#clGen').onclick=function(){var name=g('name')||'Your Name',job=rp.querySelector('#clJob').value.trim()||g('title')||'the role',
+    co=rp.querySelector('#clCo').value.trim()||'your organisation';
+   rp.querySelector('#clText').value='Dear Hiring Manager,\n\nI am writing to apply for '+job+' at '+co+'. '+
+    (g('summary')?g('summary')+' ':'')+'My key skills include '+(g('skills')?g('skills').split('\n').join(', '):'relevant experience for this role')+'.\n\n'+
+    (g('experience')?'In my recent experience:\n'+g('experience')+'\n\n':'')+
+    'I would welcome the opportunity to discuss how I can contribute to '+co+'. Thank you for your consideration.\n\nKind regards,\n'+name+
+    (g('phone')?'\n'+g('phone'):'')+(g('email')?'\n'+g('email'):'')+(g('location')?'\n'+g('location'):'');};
+  rp.querySelector('#clDl').onclick=function(){var t=rp.querySelector('#clText').value.trim();if(!t){rp.querySelector('#rsMsg').textContent='⚠ Generate the cover letter first.';return;}
+   window.downloadBlob(new Blob([t],{type:'text/plain'}),'cover-letter.txt');};
+ }
+});
+})();
