@@ -19,8 +19,13 @@
 <p class="sub" style="margin:0">Summarise, check sentiment, or try English ⇄ Nepali translation — free, no API key, no sign-up. Your text stays in this tab.</p>
 <figure class="tool-hero"><img class="tool-hero-picture" src="../assets/ai-assistant.svg" alt="Illustration of a free AI assistant chip with summary and English-Nepali translation bubbles" width="800" height="520"></figure>
 
+<div class="panel" role="note"><h2 style="margin-top:0">✨ Chrome Gemini Nano (desktop)</h2>
+<p id="nanoStatus" class="small" role="status" aria-live="polite">Checking whether this browser has Chrome's built-in Gemini Nano…</p>
+<p class="small">On supported <strong>desktop Chrome</strong>, summarise, rewrite and translation try Gemini Nano first — free, on-device, and no 286 MB / 600 MB+ model download from this site (Chrome may download its own Nano model the first time). <strong>Phones do not support Gemini Nano</strong>, and other browsers may not either — then the free downloadable models below are used instead. Nothing runs or downloads until you tap a button.</p>
+</div>
+
 <div class="panel" role="note"><h2 style="margin-top:0">⚠️ Before you tap an AI button</h2>
-<p class="small">Nothing downloads until you tap. Then open model files download from Hugging Face and run <strong>on your device</strong> with Transformers.js. First run can be slow, especially on phones:</p>
+<p class="small">If Gemini Nano is unavailable, nothing downloads until you tap. Then open model files download from Hugging Face and run <strong>on your device</strong> with Transformers.js. First run can be slow, especially on phones:</p>
 <ul class="small"><li><strong>Summarise (AI): about 286 MB</strong> — Wi-Fi recommended. Instant local summary below needs no download.</li>
 <li><strong>Sentiment (AI): about 67 MB</strong> — usually the lightest AI option.</li>
 <li><strong>Translate EN ⇄ Nepali (AI): very large, roughly 600 MB+</strong> — desktop + Wi-Fi only; may fail or run out of memory on phones. Translation quality is an attempt, not guaranteed.</li></ul>
@@ -30,12 +35,13 @@
 <textarea id="aiText" rows="9" placeholder="Paste an article, message or paragraph here...">Nepal is a Himalayan country known for Mount Everest, diverse cultures and warm hospitality. Kathmandu, its capital, mixes ancient temples with busy modern streets. Many Nepali families also live and work overseas, including a growing community in Australia, while staying closely connected to home through language, food and festivals.</textarea>
 <div class="row" style="flex-wrap:wrap;gap:8px;margin-top:12px">
 <button class="btn" id="localSummary" type="button">⚡ Instant local summary (no download)</button>
-<button class="btn secondary" id="aiSummary" type="button">🤖 AI summarise (~286 MB)</button>
+<button class="btn secondary" id="aiSummary" type="button">🤖 AI summarise (Nano first, else ~286 MB)</button>
+<button class="btn secondary" id="aiRewrite" type="button">✨ AI rewrite (Gemini Nano, desktop Chrome)</button>
 <button class="btn secondary" id="aiSentiment" type="button">😊 AI sentiment (~67 MB)</button>
 </div>
 <div class="row" style="flex-wrap:wrap;gap:8px;margin-top:8px;align-items:end">
 <div><label for="direction">Translation</label><select id="direction"><option value="en-ne">English → Nepali</option><option value="ne-en">Nepali → English</option></select></div>
-<button class="btn secondary" id="aiTranslate" type="button">🌐 AI translate EN ⇄ Nepali (600 MB+, desktop)</button>
+<button class="btn secondary" id="aiTranslate" type="button">🌐 AI translate EN ⇄ Nepali (Nano first, else 600 MB+)</button>
 <button class="btn secondary" id="clearText" type="button">Clear</button>
 </div>
 <p id="aiStatus" class="small" role="status" aria-live="polite" style="margin-top:14px">Ready. Instant local summary works offline; AI models load only on click.</p>
@@ -46,18 +52,18 @@
 </div>
 
 <section class="panel guide" aria-label="How to use AI Assistant"><h2>How to use the free AI Assistant</h2>
-<p>Browser AI for quick summaries, sentiment checks and English–Nepali translation attempts, without paying for an API.</p>
-<ol class="steps"><li>Paste your text.</li><li>Use instant local summary for speed, or tap an AI button and wait for the model download.</li><li>Check the result — small free models can make mistakes.</li><li>Copy or download the result.</li></ol>
+<p>Browser AI for quick summaries, rewrites (desktop Chrome Gemini Nano), sentiment checks and English–Nepali translation attempts, without paying for an API.</p>
+<ol class="steps"><li>Paste your text.</li><li>Check the Gemini Nano status at the top — desktop Chrome may already have it; phones do not support it.</li><li>Use instant local summary for speed, or tap an AI button — Nano runs first when available, otherwise wait for the free model download.</li><li>Check the result — small free models can make mistakes.</li><li>Copy or download the result.</li></ol>
 <p class="small">Fast, free browser tools. Your files stay on your device. No sign-up, no watermark, works on phone and computer.</p>
 <h2>AI Assistant — frequently asked questions</h2>
-<details class="faq-item"><summary>Is this AI really free?</summary><p>Yes. There is no API key, account or per-use charge. The open model files download from Hugging Face only when you tap an AI button, then run in your browser.</p></details><details class="faq-item"><summary>Does my text get uploaded?</summary><p>No. Model files come to your device; your text is processed locally and is not sent to an AI server. Google Analytics still counts page visits as explained in Privacy.</p></details><details class="faq-item"><summary>Why is the first AI run slow?</summary><p>Summarisation downloads about 286 MB, sentiment about 67 MB, and translation is much larger. Use Wi-Fi and a computer for translation. Later runs may use the browser cache.</p></details><details class="faq-item"><summary>What if the AI model fails?</summary><p>Summarise falls back to a local extractive summary instantly. Sentiment falls back to a simple word check. Translation has no fake fallback and will tell you if it cannot load.</p></details>
+<details class="faq-item"><summary>Is this AI really free?</summary><p>Yes. There is no API key, account or per-use charge. The open model files download from Hugging Face only when you tap an AI button, then run in your browser.</p></details><details class="faq-item"><summary>Does my text get uploaded?</summary><p>No. Model files come to your device; your text is processed locally and is not sent to an AI server. Google Analytics still counts page visits as explained in Privacy.</p></details><details class="faq-item"><summary>What is Gemini Nano here?</summary><p>Some desktop Chrome browsers include Google's Gemini Nano on-device model. This page detects the LanguageModel, Summarizer, Rewriter and Translator APIs and uses Nano first for summarise, rewrite and translation when available. Phones do not support Gemini Nano, so they use the free downloadable models instead.</p></details><details class="faq-item"><summary>Why is the first AI run slow?</summary><p>Without Gemini Nano, summarisation downloads about 286 MB, sentiment about 67 MB, and translation is much larger. Use Wi-Fi and a computer for translation. Later runs may use the browser cache. With Nano, Chrome may download its own model on first use.</p></details><details class="faq-item"><summary>What if the AI model fails?</summary><p>Summarise falls back to a local extractive summary instantly. Sentiment falls back to a simple word check. Translation has no fake fallback and will tell you if it cannot load.</p></details>
 </section>
 <section class="panel share-panel" aria-label="Share this tool"><h2>Share this tool</h2><p class="small">Know someone who needs a free AI Assistant? Send them this page — no sign-up, files stay on their device.</p>
 <div class="share-row"><button class="btn secondary" type="button" data-copy-link="https://harisapkota.com.np/tools/ai-assistant">🔗 Copy link</button>
 <a class="btn secondary" target="_blank" rel="noopener" href="https://wa.me/?text=Free%20AI%20Assistant%20%E2%80%94%20Fast%2C%20free%20browser%20tools.%20Your%20files%20stay%20on%20your%20device.%20https%3A%2F%2Fharisapkota.com.np%2Ftools%2Fai-assistant">WhatsApp</a>
 <a class="btn secondary" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fharisapkota.com.np%2Ftools%2Fai-assistant">Facebook</a>
 <a class="btn secondary" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=Free%20AI%20Assistant%20%E2%80%94%20Fast%2C%20free%20browser%20tools.%20Your%20files%20stay%20on%20your%20device.&amp;url=https%3A%2F%2Fharisapkota.com.np%2Ftools%2Fai-assistant">X</a></div></section>
-<script src="../app.js?v=saas1"></script>
+<script src="../app.js?v=remove4"></script>
 <script>
 (function(){
 var textEl=document.getElementById('aiText'),out=document.getElementById('aiOutput'),status=document.getElementById('aiStatus'),bar=document.getElementById('aiProgress');
@@ -85,6 +91,76 @@ function progress(p){
  if(p&&p.status==='progress'&&typeof p.progress==='number'){bar.value=Math.round(p.progress);setStatus('Downloading AI model… '+Math.round(p.progress)+'%'+(p.file?' — '+p.file:''));}
  else if(p&&p.status){setStatus('AI model: '+p.status+(p.file?' — '+p.file:''));}
 }
+/* ---- Chrome built-in AI (Gemini Nano) — desktop Chrome only, phones unsupported ---- */
+var nanoEl=document.getElementById('nanoStatus');
+function nanoApi(name){
+ if(typeof window[name]!=='undefined')return window[name];
+ if(window.ai&&window.ai[name.charAt(0).toLowerCase()+name.slice(1)])return window.ai[name.charAt(0).toLowerCase()+name.slice(1)];
+ return null;
+}
+async function nanoAvail(name,opts){
+ var api=nanoApi(name); if(!api||typeof api.availability!=='function')return 'unsupported';
+ try{return await api.availability(opts);}catch(e){console.warn(name+' availability',e);return 'unavailable';}
+}
+function nanoUsable(a){return a==='available'||a==='downloadable'||a==='downloading';}
+function nanoMonitor(label){
+ return function(m){
+  if(m&&typeof m.addEventListener==='function')m.addEventListener('downloadprogress',function(e){
+   bar.style.display='block';
+   if(e&&typeof e.loaded==='number'){var pct=e.loaded<=1?Math.round(e.loaded*100):Math.round(e.loaded);bar.value=pct;setStatus('Chrome is downloading Gemini Nano ('+label+')… '+pct+'%');}
+  });
+ };
+}
+async function checkNano(){
+ var parts=[];
+ var lm=await nanoAvail('LanguageModel');
+ var sum=await nanoAvail('Summarizer');
+ var rw=await nanoAvail('Rewriter');
+ var trEnNe=await nanoAvail('Translator',{sourceLanguage:'en',targetLanguage:'ne'});
+ var trNeEn=await nanoAvail('Translator',{sourceLanguage:'ne',targetLanguage:'en'});
+ function label(n,a){return n+': '+(a==='unsupported'?'not in this browser':a);}
+ parts.push(label('LanguageModel',lm),label('Summarizer',sum),label('Rewriter',rw),label('Translator EN→Nepali',trEnNe),label('Translator Nepali→EN',trNeEn));
+ var any=nanoUsable(lm)||nanoUsable(sum)||nanoUsable(rw)||nanoUsable(trEnNe)||nanoUsable(trNeEn);
+ var mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent||'');
+ nanoEl.textContent=(any?'✅ Gemini Nano detected — summarise/rewrite/translate will try it first. ':'ℹ️ Gemini Nano not available in this browser'+(mobile?' (phones are not supported — use desktop Chrome for Nano)':'')+' — the free downloadable models below will be used instead. ')+parts.join(' · ')+'. “downloadable” means Chrome downloads Nano on first tap.';
+ return {lm:lm,sum:sum,rw:rw,trEnNe:trEnNe,trNeEn:trNeEn};
+}
+async function nanoPrompt(system,user){
+ var api=nanoApi('LanguageModel'); if(!api)return null;
+ if(!nanoUsable(await nanoAvail('LanguageModel')))return null;
+ setStatus('Using Chrome Gemini Nano on your device…');
+ var session=await api.create({initialPrompts:[{role:'system',content:system}],monitor:nanoMonitor('LanguageModel')});
+ try{return await session.prompt(user);}finally{if(session&&session.destroy)session.destroy();}
+}
+async function nanoSummarise(t){
+ var api=nanoApi('Summarizer');
+ if(api&&nanoUsable(await nanoAvail('Summarizer'))){
+  setStatus('Using Chrome Gemini Nano Summarizer on your device…');
+  var s=await api.create({type:'tldr',format:'plain-text',length:'medium',monitor:nanoMonitor('Summarizer')});
+  try{return await s.summarize(t.slice(0,12000),{context:'Summarise faithfully for a general reader.'});}
+  finally{if(s&&s.destroy)s.destroy();}
+ }
+ return nanoPrompt('You summarise text faithfully and concisely. Do not invent facts.','Summarise this text in a short paragraph:\n\n'+t.slice(0,12000));
+}
+async function nanoRewrite(t){
+ var api=nanoApi('Rewriter');
+ if(api&&nanoUsable(await nanoAvail('Rewriter'))){
+  setStatus('Using Chrome Gemini Nano Rewriter on your device…');
+  var r=await api.create({tone:'as-is',format:'as-is',length:'as-is',monitor:nanoMonitor('Rewriter')});
+  try{return await r.rewrite(t.slice(0,8000),{context:'Rewrite clearly, keep the same language and meaning, fix grammar.'});}
+  finally{if(r&&r.destroy)r.destroy();}
+ }
+ return nanoPrompt('You rewrite text clearly, preserving language, meaning and facts. Fix grammar. Output only the rewritten text.','Rewrite this text:\n\n'+t.slice(0,8000));
+}
+async function nanoTranslate(t,dir){
+ var api=nanoApi('Translator'); if(!api)return null;
+ var opts=dir==='en-ne'?{sourceLanguage:'en',targetLanguage:'ne'}:{sourceLanguage:'ne',targetLanguage:'en'};
+ if(!nanoUsable(await nanoAvail('Translator',opts)))return null;
+ setStatus('Using Chrome Gemini Nano Translator on your device…');
+ var tr=await api.create(Object.assign({},opts,{monitor:nanoMonitor('Translator')}));
+ try{return await tr.translate(t.slice(0,8000));}
+ finally{if(tr&&tr.destroy)tr.destroy();}
+}
 function loadLib(){
  if(!libPromise)libPromise=import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3');
  return libPromise;
@@ -105,12 +181,19 @@ async function run(kind){
  busy=true;
  try{
   if(kind==='summary'){
+   try{var nanoSum=await nanoSummarise(t);if(nanoSum&&String(nanoSum).trim()){setOut(String(nanoSum).trim());setStatus('Done ✓ Gemini Nano summary created on your device in Chrome. Check it before using.');return;}}
+   catch(e){console.warn('Gemini Nano summarise failed, falling back',e);setStatus('Gemini Nano could not run here — falling back to the free downloadable model…');}
    if(t.split(/\s+/).length<35){setOut(extractive(t));setStatus('Text is short, so instant local summary was used instead of downloading 286 MB.');return;}
    var summarizer=await getPipe('summary','summarization','Xenova/distilbart-cnn-6-6');
    setStatus('AI is summarising on your device…');
    var r=await summarizer(t.slice(0,3500),{max_length:90,min_length:25});
    setOut((r&&r[0]&&r[0].summary_text)||extractive(t));
    setStatus('Done ✓ AI summary created on your device. Check it before using.');
+  }else if(kind==='rewrite'){
+   var nanoRw=null;
+   try{nanoRw=await nanoRewrite(t);}catch(e){console.warn('Gemini Nano rewrite failed',e);}
+   if(nanoRw&&String(nanoRw).trim()){setOut(String(nanoRw).trim());setStatus('Done ✓ Gemini Nano rewrite created on your device in Chrome. Check meaning before sending.');}
+   else{setOut('');setStatus('Rewrite needs Chrome Gemini Nano (desktop Chrome). It is not available in this browser — phones are not supported. No fake rewrite was produced; summarise and sentiment still work below.');}
   }else if(kind==='sentiment'){
    var classifier=await getPipe('sentiment','sentiment-analysis','Xenova/distilbert-base-uncased-finetuned-sst-2-english');
    setStatus('AI is checking sentiment on your device…');
@@ -119,6 +202,8 @@ async function run(kind){
    setStatus('Done ✓ AI sentiment created on your device.');
   }else if(kind==='translate'){
    var dir=document.getElementById('direction').value;
+   try{var nanoTr=await nanoTranslate(t,dir);if(nanoTr&&String(nanoTr).trim()){setOut(String(nanoTr).trim());setStatus('Done ✓ Gemini Nano translation created on your device in Chrome. Check meaning before sending.');return;}}
+   catch(e){console.warn('Gemini Nano translate failed, falling back',e);setStatus('Gemini Nano translation could not run here — falling back to the free downloadable model…');}
    var translator=await getPipe('translate','translation','Xenova/nllb-200-distilled-600M');
    setStatus('AI is translating on your device… this can take a while.');
    var opts=dir==='en-ne'?{src_lang:'eng_Latn',tgt_lang:'npi_Deva'}:{src_lang:'npi_Deva',tgt_lang:'eng_Latn'};
@@ -129,12 +214,15 @@ async function run(kind){
  }catch(e){
   console.error(e);
   if(kind==='summary'){setOut(extractive(t));setStatus('AI model could not load/run here, so instant local extractive summary was used instead.');}
+  else if(kind==='rewrite'){setOut('');setStatus('Gemini Nano rewrite could not run in this browser. Try desktop Chrome. No fake rewrite was produced.');}
   else if(kind==='sentiment'){setOut(localSentiment(t));setStatus('AI model could not load/run here, so a simple local word check was used instead.');}
   else{setOut('');setStatus('Translation model could not load/run on this device/browser. Try desktop + Wi-Fi, or a shorter text. No fake translation was produced.');}
  }finally{busy=false;setTimeout(function(){bar.style.display='none';},600);}
 }
 document.getElementById('localSummary').onclick=function(){run('local');};
 document.getElementById('aiSummary').onclick=function(){run('summary');};
+document.getElementById('aiRewrite').onclick=function(){run('rewrite');};
+checkNano();
 document.getElementById('aiSentiment').onclick=function(){run('sentiment');};
 document.getElementById('aiTranslate').onclick=function(){run('translate');};
 document.getElementById('clearText').onclick=function(){textEl.value='';setOut('');setStatus('Cleared.');textEl.focus();};
