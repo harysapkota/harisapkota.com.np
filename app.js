@@ -63,6 +63,7 @@ var TOOLS=[
  {slug:'colour-palette',name:'Colour Palette from Photo',cat:'PDF & Image',desc:'HEX colour palette from any photo',isNew:true},
  {slug:'pdf-editor',name:'PDF Editor',cat:'PDF & Image',desc:'Add text, draw, highlight and sign PDFs',isNew:true},
  {slug:'pdf-compressor',name:'PDF Compressor',cat:'PDF & Image',desc:'Shrink PDFs for email and forms',isNew:true},
+ {slug:'file-compressor',name:'Smart File Compressor',cat:'PDF & Image',desc:'Images, PDFs and mixed files to exact KB, no upload',isNew:true},
  {slug:'nepali-calendar',name:'Nepali Calendar 2083',cat:'Calculators',desc:'BS patro with AD dates, today highlighted',isNew:true},
  {slug:'image-to-webp',name:'Image to WebP Converter',cat:'PDF & Image',desc:'Convert JPG/PNG to smaller WebP',isNew:true},
  {slug:'passport-photo',name:'Passport Photo Maker',cat:'PDF & Image',desc:'Nepal, DV Lottery, AU and Loksewa photos under 300 KB',isNew:true},
@@ -206,8 +207,9 @@ document.addEventListener('DOMContentLoaded',function(){
   if(pdfs.length){opts.push(['pdf-splitter','✂️ Split / extract pages from this PDF']);
    opts.push(['pdf-editor','✏️ Edit / sign this PDF']);
    opts.push(['pdf-to-image','🖼 Convert PDF pages to images']);
+   opts.push(['file-compressor','🗜 Compress PDF to exact KB']);
    opts.push(['pdf-merger','🧩 Merge PDFs'+(pdfs.length>1?' ('+pdfs.length+' files)':'')]);}
-  if(imgs.length){opts.push(['image-compressor','🗜 Compress image']);
+  if(imgs.length){opts.push(['file-compressor','🗜 Compress to exact KB']);opts.push(['image-compressor','🗜 Compress image']);
    opts.push(['image-resizer','📐 Resize image']);opts.push(['images-to-pdf','🖼 Turn images into a PDF']);
    opts.push(['colour-palette','🎨 Get colour palette']);}
   if(texts.length&&!pdfs.length&&!imgs.length){
@@ -282,7 +284,7 @@ ready(function(){
   c.addEventListener('change',function(){saved[c.id]=c.type==='checkbox'?c.checked:c.value;
    try{localStorage.setItem(key,JSON.stringify(saved));}catch(e){}});});
  /* Nepali toggle on tool pages */
- var H1={'pdf-merger':'PDF मर्जर','pdf-splitter':'PDF स्प्लिटर','pdf-editor':'PDF सम्पादक','images-to-pdf':'फोटोबाट PDF','image-compressor':'फोटो कम्प्रेसर','image-resizer':'फोटो साइज परिवर्तन','qr-code':'QR कोड बनाउने','text-cleaner':'पाठ सफा गर्ने','password-generator':'पासवर्ड बनाउने','nepali-date-converter':'नेपाली मिति परिवर्तन','pdf-to-image':'PDF बाट फोटो','colour-palette':'रङ प्यालेट','pdf-compressor':'PDF कम्प्रेसर','nepali-calendar':'नेपाली पात्रो २०८३','image-to-webp':'फोटो WebP मा','passport-photo':'पार्सपोर्ट फोटो','invoice-maker':'बिल / Invoice Maker','resume-builder':'रिज्युमे बनाउने','ai-assistant':'AI सहायक'};
+ var H1={'pdf-merger':'PDF मर्जर','pdf-splitter':'PDF स्प्लिटर','pdf-editor':'PDF सम्पादक','images-to-pdf':'फोटोबाट PDF','image-compressor':'फोटो कम्प्रेसर','image-resizer':'फोटो साइज परिवर्तन','qr-code':'QR कोड बनाउने','text-cleaner':'पाठ सफा गर्ने','password-generator':'पासवर्ड बनाउने','nepali-date-converter':'नेपाली मिति परिवर्तन','pdf-to-image':'PDF बाट फोटो','colour-palette':'रङ प्यालेट','pdf-compressor':'PDF कम्प्रेसर','file-compressor':'फाइल कम्प्रेसर','nepali-calendar':'नेपाली पात्रो २०८३','image-to-webp':'फोटो WebP मा','passport-photo':'पार्सपोर्ट फोटो','invoice-maker':'बिल / Invoice Maker','resume-builder':'रिज्युमे बनाउने','ai-assistant':'AI सहायक'};
  var NAV={'All Tools':'सबै उपकरण','PDF & Image':'PDF र फोटो','Text':'पाठ','Generators':'जेनेरेटर','Privacy':'गोपनीयता'};
  var slug=(location.pathname.split('/').pop()||'').replace('.html','');
  var h1=document.querySelector('h1'), h1en=h1?h1.textContent.trim():'';
@@ -361,7 +363,7 @@ function ready(fn){if(document.readyState!=='loading')fn();else document.addEven
 ready(function(){
  var m=location.pathname.match(/\/tools\/([a-z0-9-]+)/); if(!m) return;
  var slug=m[1];
- var RELATED={'pdf-merger':['pdf-splitter','pdf-compressor','pdf-editor'],'pdf-splitter':['pdf-merger','pdf-compressor','pdf-to-image'],'pdf-editor':['pdf-splitter','pdf-compressor','pdf-to-image'],'images-to-pdf':['pdf-compressor','pdf-editor','image-compressor'],'pdf-to-image':['pdf-editor','image-compressor','image-resizer'],'pdf-compressor':['pdf-merger','pdf-editor','images-to-pdf'],'image-compressor':['image-resizer','image-to-webp','images-to-pdf'],'image-resizer':['image-compressor','passport-photo','image-to-webp'],'image-to-webp':['image-compressor','colour-palette','image-resizer'],'colour-palette':['image-compressor','qr-code'],'passport-photo':['image-compressor','image-resizer'],'invoice-maker':['pdf-editor','qr-code','resume-builder'],'resume-builder':['invoice-maker','ai-assistant','text-cleaner'],'nepali-date-converter':['nepali-calendar'],'nepali-calendar':['nepali-date-converter'],'qr-code':['invoice-maker','password-generator'],'password-generator':['qr-code','invoice-maker'],'text-cleaner':['resume-builder','ai-assistant'],'ai-assistant':['text-cleaner','resume-builder'],};
+ var RELATED={'pdf-merger':['pdf-splitter','pdf-compressor','pdf-editor'],'pdf-splitter':['pdf-merger','pdf-compressor','pdf-to-image'],'pdf-editor':['pdf-splitter','pdf-compressor','pdf-to-image'],'images-to-pdf':['pdf-compressor','pdf-editor','image-compressor'],'pdf-to-image':['pdf-editor','image-compressor','image-resizer'],'pdf-compressor':['file-compressor','pdf-merger','pdf-editor'],'file-compressor':['pdf-compressor','image-compressor','images-to-pdf'],'image-compressor':['file-compressor','image-resizer','image-to-webp'],'image-resizer':['image-compressor','passport-photo','image-to-webp'],'image-to-webp':['image-compressor','colour-palette','image-resizer'],'colour-palette':['image-compressor','qr-code'],'passport-photo':['image-compressor','image-resizer'],'invoice-maker':['pdf-editor','qr-code','resume-builder'],'resume-builder':['invoice-maker','ai-assistant','text-cleaner'],'nepali-date-converter':['nepali-calendar'],'nepali-calendar':['nepali-date-converter'],'qr-code':['invoice-maker','password-generator'],'password-generator':['qr-code','invoice-maker'],'text-cleaner':['resume-builder','ai-assistant'],'ai-assistant':['text-cleaner','resume-builder'],};
  var names={}; (window.HARI_TOOLS||[]).forEach(function(t){names[t.slug]=t.name;});
  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
  function ls(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}}
@@ -378,7 +380,7 @@ ready(function(){
  var favs=ls('favourites',[]); var isFav=favs.indexOf(slug)>-1;
  var rel=(RELATED[slug]||[]).map(function(s){return '<a href="'+s+'.html">'+esc(names[s]||s)+' →</a>';}).join('');
  var sess=[];try{sess=JSON.parse(sessionStorage.getItem('session-files')||'[]');}catch(x){}
- var wp=panel('Continue your workflow','<p class="small">Move between related tools — files stay on your device. Press <kbd>Ctrl/⌘ K</kbd> to search all 19 tools.</p><div class="workflow-chips">'+rel+'</div>'+
+ var wp=panel('Continue your workflow','<p class="small">Move between related tools — files stay on your device. Press <kbd>Ctrl/⌘ K</kbd> to search all 20 tools.</p><div class="workflow-chips">'+rel+'</div>'+
   '<div class="row"><button class="btn secondary" type="button" id="favToggle">'+(isFav?'★ Favourited':'☆ Add to favourites')+'</button></div>'+
   (sess.length?'<p class="small"><strong>Files this session:</strong> '+esc(sess.join(', '))+'</p>':''));
  wp.querySelector('#favToggle').onclick=function(){var f=ls('favourites',[]);var i=f.indexOf(slug);
@@ -543,7 +545,7 @@ ready(function(){
   var hp=panel('Shortcuts & history','<p class="small"><kbd>Ctrl/⌘ K</kbd> search tools · <kbd>Alt H</kbd> home · <kbd>?</kbd> help. Recent tools: '+
    hist.filter(function(h){return (window.HARI_TOOLS||[]).some(function(t){return t.slug===h.slug;});}).slice(0,6).map(function(h){return '<a href="'+h.slug+'.html">'+esc(h.slug)+'</a>';}).join(' · ')+'</p>'+
    '<div class="row"><label>Send a file to another tool <input type="file" id="advHandoffFile"></label>'+
-   '<select id="advHandoffDest" aria-label="Destination tool"><option value="image-compressor">Image Compressor</option><option value="image-resizer">Image Resizer</option><option value="images-to-pdf">Images to PDF</option><option value="pdf-compressor">PDF Compressor</option><option value="pdf-editor">PDF Editor</option><option value="pdf-merger">PDF Merger</option><option value="pdf-splitter">PDF Splitter</option><option value="pdf-to-image">PDF to Image</option></select>'+
+   '<select id="advHandoffDest" aria-label="Destination tool"><option value="image-compressor">Image Compressor</option><option value="image-resizer">Image Resizer</option><option value="images-to-pdf">Images to PDF</option><option value="pdf-compressor">PDF Compressor</option><option value="file-compressor">Smart File Compressor</option><option value="pdf-editor">PDF Editor</option><option value="pdf-merger">PDF Merger</option><option value="pdf-splitter">PDF Splitter</option><option value="pdf-to-image">PDF to Image</option></select>'+
    '<button class="btn secondary" type="button" id="advHandoffGo">Send →</button></div>'+
    '<p class="small" id="advHandoffMsg" role="status">File is handed over inside this browser session only — never uploaded.</p>');
   hp.querySelector('#advHandoffGo').onclick=function(){
