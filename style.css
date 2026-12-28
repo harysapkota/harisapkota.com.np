@@ -251,3 +251,8 @@ input,select,textarea{background:var(--ds-surface);color:var(--ds-ink);border:1p
 .ba-compare .ba-top{position:absolute;inset:0;overflow:hidden}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{.upgrade-panel,.bottom-nav,.top{display:none!important}}
+
+/* Advanced upgrade 28 Dec */
+.adv-panel canvas{margin:10px 0;background:var(--surface,#fff)}
+.adv-panel kbd{background:rgba(127,127,127,.18);border:1px solid rgba(127,127,127,.35);border-bottom-width:2px;border-radius:6px;padding:1px 6px;font-size:.85em}
+@media print{.adv-panel,.upgrade-panel{display:none!important}}

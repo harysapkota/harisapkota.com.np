@@ -523,3 +523,206 @@ ready(function(){
  }
 });
 })();
+
+/* ===== Advanced upgrade 28 Dec 2026: OCR export, image edit, ATS, age, quality, QR, shortcuts, handoff ===== */
+(function(){
+function ready(fn){if(document.readyState!=='loading')fn();else document.addEventListener('DOMContentLoaded',fn);}
+ready(function(){
+ var m=location.pathname.match(/\/tools\/([a-z0-9-]+)/); var slug=m?m[1]:'';
+ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+ function panel(title,html){var s=document.createElement('section');s.className='panel upgrade-panel adv-panel no-print';s.innerHTML='<h2>'+title+'</h2>'+html;
+  var guide=document.querySelector('.guide,.share-panel');var main=document.querySelector('main')||document.body;
+  if(guide&&guide.parentNode)guide.parentNode.insertBefore(s,guide);else main.appendChild(s);return s;}
+ function ls(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}}
+ function setLs(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+
+ /* Global: tooltips + shortcuts + history */
+ document.querySelectorAll('button.btn,a.btn').forEach(function(b){if(!b.title)b.title=b.textContent.trim();});
+ var hist=ls('toolHistory',[]);
+ if(slug){hist=hist.filter(function(h){return h.slug!==slug;});hist.unshift({slug:slug,at:Date.now()});setLs('toolHistory',hist.slice(0,12));}
+ document.addEventListener('keydown',function(e){
+  if(e.altKey&&e.key.toLowerCase()==='h'){e.preventDefault();location.href=slug?'../index.html':'index.html';}
+  if(e.key==='?'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){
+   if(window.toast)window.toast('Shortcuts: Ctrl/⌘K search · Alt+H home · ? help');}
+ });
+ if(slug){
+  var hp=panel('Shortcuts & history','<p class="small"><kbd>Ctrl/⌘ K</kbd> search tools · <kbd>Alt H</kbd> home · <kbd>?</kbd> help. Recent tools: '+
+   hist.slice(0,6).map(function(h){return '<a href="'+h.slug+'.html">'+esc(h.slug)+'</a>';}).join(' · ')+'</p>'+
+   '<div class="row"><label>Send a file to another tool <input type="file" id="advHandoffFile"></label>'+
+   '<select id="advHandoffDest" aria-label="Destination tool"><option value="ocr">OCR</option><option value="image-compressor">Image Compressor</option><option value="image-resizer">Image Resizer</option><option value="images-to-pdf">Images to PDF</option><option value="pdf-compressor">PDF Compressor</option><option value="pdf-editor">PDF Editor</option><option value="pdf-merger">PDF Merger</option><option value="pdf-splitter">PDF Splitter</option><option value="pdf-to-image">PDF to Image</option></select>'+
+   '<button class="btn secondary" type="button" id="advHandoffGo">Send →</button></div>'+
+   '<p class="small" id="advHandoffMsg" role="status">File is handed over inside this browser session only — never uploaded.</p>');
+  hp.querySelector('#advHandoffGo').onclick=function(){
+   var f=hp.querySelector('#advHandoffFile').files[0],dest=hp.querySelector('#advHandoffDest').value;
+   if(!f){hp.querySelector('#advHandoffMsg').textContent='⚠ Choose a file first.';return;}
+   var req=indexedDB.open('hari-tools',1);
+   req.onupgradeneeded=function(){req.result.createObjectStore('pending');};
+   req.onsuccess=function(){var db=req.result,tx=db.transaction('pending','readwrite');
+    tx.objectStore('pending').put([f],'files');
+    tx.oncomplete=function(){location.href=dest+'.html';};
+    tx.onerror=function(){hp.querySelector('#advHandoffMsg').textContent='⚠ Handoff failed in this browser — open the tool and choose the file there.';};};
+   req.onerror=function(){hp.querySelector('#advHandoffMsg').textContent='⚠ Handoff unavailable in this browser.';};
+  };
+ }
+
+ /* OCR: CSV / Excel / confidence */
+ if(slug==='ocr'){
+  var op=panel('Export as spreadsheet & confidence',
+   '<p class="small" id="ocrConf" role="status">Run OCR above — average confidence will appear here when available.</p>'+
+   '<div class="row"><button class="btn secondary" type="button" id="ocrCsv">Download CSV</button>'+
+   '<button class="btn secondary" type="button" id="ocrXls">Download Excel (.xls)</button></div>'+
+   '<p class="small">Rows = lines; columns split on tabs or 2+ spaces (table-like text). English OCR only — Nepali/Devanagari OCR is not reliable in this free browser engine, so it is not claimed. Always proofread.</p>');
+  function rows(){var t=(document.getElementById('result')||{}).value||'';
+   return t.split(/\n/).filter(function(l){return l.trim();}).map(function(l){return l.trim().split(/\t|\s{2,}/);});}
+  function csvCell(c){return '"'+String(c).replace(/"/g,'""')+'"';}
+  op.querySelector('#ocrCsv').onclick=function(){var r=rows();if(!r.length){op.querySelector('#ocrConf').textContent='⚠ No OCR text yet.';return;}
+   window.downloadBlob(new Blob(['\ufeff'+r.map(function(row){return row.map(csvCell).join(',');}).join('\r\n')],{type:'text/csv'}),'ocr-text.csv');};
+  op.querySelector('#ocrXls').onclick=function(){var r=rows();if(!r.length){op.querySelector('#ocrConf').textContent='⚠ No OCR text yet.';return;}
+   var html='<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"></head><body><table>'+
+    r.map(function(row){return '<tr>'+row.map(function(c){return '<td>'+esc(c)+'</td>';}).join('')+'</tr>';}).join('')+'</table></body></html>';
+   window.downloadBlob(new Blob([html],{type:'application/vnd.ms-excel'}),'ocr-text.xls');};
+  setInterval(function(){if(window.__ocrConfidence!=null){
+   op.querySelector('#ocrConf').textContent='Average OCR confidence: '+Math.round(window.__ocrConfidence)+'%'+
+    (window.__ocrConfidence<70?' — low, check carefully / retake straighter in better light.':' — still proofread names and numbers.');}},800);
+ }
+
+ /* Image crop / rotate / enhance */
+ if(['image-compressor','image-resizer','image-to-webp','passport-photo','colour-palette'].indexOf(slug)>-1){
+  var ip=panel('Crop, rotate & enhance',
+   '<div class="row"><label>Image <input type="file" id="ieFile" accept="image/*"></label>'+
+   '<button class="btn secondary" type="button" id="ieRot">Rotate 90°</button>'+
+   '<button class="btn secondary" type="button" id="ieFlip">Flip horizontal</button></div>'+
+   '<div class="row"><label>Crop <select id="ieCrop"><option value="none">No crop</option><option value="1">Square 1:1 (centre)</option><option value="1.777">16:9 (centre)</option><option value="1.333">4:3 (centre)</option><option value="0.8">4:5 portrait (centre)</option></select></label>'+
+   '<label>Brightness <input type="range" id="ieB" min="50" max="150" value="100"></label>'+
+   '<label>Contrast <input type="range" id="ieC" min="50" max="150" value="100"></label>'+
+   '<label>Saturation <input type="range" id="ieS" min="0" max="200" value="100"></label></div>'+
+   '<canvas id="ieCanvas" style="max-width:100%;height:auto;border-radius:12px"></canvas>'+
+   '<div class="row"><button class="btn" type="button" id="ieDlPng">Download PNG</button><button class="btn secondary" type="button" id="ieDlJpg">Download JPG</button></div>'+
+   '<p class="small" id="ieMsg" role="status">Background removal is not included — free browser models are heavy and unreliable on phones; use a plain background (see Passport Photo guidance).</p>');
+  var img=null,rot=0,flip=false;
+  function draw(){if(!img)return;var cv=ip.querySelector('#ieCanvas'),ctx=cv.getContext('2d');
+   var sw=img.naturalWidth,sh=img.naturalHeight,crop=ip.querySelector('#ieCrop').value;
+   if(crop!=='none'){var r=parseFloat(crop);if(sw/sh>r)sw=Math.round(sh*r);else sh=Math.round(sw/r);}
+   var sx=(img.naturalWidth-sw)/2,sy=(img.naturalHeight-sh)/2;
+   var swap=rot%180!==0;cv.width=swap?sh:sw;cv.height=swap?sw:sh;
+   ctx.save();ctx.filter='brightness('+ip.querySelector('#ieB').value+'%) contrast('+ip.querySelector('#ieC').value+'%) saturate('+ip.querySelector('#ieS').value+'%)';
+   ctx.translate(cv.width/2,cv.height/2);ctx.rotate(rot*Math.PI/180);ctx.scale(flip?-1:1,1);
+   ctx.drawImage(img,sx,sy,sw,sh,-sw/2,-sh/2,sw,sh);ctx.restore();
+   ip.querySelector('#ieMsg').textContent='Output '+cv.width+'×'+cv.height+' px — processed on your device.';}
+  ip.querySelector('#ieFile').onchange=function(){var f=this.files[0];if(!f)return;
+   var url=URL.createObjectURL(f),im=new Image();
+   im.onload=function(){img=im;rot=0;flip=false;draw();};im.onerror=function(){ip.querySelector('#ieMsg').textContent='⚠ Could not read that image.';};
+   im.src=url;};
+  ip.querySelector('#ieRot').onclick=function(){rot=(rot+90)%360;draw();};
+  ip.querySelector('#ieFlip').onclick=function(){flip=!flip;draw();};
+  ['ieCrop','ieB','ieC','ieS'].forEach(function(id){ip.querySelector('#'+id).addEventListener('input',draw);});
+  function dl(type,name){if(!img){ip.querySelector('#ieMsg').textContent='⚠ Choose an image first.';return;}
+   ip.querySelector('#ieCanvas').toBlob(function(b){window.downloadBlob(b,name);},type,0.92);}
+  ip.querySelector('#ieDlPng').onclick=function(){dl('image/png','edited-image.png');};
+  ip.querySelector('#ieDlJpg').onclick=function(){dl('image/jpeg','edited-image.jpg');};
+ }
+
+ /* Resume ATS keywords + Word export + versions */
+ if(slug==='resume-builder'){
+  var rp=panel('ATS keyword check, Word export & versions',
+   '<label>Paste the job description<textarea id="atsJd" rows="6" style="width:100%" placeholder="Paste job ad text here — analysed only on your device"></textarea></label>'+
+   '<div class="row"><button class="btn secondary" type="button" id="atsGo">Analyse keywords</button>'+
+   '<button class="btn secondary" type="button" id="rsDoc">Download Word (.doc)</button></div>'+
+   '<p class="small" id="atsMsg" role="status">Keyword match is a guide only — no tool can guarantee ATS or hiring outcomes. Only add keywords that are true for you.</p>'+
+   '<div class="row"><label>Version name <input type="text" id="rsVerName" placeholder="e.g. IT Support v2"></label>'+
+   '<button class="btn secondary" type="button" id="rsVerSave">Save version</button>'+
+   '<select id="rsVerList" aria-label="Saved versions"></select>'+
+   '<button class="btn secondary" type="button" id="rsVerLoad">Load</button>'+
+   '<button class="btn secondary" type="button" id="rsVerDel">Delete</button></div>');
+  var FIELDS=['template','name','title','email','phone','location','rights','summary','skills','experience','education','certs','refs'];
+  function g(id){var e=document.getElementById(id);return e?e.value:'';}
+  function resumeText(){return FIELDS.map(g).join(' ').toLowerCase();}
+  var STOP='the and for with you your our are will this that from have has who can all any per job role work team years year experience skills ability including required requirements responsibilities candidate successful ideal strong excellent good using use used within across business support service services'.split(' ');
+  rp.querySelector('#atsGo').onclick=function(){
+   var jd=rp.querySelector('#atsJd').value.toLowerCase();
+   if(jd.trim().length<80){rp.querySelector('#atsMsg').textContent='⚠ Paste a fuller job description first.';return;}
+   var freq={};(jd.match(/[a-z][a-z0-9+#.-]{2,}/g)||[]).forEach(function(w){if(STOP.indexOf(w)<0)freq[w]=(freq[w]||0)+1;});
+   var keys=Object.keys(freq).sort(function(a,b){return freq[b]-freq[a];}).slice(0,30);
+   var rt=resumeText(),hit=keys.filter(function(k){return rt.indexOf(k)>-1;}),miss=keys.filter(function(k){return rt.indexOf(k)<0;});
+   rp.querySelector('#atsMsg').innerHTML='Keyword match <strong>'+Math.round(hit.length/keys.length*100)+'%</strong> ('+hit.length+'/'+keys.length+' top terms).'+
+    '<br>Present: '+esc(hit.join(', ')||'none')+'<br>Missing (add only if true): '+esc(miss.join(', ')||'none');};
+  rp.querySelector('#rsDoc').onclick=function(){
+   var prev=document.getElementById('resumePreview');
+   var body=prev?prev.innerHTML:'<p>'+esc(resumeText())+'</p>';
+   var html='<html xmlns:o="urn:schemas-microsoft-com:office:office"><head><meta charset="utf-8"><style>body{font-family:Calibri,Arial,sans-serif}</style></head><body>'+body+'</body></html>';
+   window.downloadBlob(new Blob([html],{type:'application/msword'}),(g('name')||'resume').replace(/\s+/g,'-')+'.doc');
+   rp.querySelector('#atsMsg').textContent='Word (.doc) downloaded — opens in Word/Google Docs. Print / Save PDF above remains the cleanest ATS copy.';};
+  function refreshVers(){var v=ls('resumeVersions',{}),sel=rp.querySelector('#rsVerList');
+   sel.innerHTML=Object.keys(v).map(function(k){return '<option>'+esc(k)+'</option>';}).join('')||'<option value="">No versions saved</option>';}
+  refreshVers();
+  rp.querySelector('#rsVerSave').onclick=function(){var name=rp.querySelector('#rsVerName').value.trim();
+   if(!name){rp.querySelector('#atsMsg').textContent='⚠ Give the version a name first.';return;}
+   var v=ls('resumeVersions',{}),snap={};FIELDS.forEach(function(f){snap[f]=g(f);});v[name]=snap;setLs('resumeVersions',v);refreshVers();
+   rp.querySelector('#atsMsg').textContent='Version “'+name+'” saved in this browser only.';};
+  rp.querySelector('#rsVerLoad').onclick=function(){var name=rp.querySelector('#rsVerList').value,v=ls('resumeVersions',{})[name];
+   if(!v)return;FIELDS.forEach(function(f){var e=document.getElementById(f);if(e){e.value=v[f]||'';e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));}});
+   rp.querySelector('#atsMsg').textContent='Version “'+name+'” loaded.';};
+  rp.querySelector('#rsVerDel').onclick=function(){var name=rp.querySelector('#rsVerList').value,v=ls('resumeVersions',{});
+   delete v[name];setLs('resumeVersions',v);refreshVers();};
+ }
+
+ /* Calendar age + print */
+ if(slug==='nepali-calendar'||slug==='nepali-date-converter'){
+  var cp=panel('Age calculator & print',
+   '<div class="row"><label>Date of birth (AD) <input type="date" id="ageDob"></label>'+
+   '<button class="btn secondary" type="button" id="ageGo">Calculate age</button>'+
+   '<button class="btn secondary" type="button" id="calPrint">Print calendar</button></div>'+
+   '<p class="small" id="ageMsg" role="status"></p>');
+  cp.querySelector('#ageGo').onclick=function(){var v=cp.querySelector('#ageDob').value,el=cp.querySelector('#ageMsg');
+   if(!v){el.textContent='⚠ Pick your date of birth.';return;}
+   var dob=new Date(v+'T00:00:00'),now=new Date();
+   if(dob>now){el.textContent='⚠ Date of birth is in the future.';return;}
+   var y=now.getFullYear()-dob.getFullYear(),mo=now.getMonth()-dob.getMonth(),d=now.getDate()-dob.getDate();
+   if(d<0){mo--;d+=new Date(now.getFullYear(),now.getMonth(),0).getDate();}
+   if(mo<0){y--;mo+=12;}
+   var bs='';try{var b=window.NepaliDate.adToBs(dob);bs=' Born '+b.day+' '+b.monthName+' '+b.year+' BS.';}catch(e){bs=' (BS birth date outside verified 2000–2083 table.)';}
+   var next=new Date(now.getFullYear(),dob.getMonth(),dob.getDate());if(next<now)next.setFullYear(now.getFullYear()+1);
+   el.textContent='Age: '+y+' years, '+mo+' months, '+d+' days.'+bs+' Next birthday in '+Math.ceil((next-now)/86400000)+' days.';};
+  cp.querySelector('#calPrint').onclick=function(){window.print();};
+ }
+
+ /* PDF compressor quality presets */
+ if(slug==='pdf-compressor'){
+  var pp=panel('Compression quality preset',
+   '<div class="row"><label>Preset <select id="pdfQ"><option value="max">Maximum shrink (rebuild + metadata + streams)</option><option value="bal">Balanced (rebuild + streams, keep metadata)</option><option value="light">Light (streams only, keep structure & metadata)</option></select></label></div>'+
+   '<p class="small" id="pdfQMsg" role="status">Presets set the three options above. Photos inside the PDF are not re-compressed, and password-protected PDFs cannot be opened or unlocked here — pdf-lib cannot decrypt them; use the password in your PDF reader first.</p>');
+  pp.querySelector('#pdfQ').onchange=function(){var v=this.value;
+   var set=function(id,on){var e=document.getElementById(id);if(e)e.checked=on;};
+   set('opt-rebuild',v!=='light');set('opt-meta',v==='max');set('opt-streams',true);
+   pp.querySelector('#pdfQMsg').textContent='Preset applied — now compress above. If the result is bigger, keep your original.';};
+ }
+
+ /* Invoice payment QR from link */
+ if(slug==='invoice-maker'){
+  var qp=panel('Payment QR from link',
+   '<div class="row"><label style="flex:1">Payment link (eSewa/Khalti/Fonepay/bank URL) <input type="url" id="invQrLink" placeholder="https://…" style="width:100%"></label>'+
+   '<button class="btn secondary" type="button" id="invQrGo">Generate QR & add to invoice</button></div>'+
+   '<div id="invQrOut"></div><p class="small" id="invQrMsg" role="status">QR is generated on your device and placed into the Payment QR field above. Check the link opens the right payment page before sending.</p>');
+  qp.querySelector('#invQrGo').onclick=function(){
+   var link=qp.querySelector('#invQrLink').value.trim(),msg=qp.querySelector('#invQrMsg');
+   if(!/^https?:\/\//i.test(link)){msg.textContent='⚠ Paste a full https:// payment link.';return;}
+   msg.textContent='Generating QR…';
+   function make(){window.QRCode.toDataURL(link,{width:512,margin:2},function(err,url){
+    if(err){msg.textContent='⚠ QR failed: '+err.message;return;}
+    qp.querySelector('#invQrOut').innerHTML='<img alt="Payment QR code" src="'+url+'" width="160" height="160">';
+    fetch(url).then(function(r){return r.blob();}).then(function(b){
+     try{var file=new File([b],'payment-qr.png',{type:'image/png'});
+      var input=document.getElementById('qr'),dt=new DataTransfer();dt.items.add(file);input.files=dt.files;
+      input.dispatchEvent(new Event('change',{bubbles:true}));
+      msg.textContent='✓ QR added to invoice — check the preview below.';}
+     catch(e){msg.textContent='QR generated above — right-click/save it, then upload it in the Payment QR field.';}
+    });});}
+   if(window.QRCode&&window.QRCode.toDataURL)make();
+   else{var s=document.createElement('script');
+    s.src='https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js';
+    s.onload=make;s.onerror=function(){msg.textContent='⚠ Could not load the free QR library — check connection and retry.';};
+    document.head.appendChild(s);}
+  };
+ }
+});
+})();
