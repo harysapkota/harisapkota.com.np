@@ -31,7 +31,7 @@ setupDrop(document.getElementById('drop'),document.getElementById('input'),async
  try{const out=await Tesseract.recognize(file,'eng',{logger:m=>{
    if(m.status==='recognizing text'){progress.value=m.progress;
     status.textContent='Recognising text… '+Math.round(m.progress*100)+'%';}}});
-  result.value=out.data.text.trim();
+  result.value=out.data.text.trim();window.__ocrConfidence=out.data.confidence;
   status.textContent=result.value?'Done — text extracted on your device. Check it before use.':'No text found. Try a clearer, straighter image.';
   copyBtn.disabled=dlBtn.disabled=document.getElementById('downloadDoc').disabled=!result.value;
  }catch(e){status.textContent='OCR failed: '+e.message;}
