@@ -726,3 +726,55 @@ ready(function(){
  }
 });
 })();
+
+/* ===== Premium SaaS UI v1: nav search, breadcrumbs, featured, two-col ===== */
+(function(){
+ function ready(f){document.readyState==='loading'?document.addEventListener('DOMContentLoaded',f):f();}
+ ready(function(){
+  var path=location.pathname,toolMatch=path.match(/\/tools\/([a-z0-9-]+)/);
+  // Nav search button opens existing Cmd+K palette
+  var nav=document.querySelector('.top nav');
+  if(nav&&!nav.querySelector('.nav-search')){
+    var b=document.createElement('button');b.type='button';b.className='nav-search';
+    b.setAttribute('aria-label','Search tools');b.innerHTML='⌕ <span class="ns-label">Search tools</span> <kbd>⌘K</kbd>';
+    b.addEventListener('click',function(){document.dispatchEvent(new KeyboardEvent('keydown',{key:'k',metaKey:true,bubbles:true}));});
+    nav.insertBefore(b,nav.firstChild);
+  }
+  if(toolMatch){
+    var wrap=document.querySelector('main .wrap, .wrap');
+    var h1=document.querySelector('h1');
+    if(wrap&&h1&&!wrap.querySelector('.breadcrumbs')){
+      var name=h1.textContent.trim();
+      var bc=document.createElement('nav');bc.className='breadcrumbs';bc.setAttribute('aria-label','Breadcrumb');
+      bc.innerHTML='<a href="../index.html">Home</a><span class="sep">›</span><a href="../index.html#grid">All tools</a><span class="sep">›</span><span aria-current="page"></span>';
+      bc.querySelector('[aria-current]').textContent=name;
+      wrap.insertBefore(bc,wrap.firstChild);
+      var back=document.createElement('a');back.className='back-tools';back.href='../index.html#grid';back.textContent='← Back to all tools';
+      bc.after(back);
+    }
+    // Pair adjacent form + preview panels into two columns (desktop via CSS)
+    var previews=document.querySelectorAll('.doc-preview');
+    previews.forEach(function(pv){
+      var prev=pv.previousElementSibling;
+      if(prev&&prev.classList.contains('panel')&&!prev.parentElement.classList.contains('saas-two-col')){
+        var grid=document.createElement('div');grid.className='saas-two-col';
+        prev.parentNode.insertBefore(grid,prev);grid.appendChild(prev);grid.appendChild(pv);
+      }
+    });
+  }
+  // Homepage featured shelf
+  if(!toolMatch&&document.getElementById('search')&&!document.querySelector('.featured-shelf')){
+    var host=document.querySelector('main .wrap');
+    if(host){
+      var feat=[['📄','PDF Editor','Edit, sign & annotate PDFs','tools/pdf-editor'],
+      ['🇳🇵','Nepali Calendar','पात्रो २०८३ + BS ⇄ AD','tools/nepali-calendar'],
+      ['🪪','Passport Photo','Nepal / DV / Australia sizes','tools/passport-photo'],
+      ['🤖','AI Assistant','Free, runs on your device','tools/ai-assistant']];
+      var sec=document.createElement('section');sec.setAttribute('aria-label','Featured tools');
+      sec.innerHTML='<h2 class="section-title">Featured tools</h2><div class="featured-shelf">'+feat.map(function(f){
+        return '<a class="featured-card" href="'+f[3]+'"><span aria-hidden="true" style="font-size:1.6rem">'+f[0]+'</span><b>'+f[1]+'</b><span>'+f[2]+'</span></a>';}).join('')+'</div>';
+      host.insertBefore(sec,host.firstChild);
+    }
+  }
+ });
+})();
