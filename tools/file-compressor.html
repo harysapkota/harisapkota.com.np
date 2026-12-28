@@ -1,0 +1,278 @@
+<!DOCTYPE html><html lang="en-AU"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Online File Compressor (No Upload) — Compress PDF &amp; Images to Exact KB | harisapkota.com.np</title>
+<link rel="canonical" href="https://harisapkota.com.np/tools/file-compressor"><meta property="og:title" content="Free Online File Compressor (No Upload) — Compress PDF &amp; Images to Exact KB"><meta property="og:description" content="Shrink JPG, PNG, WebP images, PDFs and mixed files to an exact KB target or a smart preset — 100% in your browser, zero uploads, free."><meta property="og:type" content="website"><meta property="og:url" content="https://harisapkota.com.np/tools/file-compressor"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="Shrink JPG, PNG, WebP images, PDFs and mixed files to an exact KB target or a smart preset — 100% in your browser, zero uploads, free.">
+<meta property="og:image" content="https://harisapkota.com.np/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="harisapkota.com.np — Fast, free browser tools. Your files stay on your device."><meta name="twitter:image" content="https://harisapkota.com.np/og-image.png"><meta name="theme-color" content="#6c3cff"><link rel="manifest" href="../manifest.json"><link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png"><link rel="apple-touch-icon" href="../icon-192.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Smart File Compressor", "description": "Compress JPG, PNG and WebP images, PDFs and mixed files to an exact KB target or smart preset, 100% in your browser with zero uploads.", "url": "https://harisapkota.com.np/tools/file-compressor", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web browser", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}}</script><link rel="stylesheet" href="../style.css?v=saas1"><script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script><!-- Google Analytics --><script async src="https://www.googletagmanager.com/gtag/js?id=G-JVYJJ8S8N4"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-JVYJJ8S8N4")</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does exact-KB compression work?", "acceptedAnswer": {"@type": "Answer", "text": "For images, the tool binary-searches image quality in your browser and gently scales dimensions only if quality alone cannot reach your target, landing just under the size you picked. PDFs and other files are optimised as far as browser tools honestly allow and the result tells you if your target could not be reached."}}, {"@type": "Question", "name": "Are my files uploaded to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. Compression runs 100% locally in your browser. Zero bytes of your files are uploaded. Google Analytics only counts page visits."}}, {"@type": "Question", "name": "Which file formats are supported?", "acceptedAnswer": {"@type": "Answer", "text": "JPG, PNG and WebP images are re-compressed, PDFs are rebuilt and optimised, and any other file is ZIP-compressed. Mixed batches work in one queue, with a Download All as ZIP button."}}, {"@type": "Question", "name": "Why did my PDF not reach the target size?", "acceptedAnswer": {"@type": "Answer", "text": "Scanned and photo-heavy PDFs are mostly embedded images, which browser PDF tools cannot re-compress. The tool removes unused data and metadata and tells you honestly when a PDF is already near its minimum size."}}]}</script>
+<style>
+.fc-trust{display:inline-block;background:var(--accent2);color:var(--accent);font-weight:900;border-radius:999px;padding:8px 16px;margin:0 0 14px}
+.fc-modes,.fc-presets,.fc-chips{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.fc-modes button,.fc-presets button,.fc-chips button{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:12px 18px;border-radius:999px;cursor:pointer;font-weight:800;min-height:44px}
+.fc-modes button[aria-pressed="true"],.fc-presets button[aria-pressed="true"],.fc-chips button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.fc-custom{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.fc-custom input,.fc-custom select{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);min-height:44px}
+.fc-queue{display:grid;gap:12px;margin:18px 0}
+.fc-item{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--bg)}
+.fc-item-head{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.fc-name{font-weight:900;word-break:break-all}
+.fc-badge{font-size:.75rem;font-weight:900;letter-spacing:.06em;background:var(--accent2);color:var(--accent);border-radius:999px;padding:4px 10px;text-transform:uppercase}
+.fc-bar{height:10px;border-radius:99px;background:rgba(120,130,180,.22);overflow:hidden;margin:12px 0}
+.fc-bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#06b6d4,#8b5cf6);transition:width .25s ease}
+.fc-saved{color:#067647;font-weight:900}
+html[data-theme=dark] .fc-saved{color:#4ade80}
+.fc-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.fc-actions .btn{padding:10px 18px}
+.fc-modal{position:fixed;inset:0;z-index:200;background:rgba(5,5,20,.72);display:grid;place-items:center;padding:16px}
+.fc-modal-card{background:var(--surface);color:var(--ink);border-radius:20px;padding:20px;max-width:860px;width:100%;max-height:92vh;overflow:auto}
+.fc-ba{position:relative;overflow:hidden;border-radius:14px;background:#111;line-height:0}
+.fc-ba img{width:100%;height:auto;display:block}
+.fc-ba .fc-after{position:absolute;inset:0}
+.fc-ba .fc-after img{height:100%;object-fit:cover}
+.fc-ba-labels{display:flex;justify-content:space-between;font-weight:900;margin:10px 0}
+@media(max-width:640px){.fc-modes button,.fc-presets button{flex:1}.fc-custom input{width:130px}}
+</style></head><body><header class="top"><a class="logo" href="../index.html">harisapkota<span>.com.np</span></a>
+<nav aria-label="Main"><a href="../index.html">All Tools</a><a href="../index.html#pdf-image">PDF &amp; Image</a><a href="../index.html#text">Text</a><a href="../index.html#generators">Generators</a><a href="../privacy.html">Privacy</a>
+<button class="toggle" data-theme-toggle type="button" aria-label="Toggle dark mode">☾ Dark</button></nav></header><main class="wrap">
+<p class="eyebrow">PDF &amp; Image <span class="new-badge">NEW</span></p><h1>Smart File Compressor</h1><p class="sub" style="margin:0">Shrink images, PDFs and mixed files — to a smart preset, or an exact KB target for forms and email.</p><figure class="tool-hero"><img class="tool-hero-picture" src="../assets/file-compressor.svg" alt="Illustration of image and PDF files being compressed smaller" width="800" height="520"></figure>
+<div class="panel">
+<p class="fc-trust">🔒 100% Private — Processed locally in your browser. Zero bytes uploaded.</p>
+<div class="drop" id="drop" tabindex="0" role="button" aria-label="Add files to compress"><strong>Drag &amp; drop files here</strong><p class="small">Images (JPG, PNG, WebP), PDFs, or any files for ZIP — mix them in one batch. Click to choose. Nothing leaves this device.</p></div>
+<input class="hidden" id="input" type="file" multiple>
+<div class="fc-modes" role="group" aria-label="Compression mode">
+<button type="button" id="mode-preset" aria-pressed="true">Smart Presets</button>
+<button type="button" id="mode-target" aria-pressed="false">Exact Target Size</button>
+</div>
+<div id="preset-box">
+<div class="fc-presets" role="group" aria-label="Compression preset">
+<button type="button" data-preset="light" aria-pressed="false">Light (Best Quality)</button>
+<button type="button" data-preset="balanced" aria-pressed="true">Balanced (Recommended)</button>
+<button type="button" data-preset="maximum" aria-pressed="false">Maximum (Smallest Size)</button>
+</div>
+</div>
+<div id="target-box" class="hidden">
+<div class="fc-chips" role="group" aria-label="Quick target size">
+<button type="button" data-target="102400" aria-pressed="false">100 KB</button>
+<button type="button" data-target="204800" aria-pressed="true">200 KB</button>
+<button type="button" data-target="512000" aria-pressed="false">500 KB</button>
+<button type="button" data-target="1048576" aria-pressed="false">1 MB</button>
+<button type="button" data-target="2097152" aria-pressed="false">2 MB</button>
+</div>
+<div class="fc-custom"><label>Custom target <input id="fc-custom" type="number" min="5" step="any" placeholder="e.g. 300"></label>
+<select id="fc-unit" aria-label="Custom target unit"><option value="1024">KB</option><option value="1048576">MB</option></select>
+<span class="small">Images land just under your target. PDFs/other files get as close as honestly possible.</span></div>
+</div>
+<div class="fc-custom"><label>Image output <select id="fc-format"><option value="auto">Auto (smallest sensible)</option><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option><option value="image/png">PNG</option></select></label>
+<span class="small">Auto keeps JPG as JPG and turns PNG into WebP (keeps transparency, usually much smaller).</span></div>
+<div class="fc-queue" id="fc-queue" aria-live="polite"></div>
+<p class="small" id="fc-status" role="status">Add files to start.</p>
+<div class="row">
+<button class="btn" id="fc-go" type="button" disabled>Compress files</button>
+<button class="btn secondary" id="fc-zip" type="button" disabled>Download All as ZIP</button>
+<button class="btn secondary" id="fc-clear" type="button" disabled>Clear All</button>
+</div>
+<p class="small">Honest limits: PDFs are rebuilt with unused data and metadata removed — photos inside a PDF are not re-compressed, so scanned PDFs may shrink little and may not reach an exact target. Password-protected PDFs cannot be opened here. Already-compressed files (MP4, ZIP, JPG) may barely shrink; if a result would be bigger, we keep your original and say “Already optimized”. Very large files use your device's memory — phones may struggle over ~100 MB total.</p>
+</div>
+<section class="panel guide" aria-label="How to use Smart File Compressor"><h2>How to use the free Smart File Compressor</h2><p>Fast, free browser tools. Your files stay on your device.</p><ol class="steps"><li>Drop images, PDFs or any files into the box — mixed batches are fine.</li><li>Pick a Smart Preset, or Exact Target Size (great for “photo under 200 KB” forms).</li><li>Click Compress files and watch each file's progress.</li><li>Check Original → New size and % saved, preview images before/after, then download one by one or all as ZIP.</li></ol><p class="small">No sign-up, no watermark, works on phone and computer. Google Analytics counts visits only — your files are never uploaded.</p><h2>Smart File Compressor — frequently asked questions</h2><details class="faq-item"><summary>How does exact-KB compression work?</summary><p>For images, the tool binary-searches image quality in your browser and gently scales dimensions only if quality alone cannot reach your target, landing just under the size you picked. PDFs and other files are optimised as far as browser tools honestly allow and the result tells you if your target could not be reached.</p></details><details class="faq-item"><summary>Are my files uploaded to a server?</summary><p>No. Compression runs 100% locally in your browser. Zero bytes of your files are uploaded. Google Analytics only counts page visits.</p></details><details class="faq-item"><summary>Which file formats are supported?</summary><p>JPG, PNG and WebP images are re-compressed, PDFs are rebuilt and optimised, and any other file is ZIP-compressed. Mixed batches work in one queue, with a Download All as ZIP button.</p></details><details class="faq-item"><summary>Why did my PDF not reach the target size?</summary><p>Scanned and photo-heavy PDFs are mostly embedded images, which browser PDF tools cannot re-compress. The tool removes unused data and metadata and tells you honestly when a PDF is already near its minimum size.</p></details></section>
+<section class="panel share-panel" aria-label="Share this tool"><h2>Share this tool</h2><p class="small">Know someone who needs a free File Compressor? Send them this page — no sign-up, files stay on their device.</p><div class="share-row"><button class="btn secondary" type="button" data-copy-link="https://harisapkota.com.np/tools/file-compressor">🔗 Copy link</button><a class="btn secondary" target="_blank" rel="noopener" href="https://wa.me/?text=Free%20Smart%20File%20Compressor%20%E2%80%94%20Fast%2C%20free%20browser%20tools.%20Your%20files%20stay%20on%20your%20device.%20https%3A//harisapkota.com.np/tools/file-compressor">WhatsApp</a><a class="btn secondary" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fharisapkota.com.np%2Ftools%2Ffile-compressor">Facebook</a><a class="btn secondary" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=Free%20Smart%20File%20Compressor%20%E2%80%94%20Fast%2C%20free%20browser%20tools.%20Your%20files%20stay%20on%20your%20device.%20https%3A//harisapkota.com.np/tools/file-compressor&amp;url=https%3A%2F%2Fharisapkota.com.np/tools/file-compressor">X</a></div></section>
+<div id="fc-modal" class="fc-modal hidden" role="dialog" aria-modal="true" aria-label="Before and after preview"><div class="fc-modal-card"><div class="fc-item-head"><strong id="fc-modal-title">Before / After</strong><button class="btn secondary" type="button" id="fc-modal-close">Close ✕</button></div><div class="fc-ba-labels"><span>Before</span><span>After</span></div><div class="fc-ba"><img id="fc-before" alt="Original image preview"><div class="fc-after" id="fc-after-wrap"><img id="fc-after" alt="Compressed image preview"></div></div><label class="small">Slide to compare <input type="range" id="fc-ba-range" min="0" max="100" value="50" style="width:100%"></label><p class="small" id="fc-modal-note"></p></div></div>
+<script src="../app.js?v=filecomp1"></script>
+<script>
+(function(){
+'use strict';
+var queue=[],seq=0,mode='preset',preset='balanced',targetBytes=204800,busy=false;
+var PRESETS={light:{q:.92,maxDim:0,zip:6},balanced:{q:.82,maxDim:2560,zip:7},maximum:{q:.62,maxDim:1600,zip:9}};
+var $=function(id){return document.getElementById(id);};
+var queueEl=$('fc-queue'),statusEl=$('fc-status'),goBtn=$('fc-go'),zipBtn=$('fc-zip'),clearBtn=$('fc-clear');
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function kindOf(f){if(/^image\/(jpeg|png|webp)$/.test(f.type)||/\.(jpe?g|png|webp)$/i.test(f.name))return'image';
+ if(f.type==='application/pdf'||/\.pdf$/i.test(f.name))return'pdf';return'file';}
+function badge(k){return k==='image'?'Image':k==='pdf'?'PDF':'ZIP file';}
+function yieldUI(){return new Promise(function(r){setTimeout(r,10);});}
+function loadZipLib(){return new Promise(function(res,rej){if(window.JSZip)return res();
+ var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
+ s.onload=res;s.onerror=function(){rej(new Error('Could not load the free ZIP library — check connection and retry.'));};
+ document.head.appendChild(s);});}
+function addFiles(files){
+ files.forEach(function(f){queue.push({id:++seq,file:f,kind:kindOf(f),state:'ready',pct:0,note:'',result:null,resultName:'',beforeUrl:'',afterUrl:''});});
+ render();
+}
+setupDrop($('drop'),$('input'),addFiles);
+function setMode(m){mode=m;$('mode-preset').setAttribute('aria-pressed',m==='preset');
+ $('mode-target').setAttribute('aria-pressed',m==='target');
+ $('preset-box').classList.toggle('hidden',m!=='preset');
+ $('target-box').classList.toggle('hidden',m!=='target');}
+$('mode-preset').onclick=function(){setMode('preset');};
+$('mode-target').onclick=function(){setMode('target');};
+document.querySelectorAll('[data-preset]').forEach(function(b){b.onclick=function(){preset=b.dataset.preset;
+ document.querySelectorAll('[data-preset]').forEach(function(x){x.setAttribute('aria-pressed',x===b);});};});
+document.querySelectorAll('[data-target]').forEach(function(b){b.onclick=function(){targetBytes=+b.dataset.target;
+ $('fc-custom').value='';
+ document.querySelectorAll('[data-target]').forEach(function(x){x.setAttribute('aria-pressed',x===b);});};});
+function currentTarget(){var v=parseFloat($('fc-custom').value);
+ if(v>0)return Math.round(v*(+$('fc-unit').value));return targetBytes;}
+function render(){
+ queueEl.innerHTML=queue.map(function(it){
+  var result='';
+  if(it.state==='done'&&it.result){var pct=it.file.size?Math.round((1-it.result.size/it.file.size)*100):0;
+   result='<p>'+fmtBytes(it.file.size)+' → <strong>'+fmtBytes(it.result.size)+'</strong> '+
+    (pct>0?'<span class="fc-saved">'+pct+'% saved ✓</span>':'<span class="fc-saved">Already optimized</span>')+'</p>';}
+  var actions='';
+  if(it.state==='done'&&it.result){actions='<div class="fc-actions"><button class="btn" type="button" data-dl="'+it.id+'">Download</button>'+
+   (it.kind==='image'?'<button class="btn secondary" type="button" data-ba="'+it.id+'">Before / After</button>':'')+'</div>';}
+  return '<div class="fc-item"><div class="fc-item-head"><span class="fc-name">'+esc(it.file.name)+'</span>'+
+   '<span><span class="fc-badge">'+badge(it.kind)+'</span> '+fmtBytes(it.file.size)+
+   ' <button class="btn secondary" type="button" data-remove="'+it.id+'" aria-label="Remove '+esc(it.file.name)+'">✕</button></span></div>'+
+   '<div class="fc-bar"><i style="width:'+it.pct+'%"></i></div>'+
+   '<p class="small">'+esc(it.note||(it.state==='ready'?'Ready':it.state))+'</p>'+result+actions+'</div>';
+ }).join('');
+ var done=queue.filter(function(i){return i.state==='done'&&i.result;}).length;
+ goBtn.disabled=busy||!queue.length;clearBtn.disabled=busy||!queue.length;
+ zipBtn.disabled=busy||done<2;
+ statusEl.textContent=!queue.length?'Add files to start.':
+  busy?'Compressing on your device…':
+  queue.length+' file(s) in queue'+(done?' · '+done+' compressed':'')+'.';
+ queueEl.querySelectorAll('[data-remove]').forEach(function(b){b.onclick=function(){
+  var it=queue.filter(function(i){return i.id===+b.dataset.remove;})[0];
+  if(it){if(it.beforeUrl)URL.revokeObjectURL(it.beforeUrl);if(it.afterUrl)URL.revokeObjectURL(it.afterUrl);}
+  queue=queue.filter(function(i){return i.id!==+b.dataset.remove;});render();};});
+ queueEl.querySelectorAll('[data-dl]').forEach(function(b){b.onclick=function(){
+  var it=queue.filter(function(i){return i.id===+b.dataset.dl;})[0];
+  if(it&&it.result)downloadBlob(it.result,it.resultName);};});
+ queueEl.querySelectorAll('[data-ba]').forEach(function(b){b.onclick=function(){
+  var it=queue.filter(function(i){return i.id===+b.dataset.ba;})[0];if(it)openBA(it);};});
+}
+clearBtn.onclick=function(){queue.forEach(function(it){
+ if(it.beforeUrl)URL.revokeObjectURL(it.beforeUrl);if(it.afterUrl)URL.revokeObjectURL(it.afterUrl);});
+ queue=[];$('input').value='';render();};
+function openBA(it){
+ if(!it.beforeUrl)it.beforeUrl=URL.createObjectURL(it.file);
+ if(!it.afterUrl)it.afterUrl=URL.createObjectURL(it.result);
+ $('fc-before').src=it.beforeUrl;$('fc-after').src=it.afterUrl;
+ $('fc-modal-title').textContent=it.file.name;
+ $('fc-modal-note').textContent='Original '+fmtBytes(it.file.size)+' → Compressed '+fmtBytes(it.result.size)+'. Drag the slider to compare quality.';
+ $('fc-ba-range').value=50;applyBA(50);
+ $('fc-modal').classList.remove('hidden');$('fc-modal-close').focus();}
+function applyBA(v){$('fc-after-wrap').style.clipPath='inset(0 0 0 '+v+'%)';}
+$('fc-ba-range').addEventListener('input',function(){applyBA(+this.value);});
+$('fc-modal-close').onclick=function(){$('fc-modal').classList.add('hidden');};
+$('fc-modal').addEventListener('click',function(e){if(e.target===this)this.classList.add('hidden');});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')$('fc-modal').classList.add('hidden');});
+function loadImage(file){return new Promise(function(res,rej){
+ var url=URL.createObjectURL(file),img=new Image();
+ img.onload=function(){res({img:img,url:url});};
+ img.onerror=function(){URL.revokeObjectURL(url);rej(new Error('Could not read this image.'));};
+ img.src=url;});}
+function canvasBlob(img,w,h,format,q){return new Promise(function(res,rej){
+ var c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));
+ var ctx=c.getContext('2d');
+ if(format==='image/jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);}
+ ctx.drawImage(img,0,0,c.width,c.height);
+ c.toBlob(function(b){b?res(b):rej(new Error('Image conversion failed in this browser.'));},format,q);});}
+function outFormat(file){var sel=$('fc-format').value;if(sel!=='auto')return sel;
+ if(/png|webp/i.test(file.type)||/\.(png|webp)$/i.test(file.name))return'image/webp';return'image/jpeg';}
+function extFor(format){return format==='image/jpeg'?'jpg':format==='image/png'?'png':'webp';}
+async function compressImage(it){
+ var loaded=await loadImage(it.file),img=loaded.img;
+ try{
+  var format=outFormat(it.file),W=img.naturalWidth,H=img.naturalHeight,blob,note='';
+  if(mode==='preset'){var p=PRESETS[preset],scale=1;
+   if(p.maxDim&&Math.max(W,H)>p.maxDim)scale=p.maxDim/Math.max(W,H);
+   it.pct=55;it.note='Compressing image…';render();await yieldUI();
+   blob=await canvasBlob(img,W*scale,H*scale,format,p.q);
+  }else{
+   var target=currentTarget(),best=null,smallest=null,scaleF=1;
+   for(var round=0;round<7&&!best;round++){
+    var lo=.05,hi=.95;
+    for(var i=0;i<9;i++){var q=(lo+hi)/2;
+     var b=await canvasBlob(img,W*scaleF,H*scaleF,format,q);
+     if(!smallest||b.size<smallest.size)smallest=b;
+     if(b.size<=target){if(!best||b.size>best.size)best=b;lo=q;}else hi=q;
+     it.pct=Math.min(92,15+round*12+i*2);it.note='Finding quality for '+fmtBytes(target)+' target…';render();await yieldUI();
+    }
+    if(!best){var minB=await canvasBlob(img,W*scaleF,H*scaleF,format,.05);
+     if(!smallest||minB.size<smallest.size)smallest=minB;
+     if(minB.size<=target)best=minB;
+     else{scaleF*=Math.max(.35,Math.min(.9,Math.sqrt(target/minB.size)*.92));
+      if(Math.round(W*scaleF)<24||Math.round(H*scaleF)<24)break;}}
+   }
+   blob=best||smallest;
+   note=best?'Landed just under your '+fmtBytes(target)+' target ✓':
+    'Could not reach '+fmtBytes(target)+' without destroying the image — smallest sensible result kept.';
+  }
+  return {blob:blob,name:it.file.name.replace(/\.[^.]+$/,'')+'-compressed.'+extFor(format),note:note};
+ }finally{URL.revokeObjectURL(loaded.url);}
+}
+async function compressPdf(it){
+ if(!window.PDFLib)throw new Error('PDF library did not load — check connection and retry.');
+ var bytes=await it.file.arrayBuffer(),candidates=[];
+ async function build(rebuild,stripMeta){
+  var src=await PDFLib.PDFDocument.load(bytes),out;
+  if(rebuild){out=await PDFLib.PDFDocument.create();
+   var pages=await out.copyPages(src,src.getPageIndices());pages.forEach(function(p){out.addPage(p);});}
+  else out=src;
+  if(stripMeta){out.setTitle('');out.setAuthor('');out.setSubject('');out.setKeywords([]);
+   out.setProducer('harisapkota.com.np');out.setCreator('');}
+  var saved=await out.save({useObjectStreams:true});
+  return new Blob([saved],{type:'application/pdf'});}
+ it.pct=40;it.note='Rebuilding PDF…';render();await yieldUI();
+ candidates.push(await build(true,true));
+ it.pct=70;it.note='Trying lighter optimisation…';render();await yieldUI();
+ try{candidates.push(await build(false,preset!=='light'));}catch(e){}
+ candidates.sort(function(a,b){return a.size-b.size;});
+ var blob=candidates[0],note='PDF rebuilt, unused data and metadata removed. Embedded photos are not re-compressed.';
+ if(mode==='target'){var target=currentTarget();
+  note=blob.size<=target?'Under your '+fmtBytes(target)+' target ✓':
+   'Already near its minimum size — could not reach '+fmtBytes(target)+' in the browser (embedded photos are not re-compressed). Try splitting pages or PDF to Image.';}
+ return {blob:blob,name:it.file.name.replace(/\.pdf$/i,'')+'-compressed.pdf',note:note};
+}
+async function compressGeneral(it){
+ await loadZipLib();
+ var level=mode==='target'?9:PRESETS[preset].zip;
+ it.pct=45;it.note='ZIP-compressing…';render();await yieldUI();
+ var zip=new JSZip();zip.file(it.file.name,it.file);
+ var blob=await zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:level}},
+  function(meta){it.pct=Math.min(95,45+meta.percent/2);render();});
+ var note='ZIP-compressed (DEFLATE level '+level+').';
+ if(mode==='target'&&blob.size>currentTarget())
+  note='ZIP-compressed at maximum level, but still above your '+fmtBytes(currentTarget())+' target — this file type may already be compressed.';
+ return {blob:blob,name:it.file.name.replace(/\.[^.]+$/,'')+'.zip',note:note,zipWrapper:true};
+}
+goBtn.onclick=async function(){
+ if(busy||!queue.length)return;busy=true;render();
+ for(var idx=0;idx<queue.length;idx++){var it=queue[idx];
+  it.state='working';it.pct=8;it.note='Starting…';it.result=null;
+  if(it.afterUrl){URL.revokeObjectURL(it.afterUrl);it.afterUrl='';}
+  render();await yieldUI();
+  try{
+   var r=it.kind==='image'?await compressImage(it):it.kind==='pdf'?await compressPdf(it):await compressGeneral(it);
+   if(r.blob.size>=it.file.size){it.result=it.file;it.resultName=it.file.name;it.zipWrapper=false;
+    it.note='Already optimized — compressed version was not smaller, so your original is kept.';}
+   else{it.result=r.blob;it.resultName=r.name;it.zipWrapper=!!r.zipWrapper;it.note=r.note||'Done ✓';}
+   it.state='done';it.pct=100;
+  }catch(e){it.state='error';it.pct=0;
+   it.note='⚠ '+(e&&e.message?e.message:'Compression failed.')+
+    (it.kind==='pdf'?' Password-protected PDFs cannot be opened here.':'');}
+  render();await yieldUI();
+ }
+ busy=false;render();
+ if(window.toast)window.toast('Compression finished ✓');
+};
+zipBtn.onclick=async function(){
+ var done=queue.filter(function(i){return i.state==='done'&&i.result;});
+ if(done.length<2)return;
+ zipBtn.disabled=true;statusEl.textContent='Building ZIP on your device…';
+ try{await loadZipLib();var zip=new JSZip(),used={};
+  done.forEach(function(it){
+   var name=it.zipWrapper?it.file.name:it.resultName,blob=it.zipWrapper?it.file:it.result;
+   if(used[name]){var n=2,base=name.replace(/(\.[^.]+)$/,'-$1');
+    while(used[name.replace(/(\.[^.]+)$/,'-'+n+'$1')])n++;
+    name=name.replace(/(\.[^.]+)$/,'-'+n+'$1');}
+   used[name]=1;zip.file(name,blob);});
+  var blob=await zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6}},
+   function(meta){statusEl.textContent='Building ZIP… '+Math.round(meta.percent)+'%';});
+  downloadBlob(blob,'compressed-files.zip');
+  statusEl.textContent='Done ✓ ZIP downloaded ('+fmtBytes(blob.size)+').';
+ }catch(e){statusEl.textContent='⚠ '+(e&&e.message?e.message:'ZIP failed.');}
+ render();
+};
+render();
+})();
+</script></main><footer>© 2026 Hari Sapkota · 100% Client-Side · Your files never leave your browser.</footer></body></html>
