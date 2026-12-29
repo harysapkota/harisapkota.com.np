@@ -799,3 +799,32 @@ ready(function(){
   }
  };
 })();
+
+/* ===== Professional improvement pro1 ===== */
+(function(){
+ // Accessible names for file inputs + drop zones keyboard activation
+ document.querySelectorAll('input[type=file]').forEach(function(inp){
+   if(!inp.getAttribute('aria-label')&&!inp.id) inp.setAttribute('aria-label','Choose file');
+ });
+ document.querySelectorAll('.drop').forEach(function(d){
+   if(!d.hasAttribute('tabindex')) d.setAttribute('tabindex','0');
+   if(!d.getAttribute('role')) d.setAttribute('role','button');
+   d.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){var inp=d.querySelector('input[type=file]')||document.querySelector('input[type=file]');if(inp){e.preventDefault();inp.click();}}});
+ });
+ // Global error surface: never blank, offer recovery hint
+ window.addEventListener('error',function(e){
+   if(window.toast && e && e.message && !/ResizeObserver|Script error/.test(e.message)) window.toast('Something went wrong — check your input and try again.');
+ });
+ // Homepage search: announce result count politely
+ var search=document.getElementById('search');
+ if(search){
+   var live=document.createElement('p');live.className='small';live.setAttribute('aria-live','polite');live.id='search-count';
+   search.insertAdjacentElement('afterend',live);
+   var announce=function(){
+     var q=search.value.trim(); if(!q){live.textContent='';return;}
+     var visible=[].filter.call(document.querySelectorAll('.tool-card'),function(c){return c.offsetParent!==null;}).length;
+     live.textContent=visible?visible+' tool'+(visible===1?'':'s')+' found':'No tools found — try PDF, photo or date.';
+   };
+   search.addEventListener('input',function(){setTimeout(announce,60);});
+ }
+})();

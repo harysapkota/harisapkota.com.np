@@ -327,3 +327,35 @@ body{overflow-wrap:break-word;-webkit-tap-highlight-color:transparent}
 }
 #qr img{opacity:1!important}
 #qr canvas{display:none}
+
+/* ===== Professional improvement pro1: design tokens, consistency, mobile ===== */
+:root{--space-1:8px;--space-2:16px;--space-3:24px;--space-4:32px;--radius-sm:14px;--radius-md:20px;--shadow-sm:0 8px 24px rgba(30,20,90,.08);--focus:#005fcc}
+html[data-theme=dark]{--focus:#7dd3fc}
+.skip-link{position:absolute;left:16px;top:-60px;z-index:300;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:900;text-decoration:none;transition:top .2s}
+.skip-link:focus{top:12px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+h1{font-size:clamp(2.2rem,6vw,4.2rem)}
+.hero h1{font-size:clamp(2.8rem,8vw,6rem)}
+.panel,.card,.shelf,.mini{border-radius:var(--radius-md)}
+.panel{padding:clamp(20px,4vw,34px)}
+.btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn[aria-busy=true]{opacity:.65;pointer-events:none}
+input,select,textarea{font-size:16px}
+.drop:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.search-hint{margin:4px auto 0;max-width:720px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr))}
+.card:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.err,.error,[role=alert]{overflow-wrap:anywhere}
+table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:430px){
+ .top{padding:10px 16px;gap:6px}.top nav{gap:8px;font-size:.9rem}
+ .wrap{padding:132px 16px 56px}.hero{padding:150px 16px 64px;min-height:auto}
+ .search{padding:16px 20px}.grid{gap:16px}.card{padding:22px}
+ .tool-picture{margin:-22px -22px 18px;width:calc(100% + 44px)}
+ .row>.btn,.row>button{flex:1 1 auto}
+ .panel{margin-top:18px}footer{padding:28px 16px 96px}
+}
+@media(max-width:340px){.logo{font-size:1rem}.toggle{padding:8px 10px}.hero h1{font-size:2.5rem}}
+@media(prefers-reduced-motion:reduce){.skip-link{transition:none}}
