@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en-AU"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Colour Palette from Photo — Free HEX Colour Picker | harisapkota.com.np</title><meta name="twitter:title" content="Colour Palette from Photo — Free HEX Colour Picker | harisapkota.com.np">
+<title>Colour Palette from Photo — Free HEX Picker | harisapkota.com.np</title><meta name="twitter:title" content="Colour Palette from Photo — Free HEX Picker | harisapkota.com.np">
 <link rel="canonical" href="https://harisapkota.com.np/tools/colour-palette">
-<meta property="og:title" content="Colour Palette from Photo — Free HEX Colour Picker | harisapkota.com.np">
+<meta property="og:title" content="Colour Palette from Photo — Free HEX Picker | harisapkota.com.np">
 <meta property="og:description" content="Extract a colour palette with HEX and RGB codes from any photo, free in your browser. No uploads. Free, no sign-up, files stay on your device.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://harisapkota.com.np/tools/colour-palette">
 <meta name="twitter:description" content="Extract a colour palette with HEX and RGB codes from any photo, free in your browser. No uploads. Free, no sign-up, files stay on your device."><meta name="twitter:card" content="summary_large_image"><meta name="description" content="Extract a colour palette with HEX and RGB codes from any photo, free in your browser. No uploads. Free, no sign-up, files stay on your device.">
@@ -49,5 +49,5 @@ setupDrop(document.getElementById('drop'),document.getElementById('input'),fs=>{
  img.onerror=()=>{status.textContent='Could not read that image.';};
  img.src=url;});
 copyAll.onclick=e=>copyText(palette.map(hex).join(', '),e.target);
-dl.onclick=()=>downloadBlob(new Blob([palette.map(c=>hex(c)+'  rgb('+c.join(', ')+')').join('\n')],{type:'text/plain'}),'colour-palette.txt');</script></main><footer>© 2026 Hari Sapkota · 100% Client-Side · Your files never leave your browser.</footer>
+dl.onclick=()=>downloadBlob(new Blob([palette.map(c=>hex(c)+'  rgb('+c.join(', ')+')').join('\n')],{type:'text/plain'}),'colour-palette.txt');</script><nav class="panel seo-related" aria-label="Related tools"><h2>Related free tools</h2><ul><li><a href="image-compressor">Image Compressor</a></li><li><a href="image-to-webp">Image to WebP Converter</a></li><li><a href="qr-code">QR Code Generator</a></li><li><a href="text-cleaner">Text Case Converter & Cleaner</a></li></ul></nav></main><footer>© 2026 Hari Sapkota · 100% Client-Side · Your files never leave your browser.</footer>
 </body></html>
