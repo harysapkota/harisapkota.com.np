@@ -8,7 +8,7 @@ el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.pre
 ['dragover','dragenter'].forEach(function(e){el.addEventListener(e,function(ev){ev.preventDefault();el.classList.add('drag');});});
 ['dragleave','drop'].forEach(function(e){el.addEventListener(e,function(ev){ev.preventDefault();el.classList.remove('drag');});});
 el.addEventListener('drop',function(ev){onFiles([].slice.call(ev.dataTransfer.files));});
-input.addEventListener('change',function(){onFiles([].slice.call(input.files));});};
+input.addEventListener('change',function(){var f=[].slice.call(input.files);input.value='';onFiles(f);});};
 window.copyText=async function(t,btn){await navigator.clipboard.writeText(t);if(btn){var o=btn.textContent;btn.textContent='Copied!';setTimeout(function(){btn.textContent=o;},1600);}};
 /* Nepali (Bikram Sambat) conversion. Month-length table BS 2000-2083,
    anchored BS 2000-01-01 = AD 1943-04-14. Cross-checked: 2080-01-01=2023-04-14,
@@ -253,7 +253,7 @@ ready(function(){
  var bar=document.createElement('div');bar.id='top-progress';document.body.appendChild(bar);
  window.setProgress=function(p){bar.style.opacity=p>0&&p<100?'1':'0';bar.style.width=Math.max(0,Math.min(100,p))+'%';};
  /* toast */
- var wrap=document.createElement('div');wrap.id='toast-wrap';document.body.appendChild(wrap);
+ var wrap=document.createElement('div');wrap.id='toast-wrap';wrap.setAttribute('aria-live','polite');wrap.setAttribute('role','status');document.body.appendChild(wrap);
  window.toast=function(msg){var t=document.createElement('div');t.className='toast';t.textContent=msg;wrap.appendChild(t);
   setTimeout(function(){t.classList.add('out');setTimeout(function(){t.remove();},320);},2600);};
  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".zip"],a[download]');if(a)window.toast('Done ✓ Download started');});
@@ -753,4 +753,49 @@ ready(function(){
     }
   }
  });
+})();
+
+/* improve1: accessibility + robustness for existing tools */
+(function(){
+ function labelFor(el){
+  if(el.getAttribute('aria-label')||el.getAttribute('aria-labelledby'))return;
+  var id=el.id,lab=id&&document.querySelector('label[for="'+id+'"]');
+  var wrap=el.closest&&el.closest('label');
+  var txt=(lab&&lab.textContent)||(wrap&&wrap.textContent)||el.placeholder||el.title||el.name||id;
+  if(txt)el.setAttribute('aria-label',String(txt).replace(/\s+/g,' ').trim().slice(0,120));
+ }
+ function polish(root){
+  (root||document).querySelectorAll('input,select,textarea').forEach(labelFor);
+  (root||document).querySelectorAll('.status,.error,[id$="-status"],[id$="Status"]').forEach(function(el){
+   if(!el.getAttribute('role'))el.setAttribute('role','status');
+   el.setAttribute('aria-live','polite');
+  });
+  (root||document).querySelectorAll('a[target="_blank"]').forEach(function(a){
+   var rel=(a.getAttribute('rel')||'').split(/\s+/);
+   ['noopener','noreferrer'].forEach(function(r){if(rel.indexOf(r)<0)rel.push(r);});
+   a.setAttribute('rel',rel.join(' ').trim());
+  });
+  (root||document).querySelectorAll('img').forEach(function(im){
+   if(!im.hasAttribute('alt'))im.setAttribute('alt','');
+   im.loading=im.loading||'lazy';im.decoding='async';
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){polish();});
+ else polish();
+ if('MutationObserver' in window){
+  var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(function(){polish();},300);})
+   .observe(document.documentElement,{childList:true,subtree:true});
+ }
+ /* Clipboard fallback (older Safari / insecure contexts) */
+ var origCopy=window.copyText;
+ window.copyText=async function(text,btn){
+  try{await origCopy(text,btn);}
+  catch(e){
+   var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+   document.body.appendChild(ta);ta.select();
+   try{document.execCommand('copy');if(window.toast)window.toast('Copied ✓');}
+   catch(e2){if(window.toast)window.toast('Copy failed — select and copy manually');}
+   ta.remove();
+  }
+ };
 })();
