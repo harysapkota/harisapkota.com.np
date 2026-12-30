@@ -403,7 +403,7 @@ ready(function(){
  }
 
  // Nepal date maths + fixed festivals
- if(slug==='nepali-date-converter'||slug==='nepali-calendar'){
+ if(false){ // patro1: built into calendar page, avoid duplicate panel
   var np=panel('Date difference, add/subtract & festivals',
    '<div class="row"><label>From (AD) <input type="date" id="ndFrom"></label><label>To (AD) <input type="date" id="ndTo"></label><button class="btn secondary" type="button" id="ndDiff">Difference</button></div>'+
    '<div class="row"><label>Date (AD) <input type="date" id="ndBase"></label><label>Days <input type="number" id="ndDays" value="30" style="width:6rem"></label><button class="btn secondary" type="button" id="ndAdd">Add</button><button class="btn secondary" type="button" id="ndSub">Subtract</button></div>'+

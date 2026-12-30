@@ -435,3 +435,13 @@ footer{border-top:1px solid var(--line2)}
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
  .card:hover,.tool-card:hover,.featured-card:hover{transform:none}
 }
+
+/* Nepali Patro hub patro1 */
+.np-hub{--np-red:#b42318}.np-today{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}.np-kicker{color:var(--np-red);font-weight:900;text-transform:uppercase;letter-spacing:.14em;margin:0}.np-big{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:950;margin:.15em 0}
+.np-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.np-tabs button,.np-tablink{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:10px 16px;font-weight:800;cursor:pointer;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}.np-tabs button[aria-selected=true]{background:var(--np-red);color:#fff;border-color:var(--np-red)}
+.cal-day{position:relative}.np-dot{width:8px;height:8px;border-radius:50%;background:#b42318;display:block}.cal-day.today .np-dot{background:#fff}.np-selected{outline:3px solid #b42318;outline-offset:2px}.np-sat b{color:#b42318}.cal-day.today b{color:#fff}.np-compact .cal-day{min-height:52px}.np-compact .cal-day b{font-size:1rem}
+.np-detail{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--bg);margin-top:14px}.np-year{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}.np-monthbtn{border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:14px;text-align:left;cursor:pointer}.np-monthbtn span{display:block;color:var(--muted)}
+.np-fest{display:flex;justify-content:space-between;gap:16px;border:1px solid var(--line);border-radius:16px;padding:16px;margin:10px 0;background:var(--bg)}.np-empty{border:1px dashed var(--line);border-radius:16px;padding:18px;background:var(--bg)}
+.np-signs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}.np-signs button{border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:14px;cursor:pointer;text-align:left}.np-signs span{display:block;color:var(--muted)}.np-pre{white-space:pre-wrap;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg)}
+@media(max-width:640px){.np-tabs button,.np-tablink{flex:1 1 30%;justify-content:center;padding:10px 8px}.np-fest{flex-direction:column}}
+@media print{.np-tabs,.share-panel,.seo-related{display:none!important}}
