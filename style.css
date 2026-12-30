@@ -445,3 +445,31 @@ footer{border-top:1px solid var(--line2)}
 .np-signs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}.np-signs button{border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:14px;cursor:pointer;text-align:left}.np-signs span{display:block;color:var(--muted)}.np-pre{white-space:pre-wrap;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg)}
 @media(max-width:640px){.np-tabs button,.np-tablink{flex:1 1 30%;justify-content:center;padding:10px 8px}.np-fest{flex-direction:column}}
 @media print{.np-tabs,.share-panel,.seo-related{display:none!important}}
+
+/* Nepali Patro platform (patro2) — scoped premium red/cream/charcoal/gold */
+.np-hub{--np-red:#8f1d14;--np-red2:#b42318;--np-gold:#b8860b;--np-cream:#fff8ec;--np-char:#2b2118}
+.np-hero{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;background:linear-gradient(135deg,var(--np-cream),var(--surface) 65%);border-top:4px solid var(--np-red);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--np-gold) 35%,transparent)}
+html[data-theme=dark] .np-hero{background:linear-gradient(135deg,#2a1712,var(--surface) 65%)}
+.np-today-ne{font-size:1.15rem;font-weight:800;color:var(--np-red2);margin:.1em 0}
+.np-hero-side{display:grid;gap:10px;align-content:start;min-width:min(320px,100%)}
+.np-loc select{margin-top:6px}
+.np-search input[type=search]{width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--surface);margin-top:8px}
+.np-hit{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 16px;margin:8px 0;cursor:pointer}
+.np-hit strong{display:block}.np-hit span{color:var(--muted);font-size:.92rem}
+.np-dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.np-card{border:1px solid var(--line);border-top:3px solid var(--np-gold);border-radius:18px;padding:18px;background:var(--bg)}
+.np-card h3{margin:.1em 0 12px;color:var(--np-red2)}
+.np-quick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.np-quick button{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:12px;cursor:pointer;font-weight:800;text-align:left}
+.np-quick button:hover{border-color:var(--np-red2)}
+.np-mini{gap:4px}.np-mini .cal-day{min-height:44px;border-radius:10px;padding:2px}.np-mini .cal-day b{font-size:.95rem}
+.np-mini .cal-head{font-size:.72rem;padding:4px 1px}
+.np-view[aria-pressed=true]{background:var(--np-red);color:#fff}
+.np-dot-my{background:var(--np-gold)!important}
+.cal-day.today{background:linear-gradient(135deg,var(--np-red),var(--np-red2))!important}
+.np-bigday{display:flex;gap:20px;align-items:center;border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--np-cream)}
+html[data-theme=dark] .np-bigday{background:#2a1712}
+.np-bigday strong{font-size:4rem;line-height:1;color:var(--np-red2)}
+.np-week .cal-grid{margin-top:8px}
+@media(max-width:640px){.np-dash{grid-template-columns:1fr}.np-quick{grid-template-columns:1fr 1fr}.np-bigday strong{font-size:3rem}.np-hero{flex-direction:column}}
+@media print{.np-tabs,.np-search,.share-panel,.seo-related{display:none!important}}
