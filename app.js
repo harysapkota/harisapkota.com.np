@@ -1,6 +1,6 @@
 /* harisapkota.com.np — shared app. No service worker is registered here:
    sw.js is a kill-switch that clears old caches and unregisters itself. */
-(function(){try{var s=localStorage.getItem('theme');if(s)document.documentElement.dataset.theme=s;}catch(e){}})();
+(function(){try{var s=localStorage.getItem('theme');if(s==='dark'||s==='light')document.documentElement.dataset.theme=s;else document.documentElement.dataset.theme=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}catch(e){}})();
 window.downloadBlob=function(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},2000);};
 window.fmtBytes=function(n){return n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB';};
 window.setupDrop=function(el,input,onFiles){if(!el||!input)return;el.addEventListener('click',function(){input.click();});
@@ -93,9 +93,14 @@ function goWithFiles(slug,files){
  idbSet(files).then(function(){location.href=toolUrl(slug);}).catch(function(){location.href=toolUrl(slug);});}
 document.addEventListener('DOMContentLoaded',function(){
  var b=document.querySelector('[data-theme-toggle]');
- if(b){var sync=function(){b.textContent=document.documentElement.dataset.theme==='dark'?'☀ Light':'☾ Dark';};sync();
-  b.addEventListener('click',function(){var n=document.documentElement.dataset.theme==='dark'?'light':'dark';
-   document.documentElement.dataset.theme=n;try{localStorage.setItem('theme',n);}catch(e){}sync();});}
+ if(b){var mode='system';try{var sv=localStorage.getItem('theme');if(sv==='dark'||sv==='light')mode=sv;}catch(e){}
+  var applyMode=function(){var dark=mode==='dark'||(mode==='system'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
+   document.documentElement.dataset.theme=dark?'dark':'light';
+   b.textContent=mode==='system'?'◐ System':(mode==='dark'?'☾ Dark':'☀ Light');
+   b.setAttribute('aria-label','Theme: '+mode+'. Tap to change theme');};
+  applyMode();
+  b.addEventListener('click',function(){mode=mode==='system'?'dark':(mode==='dark'?'light':'system');
+   try{localStorage.setItem('theme',mode);}catch(e){}applyMode();});}
  var bar=document.createElement('div');bar.id='scroll-progress';document.body.appendChild(bar);
  var onScroll=function(){var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
   bar.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';};
@@ -271,9 +276,23 @@ ready(function(){
    setTimeout(function(){location.href=href;},170);}});
  /* mobile bottom nav */
  var nav=document.createElement('nav');nav.className='bottom-nav';nav.setAttribute('aria-label','Quick navigation');
- var items=[['🏠','Home',prefix+'index.html'],['🧰','Tools',prefix+'index.html#pdf-image'],['📅','Calendar',prefix+'tools/nepali-calendar.html'],['⭐','Favourites',prefix+'index.html']];
- nav.innerHTML=items.map(function(i){return '<a href="'+i[2]+'"><span>'+i[0]+'</span>'+i[1]+'</a>';}).join('');
+ var items=[['🏠','Home',prefix+'index.html'],['🧰','Tools',prefix+'index.html#pdf-image']];
+ var items2=[['📅','Patro',prefix+'tools/nepali-calendar.html'],['⭐','Favourites',prefix+'index.html']];
+ nav.innerHTML=items.map(function(i){return '<a href="'+i[2]+'"><span>'+i[0]+'</span>'+i[1]+'</a>';}).join('')
+  +'<button type="button" class="nav-centre" aria-label="Search tools">⌕</button>'
+  +items2.map(function(i){return '<a href="'+i[2]+'"><span>'+i[0]+'</span>'+i[1]+'</a>';}).join('');
  document.body.appendChild(nav);
+ nav.querySelector('.nav-centre').addEventListener('click',function(){
+  var s=document.getElementById('search');
+  if(s){s.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){s.focus({preventScroll:true});},350);}
+  else location.href=prefix+'index.html';});
+ /* mintday bento category cards -> existing filter pills */
+ document.querySelectorAll('[data-bento-filter]').forEach(function(card){
+  card.addEventListener('click',function(){
+   var pill=document.querySelector('.pill[data-filter="'+card.dataset.bentoFilter+'"]');
+   if(pill)pill.click();
+   var grid=document.getElementById('pdf-image');
+   if(grid)grid.scrollIntoView({behavior:'smooth'});});});
  /* remember settings (per page, safe controls only) */
  var key='settings:'+location.pathname, saved={};
  try{saved=JSON.parse(localStorage.getItem(key)||'{}');}catch(e){}
