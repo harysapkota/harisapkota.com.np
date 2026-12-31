@@ -847,3 +847,23 @@ ready(function(){
    search.addEventListener('input',function(){setTimeout(announce,60);});
  }
 })();
+
+/* comp1: spotlight + stagger index + nav aria-current (layout unchanged) */
+(function(){
+ var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ document.querySelectorAll('.tool-card,.mint-bento button,.panel').forEach(function(el,i){
+   if(i<12)el.style.setProperty('--i',i%6);});
+ if(!reduced&&window.matchMedia&&matchMedia('(hover:hover)').matches){
+  var raf=0;
+  document.addEventListener('pointermove',function(e){
+   var el=e.target.closest&&e.target.closest('.tool-card,.mint-bento button');
+   if(!el||raf)return;
+   raf=requestAnimationFrame(function(){raf=0;var r=el.getBoundingClientRect();
+    el.style.setProperty('--spot-x',((e.clientX-r.left)/r.width*100)+'%');
+    el.style.setProperty('--spot-y',((e.clientY-r.top)/r.height*100)+'%');});
+  },{passive:true});
+ }
+ document.querySelectorAll('.bottom-nav a').forEach(function(a){
+  try{if(new URL(a.href).pathname===location.pathname){a.classList.add('active');a.setAttribute('aria-current','page');}}catch(e){}
+ });
+})();

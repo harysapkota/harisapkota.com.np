@@ -598,3 +598,71 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink2);box-shadow:0 0 
  .card:hover,.tool-card:hover,.mint-bento button:hover,.mint-patro:hover{transform:none}
 }
 @media print{.bottom-nav{display:none!important}}
+
+/* ===== comp1: component upgrade, mintday layout unchanged =====
+   Principles (web-read only, no deps): Impeccable refinement-preserves /
+   Operate precision; Taste/UI-UX-Pro-Max accessibility+touch first;
+   Magic/Aceternity/Animate spotlight+shimmer, transform/opacity only;
+   Motion/GSAP 100-150ms micro, 200-300ms spatial, exit subtler. */
+:root{--ease-out:cubic-bezier(.2,0,0,1);--ease-spring:cubic-bezier(.34,1.4,.4,1);
+ --dur-micro:140ms;--dur-spatial:240ms;--focus-ring:#3f6212}
+html[data-theme=dark]{--focus-ring:#c8f560}
+body,input,select,textarea,button,.card,.tool-card,.panel,.pill,.tag,.hero-trust{
+ font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--focus-ring)!important;outline-offset:3px}
+/* buttons: shimmer sweep + squash press, no layout shift */
+.btn,button.btn,a.btn{position:relative;overflow:hidden;min-height:48px;
+ transition:transform var(--dur-micro) var(--ease-out),box-shadow var(--dur-spatial) var(--ease-out),background-color var(--dur-micro) ease}
+.btn::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+ background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);
+ transform:translateX(-120%);transition:transform 450ms var(--ease-out),opacity 150ms ease}
+@media(hover:hover){.btn:hover::after{opacity:1;transform:translateX(120%)}
+ .btn:hover{transform:translateY(-1px)}}
+.btn:active,button:active{transform:scale(.97)}
+.btn:disabled{opacity:.55;transform:none;cursor:not-allowed}
+/* toggles / pills / chips */
+.toggle,.pill,.nav-search,.shelf-chip,.workflow-chips a,.workflow-chips button{
+ min-height:44px;transition:transform var(--dur-micro) var(--ease-out),background-color var(--dur-micro) ease,border-color var(--dur-micro) ease}
+.toggle:active,.pill:active{transform:scale(.96)}
+.pill[aria-pressed=true]{box-shadow:inset 0 0 0 2px currentColor}
+input[type=checkbox]{appearance:none;width:48px;height:28px;border-radius:999px;flex:none;
+ background:var(--line2,#d8d2c0);position:relative;cursor:pointer;vertical-align:middle;
+ transition:background-color var(--dur-micro) ease}
+input[type=checkbox]::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;
+ border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);
+ transition:transform var(--dur-spatial) var(--ease-spring)}
+input[type=checkbox]:checked{background:#65a30d}
+input[type=checkbox]:checked::after{transform:translateX(20px)}
+input[type=range]{accent-color:#65a30d;min-height:32px}
+/* search */
+.search,input[type=search]{transition:box-shadow var(--dur-spatial) var(--ease-out),border-color var(--dur-micro) ease}
+.search:focus,input[type=search]:focus{box-shadow:0 0 0 4px rgba(132,204,22,.35)}
+/* cards: spotlight follows pointer (vars set in app.js), lift 2px */
+.card,.tool-card,.mint-bento button,.mint-patro,.featured-card,.panel{position:relative}
+.tool-card::before,.mint-bento button::before{content:"";position:absolute;inset:0;border-radius:inherit;
+ pointer-events:none;opacity:0;transition:opacity var(--dur-spatial) ease;
+ background:radial-gradient(320px circle at var(--spot-x,50%) var(--spot-y,50%),rgba(200,245,96,.28),transparent 65%)}
+@media(hover:hover){.tool-card:hover::before,.mint-bento button:hover::before{opacity:1}
+ .tool-card:hover,.mint-bento button:hover{transform:translateY(-2px)}
+ .tool-card .icon,.tool-card strong{transition:transform var(--dur-spatial) var(--ease-spring)}
+ .tool-card:hover .icon{transform:scale(1.08) rotate(-3deg)}
+ .tool-card:hover strong{transform:translateX(3px)}}
+.tool-card,.mint-bento button{transition:transform var(--dur-spatial) var(--ease-out),box-shadow var(--dur-spatial) var(--ease-out)}
+/* stagger reveal 30ms, initial mount only via inline --i */
+.reveal{transition-delay:calc(var(--i,0)*30ms)}
+/* pill nav: active dot + centre press */
+.bottom-nav a{position:relative}
+.bottom-nav a.active::after{content:"";position:absolute;bottom:4px;left:50%;width:5px;height:5px;
+ border-radius:50%;background:currentColor;transform:translateX(-50%)}
+.bottom-nav .nav-centre{transition:transform var(--dur-micro) var(--ease-spring)}
+/* palette / toast spatial */
+.palette,.palette-backdrop{transition:opacity var(--dur-spatial) var(--ease-out)}
+.toast{transition:transform var(--dur-spatial) var(--ease-spring),opacity 160ms ease}
+.drop{transition:border-color var(--dur-micro) ease,background-color var(--dur-micro) ease,transform var(--dur-spatial) var(--ease-out)}
+.drop.drag{transform:scale(1.01)}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;transition-duration:100ms!important;
+  transition-property:opacity,background-color,border-color!important}
+ .btn::after,.tool-card::before,.mint-bento button::before{display:none}
+ .btn:hover,.tool-card:hover,.mint-bento button:hover,.drop.drag{transform:none}
+ input[type=checkbox]::after{transition:none}}
